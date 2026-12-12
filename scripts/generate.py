@@ -171,6 +171,21 @@ def fetch_results(day, wanted=()):
             print(f"raceresult parse0 jcd={jcd} r={race} sample:{text[:400]}",file=sys.stderr)
     return out
 
+def day_stats(races):
+    done=[r for r in races if r.get("result")]
+    hits=sum(1 for r in done if r.get("hit"))
+    stake=len(done)*600
+    payout=sum(r["payout"] for r in done if r.get("hit"))
+    return {"races":len(races),"done":len(done),"hits":hits,"stake":stake,
+            "payout":payout,"rec":(100*payout/stake if stake else 0)}
+
+def snapshot(state):
+    """当日分を履歴へ保存（日付が変わっても過去分を見返せるように）。"""
+    if not state.get("date") or not state.get("races"): return
+    hist=state.setdefault("history",{})
+    hist[state["date"]]={"races":state["races"],"venues":state.get("venues",[]),
+                         "water":state.get("water",{}),"updated_at":state.get("updated_at","")}
+
 def main():
     now=datetime.now(JST); day=now.date()
     if os.environ.get("FORCE_DATE"):
@@ -179,6 +194,9 @@ def main():
     params=json.loads((ROOT/"data/model_params.json").read_text())
     model=Model(params)
     log=[]
+    # 日付が変わる前に前日分を履歴へ退避
+    if state.get("date") and state.get("date")!=str(day):
+        snapshot(state)
     # 当日分レース（自信度上位）が無ければBファイルから生成
     if state.get("date")!=str(day) or not state.get("races"):
         try:
@@ -239,15 +257,37 @@ def main():
     if fetched:
         state["updated_at"]=now.strftime("%Y-%m-%d %H:%M")
     state["log"]=log
+    snapshot(state)
     (ROOT/"data/state.json").write_text(json.dumps(state,ensure_ascii=False,indent=1))
     (ROOT/"index.html").write_text(render(state,now))
+    adir=ROOT/"archive"; adir.mkdir(exist_ok=True)
+    for d,hd in sorted(state.get("history",{}).items()):
+        (adir/f"{d}.html").write_text(render(state,now,archive_date=d))
     print("\n".join(log)); print(f"races={len(races)} hits={sum(1 for r in races if r.get('hit'))}")
 
 def fmt(v,unit=""):
     if v is None: return "未取得"
     return f"{v:g}{unit}" if isinstance(v,(int,float)) else f"{v}{unit}"
 
-def render(state,now):
+def archive_section(state,archive_date):
+    hist=state.get("history",{})
+    if archive_date:
+        return "<p><a href='../index.html'>← トップへ戻る</a></p>"
+    if not hist: return ""
+    rows=""
+    for d in sorted(hist,reverse=True):
+        st=day_stats(hist[d].get("races",[]))
+        rows+=(f"<div class='venue'><a href='archive/{d}.html'><b>{d}</b></a> "
+               f"{st['done']}レース確定 的中{st['hits']} 回収率{st['rec']:.1f}%"
+               f"（投資¥{st['stake']:,} 払戻¥{st['payout']:,}）</div>")
+    return f"<h2>日別アーカイブ</h2><p class='sub'>過去の自信度レースと実績を日付ごとに見返せます（6点×100円換算）。</p>{rows}"
+
+def render(state,now,archive_date=None):
+    if archive_date:
+        hd=state.get("history",{}).get(archive_date,{})
+        state={**state,"date":archive_date,"races":hd.get("races",[]),
+               "venues":hd.get("venues",[]),"water":hd.get("water",{}),
+               "updated_at":hd.get("updated_at",state.get("updated_at","")),"fetch_ok":True}
     p=state["performance"]
     rec=100*p["payout"]/p["stake"] if p["stake"] else 0
     hitr=100*p["hits"]/p["races"] if p["races"] else 0
@@ -271,7 +311,8 @@ def render(state,now):
     cards=""
     for r in races:
         res=f"結果 {r['result']} {'払戻¥'+format(r['payout'],',') if r['hit'] else '外れ'}" if r.get("result") else "結果待ち"
-        img=f"<img class='stamp' src='data:image/png;base64,{stamp}' alt='的中'>" if r.get("hit") else ""
+        img=(f"<div class='stampwrap'><img class='stamp' src='data:image/png;base64,{stamp}' alt='的中'>"
+             f"<div class='stampamt'>¥{r['payout']:,}</div></div>") if r.get("hit") else ""
         chips="".join(f"<span class='chip'>{t}</span>" for t in r["tickets"])
         gold=" gold" if id(r) in top10 else ""
         topbadge="<span class='topbadge'>自信度 上位10</span>" if gold else ""
@@ -323,7 +364,9 @@ border-radius:14px;padding:10px 12px;margin:8px 0;gap:8px}}
 .chips{{margin:6px 0}}
 .chip{{display:inline-block;background:#f2f7fa;border:1px solid #c9d8e2;border-radius:9px;padding:3px 12px;margin:2px 4px 2px 0;font-weight:700}}
 .res{{font-size:14px;color:#42586a}}
-.stamp{{width:72px;height:72px;flex:none}}
+.stampwrap{{flex:none;text-align:center}}
+.stamp{{width:72px;height:72px;display:block}}
+.stampamt{{color:#c0392b;font-weight:800;font-size:16px;margin-top:2px}}
 .warn{{background:#fdecea;border:1px solid #e0a3a3;border-radius:12px;padding:8px 12px}}
 details{{background:#fff;border:1px solid #c9d8e2;border-radius:16px;padding:12px 16px;margin-top:20px}}
 small{{color:#5a7180}}
@@ -331,7 +374,7 @@ small{{color:#5a7180}}
 <div class="hero"><div class="inner">
 <h1>ボート日和 <span class="badge">お試し公開中</span></h1>
 <p>全国の開催場の水面コンディションと、その日の自信度上位レースをまとめた個人用の道具です。自分用に作ったものを、無料でお試し公開しています。</p>
-<span class="pill">本日の開催 {len(state.get('venues',[]))}場</span><span class="pill">更新: {state['updated_at']} JST</span><span class="pill">6時〜22時に15分ごとに自動更新</span>
+<span class="pill">{'アーカイブ '+archive_date if archive_date else '本日の開催 '+str(len(state.get('venues',[])))+'場'}</span><span class="pill">更新: {state['updated_at']} JST</span><span class="pill">6時〜22時に15分ごとに自動更新</span>
 </div></div>
 <div class="wrap">
 {'' if state.get('fetch_ok',True) else '<p class="warn">⚠️ 公式データを取得できていないため、表示は前回取得時点のものです。</p>'}
@@ -347,6 +390,7 @@ small{{color:#5a7180}}
 <p class="sub">買い目は選別6点。金色の枠は本日とくに自信度が高い上位10レースです。</p>
 {cards}
 <h2>全24場 水面</h2>{venue_rows}
+{archive_section(state,archive_date)}
 <details><summary>データの根拠（エビデンス）</summary>
 <p>出走表は公式Bファイル、水面・払戻はboatrace.jp公式ページから取得。自信度は勝率・当地勝率・
 モーター2連率・級別・艇番・会場イン強さ・風波・仕掛け型から120通りを順位付けし、土台3点＋

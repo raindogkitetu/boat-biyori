@@ -265,31 +265,87 @@ def render(state,now):
         else:
             venue_rows+=f"<div class='venue off'><b>{VENUES[jcd]}</b> 非開催</div>"
     stamp=(ROOT/"data/stamp_b64.txt").read_text().strip()
+    races=state.get("races",[])
+    top10={id(r) for r in sorted(races,key=lambda x:-x["confidence"])[:10]}
+    maxconf=max((r["confidence"] for r in races),default=1) or 1
     cards=""
-    for r in state.get("races",[]):
+    for r in races:
         res=f"結果 {r['result']} {'払戻¥'+format(r['payout'],',') if r['hit'] else '外れ'}" if r.get("result") else "結果待ち"
         img=f"<img class='stamp' src='data:image/png;base64,{stamp}' alt='的中'>" if r.get("hit") else ""
-        cards+=(f"<div class='card'><div><b>{r['venue']} {r['race_no']}R</b> 締切{r.get('deadline') or '未取得'} "
-                f"自信度{r['confidence']:.3f}<br>{html.escape(r.get('title') or '')}<br>"
-                f"買い目 {' '.join(r['tickets'])}<br>{res}</div>{img}</div>")
+        chips="".join(f"<span class='chip'>{t}</span>" for t in r["tickets"])
+        gold=" gold" if id(r) in top10 else ""
+        topbadge="<span class='topbadge'>自信度 上位10</span>" if gold else ""
+        bar=min(100,max(4,round(100*r["confidence"]/maxconf)))
+        cards+=(f"<div class='card{gold}'><div class='cardmain'>"
+                f"<div class='cardhead'><span class='deadline'>{r.get('deadline') or '未取得'} 締切</span> "
+                f"<b>{r['venue']}</b> <span class='rno'>{r['race_no']}R</span> {topbadge}"
+                f"<span class='conf'><small>自信度</small><b>{r['confidence']:.3f}</b></span></div>"
+                f"<div class='bar'><span style='width:{bar}%'></span></div>"
+                f"<div class='title'>{html.escape(r.get('title') or '')}</div>"
+                f"<div class='chips'>{chips}</div><div class='res'>{res}</div></div>{img}</div>")
     if not cards: cards="<p>当日の自信度レースは未取得です。</p>"
     return f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ボート日和（お試し公開中）</title>
-<style>body{{font-family:sans-serif;margin:0 auto;max-width:720px;padding:12px;line-height:1.6;box-sizing:border-box}}
-*{{box-sizing:border-box}} .venue{{border:1px solid #ccc;border-radius:8px;padding:6px 10px;margin:4px 0}}
-.rough{{background:#fff3cd}} .off{{color:#999}} .card{{display:flex;justify-content:space-between;align-items:center;
-border:1px solid #ccc;border-radius:8px;padding:8px 10px;margin:6px 0;gap:8px}}
-.stamp{{width:84px;height:84px;flex:none}} .badge{{background:#e67e22;color:#fff;border-radius:4px;padding:2px 8px}}
-small{{color:#555}}</style></head><body>
+<style>
+*{{box-sizing:border-box}}
+body{{font-family:-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif;margin:0;background:#e9eff4;color:#12242f;line-height:1.6}}
+.wrap{{max-width:720px;margin:0 auto;padding:0 12px 24px}}
+.hero{{background:linear-gradient(135deg,#06344d 0%,#0a5d86 45%,#0b8a9c 100%);color:#fff;padding:28px 16px 22px}}
+.hero .inner{{max-width:720px;margin:0 auto}}
+.hero h1{{margin:0;font-size:34px;letter-spacing:.02em}}
+.badge{{background:#f6c945;color:#3a2c00;border-radius:999px;padding:4px 14px;font-size:15px;font-weight:700;vertical-align:middle;white-space:nowrap}}
+.hero p{{margin:14px 0 0;font-size:15px}}
+.pill{{display:inline-block;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.10);border-radius:10px;padding:5px 14px;margin:12px 8px 0 0;font-size:14px}}
+h2{{font-size:23px;margin:26px 0 6px}}
+.sub{{color:#5a7180;font-size:14px;margin:0 0 12px}}
+.stats{{display:flex;gap:10px}}
+.stat{{flex:1;background:#fff;border:1px solid #c9d8e2;border-radius:16px;padding:14px 4px;text-align:center}}
+.stat b{{display:block;font-size:28px;color:#0a6ea8}}
+.stat span{{color:#5a7180;font-size:13px}}
+.note{{background:#fff;border:1px solid #c9d8e2;border-radius:16px;padding:12px 16px;margin-top:12px;font-size:14px}}
+.venue{{background:#fff;border:1px solid #c9d8e2;border-radius:12px;padding:7px 12px;margin:5px 0;font-size:14px}}
+.rough{{background:#fff3cd;border-color:#e3c878}} .off{{color:#93a7b4}}
+.card{{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1.5px solid #c9d8e2;
+border-radius:16px;padding:12px 14px;margin:10px 0;gap:8px}}
+.card.gold{{border-color:#c98a12;border-width:2px}}
+.cardmain{{flex:1;min-width:0}}
+.cardhead{{display:flex;align-items:center;gap:8px;flex-wrap:wrap}}
+.deadline{{color:#0a6ea8;font-weight:800;font-size:18px}}
+.rno{{background:#dcebf3;border-radius:7px;padding:1px 9px;font-weight:700}}
+.topbadge{{background:#fdf0d0;border:1px solid #e3c878;color:#9a6a00;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700}}
+.conf{{margin-left:auto;text-align:right;line-height:1.1}}
+.conf small{{display:block;color:#5a7180;font-size:11px}}
+.conf b{{font-size:22px}}
+.bar{{height:6px;background:#dce8ef;border-radius:99px;margin:10px 0;overflow:hidden}}
+.bar span{{display:block;height:100%;background:linear-gradient(90deg,#0a6ea8,#0aa08c);border-radius:99px}}
+.title{{color:#42586a;font-size:14px}}
+.chips{{margin:6px 0}}
+.chip{{display:inline-block;background:#f2f7fa;border:1px solid #c9d8e2;border-radius:9px;padding:3px 12px;margin:2px 4px 2px 0;font-weight:700}}
+.res{{font-size:14px;color:#42586a}}
+.stamp{{width:84px;height:84px;flex:none}}
+.warn{{background:#fdecea;border:1px solid #e0a3a3;border-radius:12px;padding:8px 12px}}
+details{{background:#fff;border:1px solid #c9d8e2;border-radius:16px;padding:12px 16px;margin-top:20px}}
+small{{color:#5a7180}}
+</style></head><body>
+<div class="hero"><div class="inner">
 <h1>ボート日和 <span class="badge">お試し公開中</span></h1>
-<p>全24場の水面コンディションと自信度上位レース。6時〜22時に15分ごとに自動更新。<br>
-更新: {state['updated_at']} JST</p>
-{'' if state.get('fetch_ok',True) else '<p style="background:#fdecea;border:1px solid #e0a3a3;border-radius:8px;padding:6px 10px">⚠️ 公式データを取得できていないため、表示は前回取得時点のものです。</p>'}
-<h2>予想実績</h2>
-<p>{p['races']}レース（仮想{p.get('virtual',0)}含む） 回収率{rec:.1f}% 的中率{hitr:.1f}%<br>
-<small>投資¥{p['stake']:,} 払戻¥{p['payout']:,}（6点×100円換算）</small></p>
-<h2>自信度上位レース（{state.get('date','')}）</h2>{cards}
+<p>全国の開催場の水面コンディションと、その日の自信度上位レースをまとめた個人用の道具です。自分用に作ったものを、無料でお試し公開しています。</p>
+<span class="pill">本日の開催 {len(state.get('venues',[]))}場</span><span class="pill">更新: {state['updated_at']} JST</span><span class="pill">6時〜22時に15分ごとに自動更新</span>
+</div></div>
+<div class="wrap">
+{'' if state.get('fetch_ok',True) else '<p class="warn">⚠️ 公式データを取得できていないため、表示は前回取得時点のものです。</p>'}
+<h2>これまでの実績</h2>
+<p class="sub">正直に、盛らずに公開しています</p>
+<div class="stats">
+<div class="stat"><b>{p['races']}</b><span>対象レース</span></div>
+<div class="stat"><b>{rec:.1f}%</b><span>回収率</span></div>
+<div class="stat"><b>{hitr:.1f}%</b><span>的中率</span></div>
+</div>
+<div class="note">※ この{p['races']}レースには<b>仮想記録{p.get('virtual',0)}レース</b>が含まれます。投資¥{p['stake']:,} 払戻¥{p['payout']:,}（6点×100円換算）。回収率は<b>100%を超えていません</b>。</div>
+<h2>自信度上位レース（{state.get('date','')}）</h2>
+<p class="sub">買い目は選別6点。金色の枠は本日とくに自信度が高い上位10レースです。</p>
+{cards}
 <h2>全24場 水面</h2>{venue_rows}
 <details><summary>データの根拠（エビデンス）</summary>
 <p>出走表は公式Bファイル、水面・払戻はboatrace.jp公式ページから取得。自信度は勝率・当地勝率・
@@ -298,7 +354,7 @@ small{{color:#555}}</style></head><body>
 的中率約37.9%・回収率約75.8%（100%未満）。取得できない項目は「未取得」と表示し推測しません。</p></details>
 <p><small>免責: 無料・個人利用のお試し公開です。ノンクレームでお願いします。的中・利益は保証しません。
 参考にする場合は自己責任で。連絡先: muse-r2l2@muse.ai（鬼徹）</small></p>
-</body></html>"""
+</div></body></html>"""
 
 if __name__=="__main__":
     main()

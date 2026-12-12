@@ -102,10 +102,24 @@ def parse_bfile(text):
 def fetch_entries(day):
     url=f"https://www1.mbrace.or.jp/od2/B/{day:%Y%m}/b{day:%y%m%d}.lzh"
     raw=fetch(url)
+    # Akamai等の403はHTMLが返る。LZH署名（offset2の"-lh"）で検証し、
+    # 違う場合はサイズと先頭をエラーに残す（詳細空の失敗を二度と出さない）。
+    if len(raw)<100 or raw[2:5]!=b"-lh":
+        raise RuntimeError(f"Bファイル応答がLZHでない size={len(raw)} head={raw[:120]!r} url={url}")
     Path("/tmp/b.lzh").write_bytes(raw)
-    subprocess.run(["7z","x","-y","-o/tmp/bout","/tmp/b.lzh"],check=True,capture_output=True)
-    txt=next(Path("/tmp/bout").rglob("*.txt"))
-    return parse_bfile(txt.read_bytes().decode("shift_jis",errors="replace"))
+    subprocess.run(["rm","-rf","/tmp/bout"],check=False)
+    r=subprocess.run(["7z","x","-y","-o/tmp/bout","/tmp/b.lzh"],capture_output=True,text=True)
+    if r.returncode!=0:
+        raise RuntimeError(f"7z展開失敗 rc={r.returncode} stdout={r.stdout[-500:]} stderr={r.stderr[-500:]}")
+    # 中身は B261213.TXT のように大文字拡張子のことがある。大文字小文字を問わず探す。
+    files=[p for p in Path("/tmp/bout").rglob("*") if p.is_file()]
+    txts=[p for p in files if p.suffix.lower()==".txt"] or files
+    if not txts:
+        raise RuntimeError(f"展開後にファイルなし 7z出力={r.stdout[-500:]}")
+    entries=parse_bfile(txts[0].read_bytes().decode("shift_jis",errors="replace"))
+    if not entries:
+        raise RuntimeError(f"Bファイル解析0件 file={txts[0].name} size={txts[0].stat().st_size}")
+    return entries
 
 def fetch_water(day, jcds):
     """beforeinfo 1Rから場の水面（天気・風速・波高・気温・水温・風向）を取得。失敗場は未取得。"""
@@ -203,7 +217,7 @@ def main():
             entries=fetch_entries(day)
             log.append(f"Bファイル取得 {len(entries)}レース")
         except Exception as e:
-            entries=[]; log.append(f"Bファイル取得失敗: {e}")
+            entries=[]; log.append(f"Bファイル取得失敗: {type(e).__name__}: {e!r}")
         if not entries and state.get("date")!=str(day):
             # 新しい日の出走表が取れない間は前日のレースを残さない。
             # 残すと当日の払戻が前日のレースに誤って付き、実績も壊れる。

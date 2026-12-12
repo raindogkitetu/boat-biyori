@@ -113,12 +113,13 @@ def fetch_water(day, jcds):
     for jcd in jcds:
         try:
             h=fetch(f"https://www.boatrace.jp/owpc/pc/race/beforeinfo?rno=1&jcd={jcd:02d}&hd={day:%Y%m%d}").decode("utf-8",errors="replace")
+            h=re.sub(r"<[^>]+>"," ",h); h=re.sub(r"\s+"," ",h)
             def num(pat):
                 m=re.search(pat,h); return float(m.group(1)) if m else None
-            wind=num(r"風速[^0-9]*(\d+(?:\.\d+)?)\s*m"); wave=num(r"波高[^0-9]*(\d+(?:\.\d+)?)\s*cm")
-            temp=num(r"気温[^0-9]*(\d+(?:\.\d+)?)\s*℃"); wtemp=num(r"水温[^0-9]*(\d+(?:\.\d+)?)\s*℃")
+            wind=num(r"風速\s*(\d+(?:\.\d+)?)\s*m"); wave=num(r"波高\s*(\d+(?:\.\d+)?)\s*cm")
+            temp=num(r"気温\s*(\d+(?:\.\d+)?)\s*℃"); wtemp=num(r"水温\s*(\d+(?:\.\d+)?)\s*℃")
             m=re.search(r"(晴|曇り|曇|雨|雪)",h); weather=m.group(1) if m else None
-            m=re.search(r"風向[^北南東西]*(北東|南東|南西|北西|北|南|東|西)",h)
+            m=re.search(r"風向\s*(北東|南東|南西|北西|北|南|東|西)",h)
             water[jcd]={"weather":weather,"wind_speed":wind,"wave_cm":wave,"temp":temp,
                         "water_temp":wtemp,"wind_dir":m.group(1) if m else None}
         except Exception as e:
@@ -132,15 +133,21 @@ def fetch_results(day):
         h=fetch(f"https://www.boatrace.jp/owpc/pc/race/pay?hd={day:%Y%m%d}").decode("utf-8",errors="replace")
     except Exception as e:
         print(f"pay fetch failed: {e}",file=sys.stderr); return out
-    # 場ブロックごとに分割（jcdリンクを含む見出しで区切る簡易パース）
-    parts=re.split(r"jcd=(\d{2})",h)
+    # タグ除去して場名見出しで分割。払戻一覧は「場名 … 1R 1-2-3 ¥1,230 …」形式想定。
+    text=re.sub(r"<[^>]+>"," ",h); text=re.sub(r"\s+"," ",text)
+    names=sorted(VENUES.items(),key=lambda kv:-len(kv[1]))
+    pat="("+"|".join(re.escape(n) for _,n in names)+")"
+    parts=re.split(pat,text)
+    name2jcd={n:j for j,n in VENUES.items()}
     for i in range(1,len(parts)-1,2):
-        jcd=int(parts[i]); block=parts[i+1]
-        for m in re.finditer(r"(\d{1,2})R.*?([1-6])-([1-6])-([1-6])[^0-9¥￥]*[¥￥]?\s*([\d,]+)",block,re.S):
+        jcd=name2jcd[parts[i]]; block=parts[i+1]
+        for m in re.finditer(r"(\d{1,2})R\s+([1-6])-([1-6])-([1-6])\s*[¥￥]?\s*([\d,]+)",block):
             race=int(m.group(1))
             if 1<=race<=12 and (jcd,race) not in out:
                 out[(jcd,race)]=(f"{m.group(2)}-{m.group(3)}-{m.group(4)}",
                                   int(m.group(5).replace(",","")))
+    if not out:
+        print(f"pay parse 0 sample: {text[:800]}",file=sys.stderr)
     return out
 
 def main():

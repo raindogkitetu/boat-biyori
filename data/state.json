@@ -1,0 +1,834 @@
+{
+ "date": "2026-12-12",
+ "venues": [
+  2,
+  5,
+  6,
+  9,
+  11,
+  12,
+  13,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  23
+ ],
+ "water": {},
+ "races": [
+  {
+   "jcd": 23,
+   "venue": "唐津",
+   "race_no": 3,
+   "title": "さとふる杯 ３ライズ戦",
+   "deadline": "09:27",
+   "confidence": 0.784,
+   "tickets": [
+    "1-3-4",
+    "1-3-2",
+    "1-3-6",
+    "3-1-4",
+    "1-4-3",
+    "3-1-2"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 18,
+   "venue": "徳山",
+   "race_no": 3,
+   "title": "にっぽん未来プロジェ 決めトク特賞",
+   "deadline": "09:35",
+   "confidence": 1.1654,
+   "tickets": [
+    "1-6-4",
+    "1-4-6",
+    "1-6-2",
+    "1-2-6",
+    "1-6-5",
+    "1-4-2"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 18,
+   "venue": "徳山",
+   "race_no": 4,
+   "title": "にっぽん未来プロジェ ガチトク予選",
+   "deadline": "10:01",
+   "confidence": 0.9915,
+   "tickets": [
+    "1-2-4",
+    "1-2-5",
+    "1-2-3",
+    "1-4-2",
+    "2-1-4",
+    "1-5-2"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 21,
+   "venue": "芦屋",
+   "race_no": 4,
+   "title": "ＢＴＳ日向開設16周 サンライズＹ 進入固定",
+   "deadline": "10:09",
+   "confidence": 0.7946,
+   "tickets": [
+    "1-6-2",
+    "1-6-3",
+    "1-6-4",
+    "1-2-6",
+    "1-3-6",
+    "1-4-6"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 23,
+   "venue": "唐津",
+   "race_no": 5,
+   "title": "さとふる杯 レッツ５特賞",
+   "deadline": "10:22",
+   "confidence": 0.8403,
+   "tickets": [
+    "1-2-4",
+    "1-4-2",
+    "1-2-6",
+    "1-4-6",
+    "1-6-2",
+    "1-2-5"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 6,
+   "venue": "浜名湖",
+   "race_no": 1,
+   "title": "ＢＯＡＴＲＡＣＥ振興 予選",
+   "deadline": "10:37",
+   "confidence": 0.8738,
+   "tickets": [
+    "1-2-5",
+    "1-5-2",
+    "1-2-3",
+    "1-2-4",
+    "2-1-5",
+    "1-5-3"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 17,
+   "venue": "宮島",
+   "race_no": 2,
+   "title": "第17回サクラオＢ＆ 一般戦",
+   "deadline": "10:55",
+   "confidence": 0.7929,
+   "tickets": [
+    "2-1-4",
+    "1-2-4",
+    "2-4-1",
+    "1-4-2",
+    "2-1-6",
+    "2-1-3"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 18,
+   "venue": "徳山",
+   "race_no": 6,
+   "title": "にっぽん未来プロジェ 予選",
+   "deadline": "11:00",
+   "confidence": 0.8559,
+   "tickets": [
+    "2-6-3",
+    "2-6-4",
+    "2-3-6",
+    "2-4-6",
+    "6-2-3",
+    "2-6-1"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 17,
+   "venue": "宮島",
+   "race_no": 3,
+   "title": "第17回サクラオＢ＆ 一般戦",
+   "deadline": "11:22",
+   "confidence": 1.0723,
+   "tickets": [
+    "1-5-6",
+    "1-6-5",
+    "5-1-6",
+    "5-6-1",
+    "6-1-5",
+    "1-5-3"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 13,
+   "venue": "尼崎",
+   "race_no": 3,
+   "title": "ヴィーナスシリーズ第 一般",
+   "deadline": "11:28",
+   "confidence": 0.8145,
+   "tickets": [
+    "2-4-1",
+    "2-1-4",
+    "4-2-1",
+    "2-4-5",
+    "1-2-4",
+    "4-1-2"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 2,
+   "venue": "戸田",
+   "race_no": 3,
+   "title": "スカパー！・ＪＬＣ杯 予選",
+   "deadline": "11:39",
+   "confidence": 0.7753,
+   "tickets": [
+    "3-2-4",
+    "2-3-4",
+    "3-4-2",
+    "2-4-3",
+    "3-2-1",
+    "4-3-2"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 23,
+   "venue": "唐津",
+   "race_no": 8,
+   "title": "さとふる杯 ８っぴータイ",
+   "deadline": "11:50",
+   "confidence": 0.6961,
+   "tickets": [
+    "5-2-1",
+    "2-5-1",
+    "5-1-2",
+    "2-1-5",
+    "5-2-4",
+    "2-5-4"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 5,
+   "venue": "多摩川",
+   "race_no": 4,
+   "title": "誰が勝っても多摩川初 一般",
+   "deadline": "11:52",
+   "confidence": 0.7996,
+   "tickets": [
+    "1-4-2",
+    "1-2-4",
+    "1-4-3",
+    "1-2-3",
+    "4-1-2",
+    "1-4-5"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 18,
+   "venue": "徳山",
+   "race_no": 8,
+   "title": "にっぽん未来プロジェ 予選",
+   "deadline": "12:04",
+   "confidence": 0.6942,
+   "tickets": [
+    "2-5-1",
+    "2-1-5",
+    "2-5-4",
+    "5-2-1",
+    "2-4-5",
+    "2-1-4"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 13,
+   "venue": "尼崎",
+   "race_no": 5,
+   "title": "ヴィーナスシリーズ第 一般",
+   "deadline": "12:24",
+   "confidence": 0.7122,
+   "tickets": [
+    "1-3-2",
+    "1-3-4",
+    "1-3-6",
+    "3-1-2",
+    "1-2-3",
+    "3-1-4"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 17,
+   "venue": "宮島",
+   "race_no": 6,
+   "title": "第17回サクラオＢ＆ ランチタイム",
+   "deadline": "12:42",
+   "confidence": 1.5522,
+   "tickets": [
+    "1-3-2",
+    "1-2-3",
+    "1-3-5",
+    "1-2-5",
+    "1-5-3",
+    "1-5-2"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 21,
+   "venue": "芦屋",
+   "race_no": 9,
+   "title": "ＢＴＳ日向開設16周 予選特賞",
+   "deadline": "12:44",
+   "confidence": 0.8218,
+   "tickets": [
+    "2-1-6",
+    "2-6-1",
+    "1-2-6",
+    "1-6-2",
+    "6-2-1",
+    "6-1-2"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 5,
+   "venue": "多摩川",
+   "race_no": 6,
+   "title": "誰が勝っても多摩川初 一般",
+   "deadline": "12:47",
+   "confidence": 0.8057,
+   "tickets": [
+    "5-2-1",
+    "2-5-1",
+    "5-1-2",
+    "5-2-4",
+    "5-2-3",
+    "5-2-6"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 13,
+   "venue": "尼崎",
+   "race_no": 6,
+   "title": "ヴィーナスシリーズ第 昼どきピンク",
+   "deadline": "12:51",
+   "confidence": 0.9336,
+   "tickets": [
+    "1-4-3",
+    "1-4-2",
+    "1-3-4",
+    "1-4-6",
+    "4-1-3",
+    "1-2-4"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 17,
+   "venue": "宮島",
+   "race_no": 7,
+   "title": "第17回サクラオＢ＆ 一般戦",
+   "deadline": "13:07",
+   "confidence": 0.6933,
+   "tickets": [
+    "1-2-5",
+    "1-5-2",
+    "1-2-4",
+    "1-5-4",
+    "1-2-6",
+    "1-5-6"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 5,
+   "venue": "多摩川",
+   "race_no": 7,
+   "title": "誰が勝っても多摩川初 一般",
+   "deadline": "13:14",
+   "confidence": 0.8036,
+   "tickets": [
+    "2-3-1",
+    "2-1-3",
+    "2-3-5",
+    "2-1-5",
+    "3-2-1",
+    "2-3-4"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 13,
+   "venue": "尼崎",
+   "race_no": 7,
+   "title": "ヴィーナスシリーズ第 一般",
+   "deadline": "13:24",
+   "confidence": 1.0781,
+   "tickets": [
+    "1-4-2",
+    "1-2-4",
+    "4-1-2",
+    "1-4-3",
+    "4-2-1",
+    "4-1-3"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 2,
+   "venue": "戸田",
+   "race_no": 7,
+   "title": "スカパー！・ＪＬＣ杯 ウインウイン",
+   "deadline": "13:27",
+   "confidence": 1.4565,
+   "tickets": [
+    "1-2-6",
+    "1-6-2",
+    "1-2-4",
+    "1-6-4",
+    "2-1-6",
+    "1-2-3"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 6,
+   "venue": "浜名湖",
+   "race_no": 7,
+   "title": "ＢＯＡＴＲＡＣＥ振興 予選",
+   "deadline": "13:30",
+   "confidence": 0.8177,
+   "tickets": [
+    "2-6-3",
+    "2-3-6",
+    "2-6-1",
+    "6-2-3",
+    "2-6-4",
+    "6-3-2"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 23,
+   "venue": "唐津",
+   "race_no": 11,
+   "title": "さとふる杯 宝当特選",
+   "deadline": "13:32",
+   "confidence": 0.9845,
+   "tickets": [
+    "1-2-5",
+    "1-5-2",
+    "1-2-4",
+    "1-5-4",
+    "1-2-3",
+    "1-5-3"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 13,
+   "venue": "尼崎",
+   "race_no": 8,
+   "title": "ヴィーナスシリーズ第 一般",
+   "deadline": "14:00",
+   "confidence": 0.854,
+   "tickets": [
+    "2-4-1",
+    "2-1-4",
+    "2-4-5",
+    "2-1-5",
+    "2-4-3",
+    "2-5-4"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 16,
+   "venue": "児島",
+   "race_no": 8,
+   "title": "日本トーター杯 予選",
+   "deadline": "14:17",
+   "confidence": 0.732,
+   "tickets": [
+    "2-4-5",
+    "2-5-4",
+    "2-4-1",
+    "4-2-5",
+    "2-4-3",
+    "2-4-6"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 2,
+   "venue": "戸田",
+   "race_no": 9,
+   "title": "スカパー！・ＪＬＣ杯 戸田特賞",
+   "deadline": "14:23",
+   "confidence": 0.8688,
+   "tickets": [
+    "1-5-3",
+    "1-3-5",
+    "1-5-6",
+    "1-3-6",
+    "1-6-5",
+    "1-6-3"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 2,
+   "venue": "戸田",
+   "race_no": 10,
+   "title": "スカパー！・ＪＬＣ杯 戸田特賞",
+   "deadline": "14:52",
+   "confidence": 0.9276,
+   "tickets": [
+    "1-2-4",
+    "1-4-2",
+    "1-2-6",
+    "2-1-4",
+    "1-6-2",
+    "1-2-3"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 9,
+   "venue": "津",
+   "race_no": 10,
+   "title": "中日スポーツ高虎杯争 予選特賞",
+   "deadline": "14:54",
+   "confidence": 0.7476,
+   "tickets": [
+    "1-3-5",
+    "3-1-5",
+    "1-5-3",
+    "1-3-2",
+    "1-3-4",
+    "3-1-2"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 6,
+   "venue": "浜名湖",
+   "race_no": 10,
+   "title": "ＢＯＡＴＲＡＣＥ振興 ブレイクタイ",
+   "deadline": "14:58",
+   "confidence": 0.7243,
+   "tickets": [
+    "1-4-2",
+    "1-2-4",
+    "1-4-5",
+    "1-2-5",
+    "1-5-4",
+    "1-5-2"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 19,
+   "venue": "下関",
+   "race_no": 1,
+   "title": "サンケイスポーツ杯 一般",
+   "deadline": "15:22",
+   "confidence": 0.7743,
+   "tickets": [
+    "1-4-2",
+    "1-2-4",
+    "4-1-2",
+    "1-4-6",
+    "1-4-3",
+    "1-4-5"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 2,
+   "venue": "戸田",
+   "race_no": 11,
+   "title": "スカパー！・ＪＬＣ杯 戸田特選",
+   "deadline": "15:23",
+   "confidence": 0.7144,
+   "tickets": [
+    "1-5-2",
+    "1-2-5",
+    "5-1-2",
+    "5-2-1",
+    "2-1-5",
+    "1-5-3"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 6,
+   "venue": "浜名湖",
+   "race_no": 11,
+   "title": "ＢＯＡＴＲＡＣＥ振興 予選特選",
+   "deadline": "15:28",
+   "confidence": 0.7673,
+   "tickets": [
+    "1-2-6",
+    "1-2-5",
+    "1-6-2",
+    "2-1-6",
+    "1-2-4",
+    "2-1-5"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 19,
+   "venue": "下関",
+   "race_no": 2,
+   "title": "サンケイスポーツ杯 一般",
+   "deadline": "15:47",
+   "confidence": 0.8951,
+   "tickets": [
+    "1-2-4",
+    "1-2-3",
+    "1-2-5",
+    "1-4-2",
+    "1-3-2",
+    "1-5-2"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 9,
+   "venue": "津",
+   "race_no": 12,
+   "title": "中日スポーツ高虎杯争 ツッキー選抜",
+   "deadline": "16:05",
+   "confidence": 0.8428,
+   "tickets": [
+    "1-2-3",
+    "1-3-2",
+    "1-2-6",
+    "2-1-3",
+    "1-3-6",
+    "1-2-5"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 12,
+   "venue": "住之江",
+   "race_no": 3,
+   "title": "スポニチ杯争奪第60 予選",
+   "deadline": "16:25",
+   "confidence": 0.6943,
+   "tickets": [
+    "3-1-5",
+    "3-1-2",
+    "3-5-1",
+    "3-1-6",
+    "3-2-1",
+    "1-3-5"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 19,
+   "venue": "下関",
+   "race_no": 4,
+   "title": "サンケイスポーツ杯 一般",
+   "deadline": "16:43",
+   "confidence": 0.9377,
+   "tickets": [
+    "1-2-6",
+    "1-6-2",
+    "1-2-3",
+    "2-1-6",
+    "1-2-5",
+    "2-1-3"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 12,
+   "venue": "住之江",
+   "race_no": 5,
+   "title": "スポニチ杯争奪第60 住之江ファイ",
+   "deadline": "17:19",
+   "confidence": 0.8261,
+   "tickets": [
+    "1-6-3",
+    "1-6-2",
+    "1-3-6",
+    "1-6-4",
+    "1-2-6",
+    "1-6-5"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 20,
+   "venue": "若松",
+   "race_no": 6,
+   "title": "『Ｆａｔｅ／ｓｔｒａ 予選",
+   "deadline": "17:28",
+   "confidence": 1.0126,
+   "tickets": [
+    "1-3-2",
+    "1-2-3",
+    "1-3-6",
+    "1-2-6",
+    "1-3-4",
+    "1-6-3"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 20,
+   "venue": "若松",
+   "race_no": 8,
+   "title": "『Ｆａｔｅ／ｓｔｒａ エイトビート",
+   "deadline": "18:23",
+   "confidence": 0.7882,
+   "tickets": [
+    "1-2-3",
+    "2-1-3",
+    "1-2-5",
+    "1-3-2",
+    "2-1-5",
+    "2-3-1"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  },
+  {
+   "jcd": 12,
+   "venue": "住之江",
+   "race_no": 9,
+   "title": "スポニチ杯争奪第60 予選",
+   "deadline": "19:14",
+   "confidence": 0.6865,
+   "tickets": [
+    "1-2-4",
+    "1-4-2",
+    "1-2-5",
+    "1-2-6",
+    "1-5-2",
+    "2-1-4"
+   ],
+   "result": null,
+   "payout": null,
+   "hit": null
+  }
+ ],
+ "performance": {
+  "races": 142,
+  "stake": 147500,
+  "payout": 118820,
+  "hits": 51,
+  "virtual": 65
+ },
+ "perf_counted_date": "2026-12-12",
+ "updated_at": "2026-12-12 20:10",
+ "log": [
+  "水面取得 0/14場",
+  "払戻取得 0レース"
+ ],
+ "fetch_ok": false
+}

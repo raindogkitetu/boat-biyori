@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+"""ボート日和 GitHub Pages版 生成スクリプト（GitHub Actionsで15分ごと実行）。
+公式Bファイル（出走表）＋boatrace.jp（水面・払戻）を取得し、自信度モデルで
+上位25%レースを選び、静的HTMLを生成する。取得できない項目は「未取得」。
+状態（実績・当日レース・結果）は data/state.json に保持し、Actionsがコミットする。
+"""
+import html, itertools, json, os, re, subprocess, sys, urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+JST = timezone(timedelta(hours=9))
+VENUES = {1:"桐生",2:"戸田",3:"江戸川",4:"平和島",5:"多摩川",6:"浜名湖",7:"蒲郡",8:"常滑",
+9:"津",10:"三国",11:"びわこ",12:"住之江",13:"尼崎",14:"鳴門",15:"丸亀",16:"児島",
+17:"宮島",18:"徳山",19:"下関",20:"若松",21:"芦屋",22:"福岡",23:"唐津",24:"大村"}
+CLASS_BONUS = {"A1":0.5,"A2":0.25,"B1":0.0,"B2":-0.3}
+TAILWIND_DIR = {"びわこ":"北","江戸川":"南","平和島":"南","浜名湖":"北西","多摩川":"東",
+"芦屋":"北西","鳴門":"北西","津":"南東","三国":"北西","桐生":"南","丸亀":"南西"}
+DIRS = ["北","北東","東","南東","南","南西","西","北西"]
+UA = {"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"}
+
+def fetch(url):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read()
+
+def wind_class(venue, wind_dir):
+    base = TAILWIND_DIR.get(venue)
+    if base is None or wind_dir not in DIRS: return None
+    d = min(abs(DIRS.index(wind_dir)-DIRS.index(base))%8, 8-abs(DIRS.index(wind_dir)-DIRS.index(base))%8)
+    return "tail" if d<=1 else "head" if d>=3 else "cross"
+
+class Model:
+    def __init__(self, params):
+        self.vir = params["venue_in_rate"]
+        self.ms = {int(k):v for k,v in params["makuri_share"].items()}
+        rates = sorted(self.vir.items(), key=lambda kv: kv[1])
+        self.in_weak = {v for v,_ in rates[:8]}
+        self.in_strong = {v for v,_ in rates[-8:]}
+    def tickets(self, venue, wind_dir, wind_speed, wave_cm, racers):
+        wc = wind_class(venue, wind_dir); wind = wind_speed or 0; wave = wave_cm or 0
+        rough = wind>=5 or wave>=5
+        in_adj = (self.vir.get(venue,0.53)-0.53)*2.0
+        bs = []
+        for r in sorted(racers, key=lambda x:x["boat"]):
+            b=r["boat"]; s=(r.get("win") or 0)+0.30*(r.get("local_win") or 0)+(r.get("motor2") or 0)/100.0+CLASS_BONUS.get(r.get("cls"),0.0)
+            if b==1: s+=1.8+in_adj
+            elif b==2: s+=0.6
+            elif b==3: s+=0.05
+            if rough:
+                if b==1: s-=0.10
+                elif b>=4: s+=0.08
+            if wc=="tail" and wind>=3:
+                if b==1: s+=0.15
+                elif b==2: s+=0.10
+            if wc=="head" and wind>=3:
+                if b==1: s-=0.05
+                elif b in (3,4): s+=0.12
+            if b>=3: s+=(self.ms.get(r.get("racer_no"),0.30)-0.30)*0.5
+            bs.append(s)
+        ranked = sorted(itertools.permutations(range(6),3),
+                        key=lambda p:-(bs[p[0]]+0.55*bs[p[1]]+0.35*bs[p[2]]))
+        scores = [bs[p[0]]+0.55*bs[p[1]]+0.35*bs[p[2]] for p in ranked]
+        conf = scores[0]-scores[5]
+        by_boat = {r["boat"]:r for r in racers}; cand=[]
+        for i in range(3,24):
+            t=ranked[i]; adj=scores[i]; head=t[0]+1
+            if wc=="head" and wind>=3 and head>=3: adj+=0.15
+            if wc=="tail" and wind>=3 and head==2: adj+=0.15
+            if rough and head>=4: adj+=0.10
+            if venue in self.in_weak and head>=4: adj+=0.08
+            if venue in self.in_strong and head==1: adj+=0.08
+            adj += (self.ms.get(by_boat[head].get("racer_no"),0.30)-0.30)*0.3
+            cand.append((adj,t))
+        cand.sort(key=lambda x:-x[0])
+        six = ranked[:3]+[t for _,t in cand[:3]]
+        return ["-".join(str(x+1) for x in t) for t in six], round(conf,3)
+
+FW = str.maketrans("０１２３４５６７８９Ｒ：","0123456789R:")
+def parse_bfile(text):
+    entries=[]; jcd=None; race=None; deadline=None; title=""
+    for line in text.splitlines():
+        m=re.match(r"(\d{2})BBGN",line)
+        if m: jcd=int(m.group(1)); continue
+        norm=line.translate(FW)
+        m=re.search(r"^\s*(\d{1,2})R\s+(.+?)\s+H1800m\s+電話投票締切予定(\d{1,2}):(\d{2})",norm)
+        if m and jcd:
+            race=int(m.group(1)); title=m.group(2).strip()
+            deadline=f"{int(m.group(3)):02d}:{m.group(4)}"; continue
+        m=re.match(r"^([1-6])\s+(\d{4}).*?(\d{2})(A1|A2|B1|B2)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+(\d+)\s+([\d.]+)",line)
+        if m and jcd and race:
+            boat=int(m.group(1))
+            if boat==1:
+                entries.append({"jcd":jcd,"venue":VENUES.get(jcd,str(jcd)),"race_no":race,
+                                "title":title,"deadline":deadline,"racers":[]})
+            if entries and entries[-1]["jcd"]==jcd and entries[-1]["race_no"]==race:
+                entries[-1]["racers"].append({"boat":boat,"racer_no":int(m.group(2)),
+                    "cls":m.group(4),"win":float(m.group(5)),"local_win":float(m.group(7)),
+                    "motor2":float(m.group(10))})
+    return [e for e in entries if len(e["racers"])==6]
+
+def fetch_entries(day):
+    url=f"https://www1.mbrace.or.jp/od2/B/{day:%Y%m}/b{day:%y%m%d}.lzh"
+    raw=fetch(url)
+    Path("/tmp/b.lzh").write_bytes(raw)
+    subprocess.run(["7z","x","-y","-o/tmp/bout","/tmp/b.lzh"],check=True,capture_output=True)
+    txt=next(Path("/tmp/bout").rglob("*.txt"))
+    return parse_bfile(txt.read_bytes().decode("shift_jis",errors="replace"))
+
+def fetch_water(day, jcds):
+    """beforeinfo 1Rから場の水面（天気・風速・波高・気温・水温・風向）を取得。失敗場は未取得。"""
+    water={}
+    for jcd in jcds:
+        try:
+            h=fetch(f"https://www.boatrace.jp/owpc/pc/race/beforeinfo?rno=1&jcd={jcd:02d}&hd={day:%Y%m%d}").decode("utf-8",errors="replace")
+            def num(pat):
+                m=re.search(pat,h); return float(m.group(1)) if m else None
+            wind=num(r"風速[^0-9]*(\d+(?:\.\d+)?)\s*m"); wave=num(r"波高[^0-9]*(\d+(?:\.\d+)?)\s*cm")
+            temp=num(r"気温[^0-9]*(\d+(?:\.\d+)?)\s*℃"); wtemp=num(r"水温[^0-9]*(\d+(?:\.\d+)?)\s*℃")
+            m=re.search(r"(晴|曇り|曇|雨|雪)",h); weather=m.group(1) if m else None
+            m=re.search(r"風向[^北南東西]*(北東|南東|南西|北西|北|南|東|西)",h)
+            water[jcd]={"weather":weather,"wind_speed":wind,"wave_cm":wave,"temp":temp,
+                        "water_temp":wtemp,"wind_dir":m.group(1) if m else None}
+        except Exception as e:
+            print(f"water jcd={jcd} failed: {e}",file=sys.stderr)
+    return water
+
+def fetch_results(day):
+    """払戻金一覧から {(jcd,race): (combo,payout)}。失敗時は空。"""
+    out={}
+    try:
+        h=fetch(f"https://www.boatrace.jp/owpc/pc/race/pay?hd={day:%Y%m%d}").decode("utf-8",errors="replace")
+    except Exception as e:
+        print(f"pay fetch failed: {e}",file=sys.stderr); return out
+    # 場ブロックごとに分割（jcdリンクを含む見出しで区切る簡易パース）
+    parts=re.split(r"jcd=(\d{2})",h)
+    for i in range(1,len(parts)-1,2):
+        jcd=int(parts[i]); block=parts[i+1]
+        for m in re.finditer(r"(\d{1,2})R.*?([1-6])-([1-6])-([1-6])[^0-9¥￥]*[¥￥]?\s*([\d,]+)",block,re.S):
+            race=int(m.group(1))
+            if 1<=race<=12 and (jcd,race) not in out:
+                out[(jcd,race)]=(f"{m.group(2)}-{m.group(3)}-{m.group(4)}",
+                                  int(m.group(5).replace(",","")))
+    return out
+
+def main():
+    now=datetime.now(JST); day=now.date()
+    if os.environ.get("FORCE_DATE"):
+        day=datetime.strptime(os.environ["FORCE_DATE"],"%Y-%m-%d").date()
+    state=json.loads((ROOT/"data/state.json").read_text())
+    params=json.loads((ROOT/"data/model_params.json").read_text())
+    model=Model(params)
+    log=[]
+    # 当日分レース（自信度上位）が無ければBファイルから生成
+    if state.get("date")!=str(day) or not state.get("races"):
+        try:
+            entries=fetch_entries(day)
+            log.append(f"Bファイル取得 {len(entries)}レース")
+        except Exception as e:
+            entries=[]; log.append(f"Bファイル取得失敗: {e}")
+        if not entries and state.get("date")!=str(day):
+            # 新しい日の出走表が取れない間は前日のレースを残さない。
+            # 残すと当日の払戻が前日のレースに誤って付き、実績も壊れる。
+            # dateは前日のままにして次回実行で再取得を試みる。
+            state["races"]=[]; state["venues"]=[]; state["water"]={}
+        if entries:
+            water=fetch_water(day,sorted({e['jcd'] for e in entries}))
+            scored=[]
+            for e in entries:
+                w=water.get(e["jcd"],{})
+                tickets,conf=model.tickets(e["venue"],w.get("wind_dir"),w.get("wind_speed"),w.get("wave_cm"),e["racers"])
+                scored.append({**{k:e[k] for k in ("jcd","venue","race_no","title","deadline")},
+                               "confidence":conf,"tickets":tickets,"result":None,"payout":None,"hit":None})
+            scored.sort(key=lambda x:-x["confidence"])
+            top=scored[:max(1,len(scored)//4)]
+            top.sort(key=lambda x:x["deadline"] or "99:99")
+            state["date"]=str(day); state["races"]=top
+            state["venues"]=sorted({e["jcd"] for e in entries})
+            state["water"]={str(k):v for k,v in water.items()}
+            state["perf_counted_date"]=None
+    # 水面更新（当日分がある場合も毎回）。部分取得で取れた場だけ差し替え、
+    # 取れなかった場の前回値を消さない。
+    water_ok=0
+    if state.get("venues"):
+        water=fetch_water(day,state["venues"])
+        water_ok=len(water)
+        merged=dict(state.get("water") or {})
+        merged.update({str(k):v for k,v in water.items()})
+        state["water"]=merged
+        log.append(f"水面取得 {len(water)}/{len(state['venues'])}場")
+    # 結果反映（当日のレースにだけ付ける）
+    results=fetch_results(day) if state.get("date")==str(day) else {}
+    log.append(f"払戻取得 {len(results)}レース")
+    for r in state.get("races",[]):
+        got=results.get((r["jcd"],r["race_no"]))
+        if got and r.get("result") is None:
+            r["result"],r["payout"]=got
+            r["hit"]=got[0] in r["tickets"]
+    # 全レース確定したら実績へ一度だけ加算（6点×100円換算）
+    races=state.get("races",[])
+    if races and all(r.get("result") for r in races) and state.get("perf_counted_date")!=str(day):
+        p=state["performance"]
+        p["races"]+=len(races); p["stake"]+=len(races)*600
+        p["payout"]+=sum(r["payout"] for r in races if r["hit"])
+        p["hits"]+=sum(1 for r in races if r["hit"])
+        state["perf_counted_date"]=str(day)
+    # 何も取得できなかった回は更新時刻を進めない（古い内容を新しく見せない）。
+    fetched = bool(water_ok or results or state.get("date")==str(day) and state.get("races") and any("Bファイル取得" in x and "失敗" not in x for x in log))
+    state["fetch_ok"]=fetched
+    if fetched:
+        state["updated_at"]=now.strftime("%Y-%m-%d %H:%M")
+    state["log"]=log
+    (ROOT/"data/state.json").write_text(json.dumps(state,ensure_ascii=False,indent=1))
+    (ROOT/"index.html").write_text(render(state,now))
+    print("\n".join(log)); print(f"races={len(races)} hits={sum(1 for r in races if r.get('hit'))}")
+
+def fmt(v,unit=""):
+    if v is None: return "未取得"
+    return f"{v:g}{unit}" if isinstance(v,(int,float)) else f"{v}{unit}"
+
+def render(state,now):
+    p=state["performance"]
+    rec=100*p["payout"]/p["stake"] if p["stake"] else 0
+    hitr=100*p["hits"]/p["races"] if p["races"] else 0
+    water=state.get("water",{})
+    venue_rows=""
+    for jcd in range(1,25):
+        w=water.get(str(jcd))
+        if jcd in state.get("venues",[]):
+            if w:
+                rough=(w.get("wind_speed") or 0)>=5 or (w.get("wave_cm") or 0)>=5
+                wd=f" 風向{w['wind_dir']}" if w.get("wind_dir") else ""
+                venue_rows+=f"<div class='venue{' rough' if rough else ''}'><b>{VENUES[jcd]}</b> {fmt(w.get('weather'))} 風速{fmt(w.get('wind_speed'),'m')} 波{fmt(w.get('wave_cm'),'cm')}{wd} 気温{fmt(w.get('temp'),'℃')} 水温{fmt(w.get('water_temp'),'℃')}{' 🌊荒れ水面' if rough else ''}</div>"
+            else:
+                venue_rows+=f"<div class='venue'><b>{VENUES[jcd]}</b> 水面 未取得</div>"
+        else:
+            venue_rows+=f"<div class='venue off'><b>{VENUES[jcd]}</b> 非開催</div>"
+    stamp=(ROOT/"data/stamp_b64.txt").read_text().strip()
+    cards=""
+    for r in state.get("races",[]):
+        res=f"結果 {r['result']} {'払戻¥'+format(r['payout'],',') if r['hit'] else '外れ'}" if r.get("result") else "結果待ち"
+        img=f"<img class='stamp' src='data:image/png;base64,{stamp}' alt='的中'>" if r.get("hit") else ""
+        cards+=(f"<div class='card'><div><b>{r['venue']} {r['race_no']}R</b> 締切{r.get('deadline') or '未取得'} "
+                f"自信度{r['confidence']:.3f}<br>{html.escape(r.get('title') or '')}<br>"
+                f"買い目 {' '.join(r['tickets'])}<br>{res}</div>{img}</div>")
+    if not cards: cards="<p>当日の自信度レースは未取得です。</p>"
+    return f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ボート日和（お試し公開中）</title>
+<style>body{{font-family:sans-serif;margin:0 auto;max-width:720px;padding:12px;line-height:1.6;box-sizing:border-box}}
+*{{box-sizing:border-box}} .venue{{border:1px solid #ccc;border-radius:8px;padding:6px 10px;margin:4px 0}}
+.rough{{background:#fff3cd}} .off{{color:#999}} .card{{display:flex;justify-content:space-between;align-items:center;
+border:1px solid #ccc;border-radius:8px;padding:8px 10px;margin:6px 0;gap:8px}}
+.stamp{{width:84px;height:84px;flex:none}} .badge{{background:#e67e22;color:#fff;border-radius:4px;padding:2px 8px}}
+small{{color:#555}}</style></head><body>
+<h1>ボート日和 <span class="badge">お試し公開中</span></h1>
+<p>全24場の水面コンディションと自信度上位レース。6時〜22時に15分ごとに自動更新。<br>
+更新: {state['updated_at']} JST</p>
+{'' if state.get('fetch_ok',True) else '<p style="background:#fdecea;border:1px solid #e0a3a3;border-radius:8px;padding:6px 10px">⚠️ 公式データを取得できていないため、表示は前回取得時点のものです。</p>'}
+<h2>予想実績</h2>
+<p>{p['races']}レース（仮想{p.get('virtual',0)}含む） 回収率{rec:.1f}% 的中率{hitr:.1f}%<br>
+<small>投資¥{p['stake']:,} 払戻¥{p['payout']:,}（6点×100円換算）</small></p>
+<h2>自信度上位レース（{state.get('date','')}）</h2>{cards}
+<h2>全24場 水面</h2>{venue_rows}
+<details><summary>データの根拠（エビデンス）</summary>
+<p>出走表は公式Bファイル、水面・払戻はboatrace.jp公式ページから取得。自信度は勝率・当地勝率・
+モーター2連率・級別・艇番・会場イン強さ・風波・仕掛け型から120通りを順位付けし、土台3点＋
+選別遊び3点、自信度＝1位と6位のスコア差。過去約5.6万レースの後半検証で自信度上位25%は
+的中率約37.9%・回収率約75.8%（100%未満）。取得できない項目は「未取得」と表示し推測しません。</p></details>
+<p><small>免責: 無料・個人利用のお試し公開です。ノンクレームでお願いします。的中・利益は保証しません。
+参考にする場合は自己責任で。連絡先: muse-r2l2@muse.ai（鬼徹）</small></p>
+</body></html>"""
+
+if __name__=="__main__":
+    main()

@@ -931,9 +931,9 @@
   }
  ],
  "performance": {
-  "races": 142,
-  "stake": 147500,
-  "payout": 118820,
+  "races": 147,
+  "stake": 153500,
+  "payout": 120020,
   "hits": 51,
   "virtual": 65
  },

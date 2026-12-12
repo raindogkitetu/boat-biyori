@@ -250,6 +250,7 @@ def main():
         p["races"]+=len(races); p["stake"]+=len(races)*600
         p["payout"]+=sum(r["payout"] for r in races if r["hit"])
         p["hits"]+=sum(1 for r in races if r["hit"])
+        p["virtual"]=p.get("virtual",0)+len(races)
         state["perf_counted_date"]=str(day)
     # 何も取得できなかった回は更新時刻を進めない（古い内容を新しく見せない）。
     fetched = bool(water_ok or results or state.get("date")==str(day) and state.get("races") and any("Bファイル取得" in x and "失敗" not in x for x in log))
@@ -385,7 +386,7 @@ small{{color:#5a7180}}
 <div class="stat"><b>{rec:.1f}%</b><span>回収率</span></div>
 <div class="stat"><b>{hitr:.1f}%</b><span>的中率</span></div>
 </div>
-<div class="note">※ この{p['races']}レースには<b>仮想記録{p.get('virtual',0)}レース</b>が含まれます。投資¥{p['stake']:,} 払戻¥{p['payout']:,}（6点×100円換算）。回収率は<b>100%を超えていません</b>。</div>
+<div class="note">※ この{p['races']}レースには<b>仮想記録{p.get('virtual',0)}レース</b>が含まれます。投資¥{p['stake']:,} 払戻¥{p['payout']:,}（6点×100円換算）。回収率は<b>100%を超えていません</b>。2026-12-12までは実購入＋仮想65レース、2026-12-13以降は自信度上位レースの仮想記録（6点×100円換算）を加算します。</div>
 <h2>自信度上位レース（{state.get('date','')}）</h2>
 <p class="sub">買い目は選別6点。金色の枠は本日とくに自信度が高い上位10レースです。</p>
 {cards}

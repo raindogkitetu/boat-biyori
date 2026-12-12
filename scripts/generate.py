@@ -128,7 +128,8 @@ def fetch_water(day, jcds):
 
 COMBO=r"([1-6])\s*[-－−]\s*([1-6])\s*[-－−]\s*([1-6])"
 def _text(h):
-    # img alt（場名等）も拾ってからタグ除去
+    # HTMLエンティティ（&yen;等）を戻し、img alt（場名等）も拾ってからタグ除去
+    h=html.unescape(h)
     h=re.sub(r'alt="([^"]*)"',r" \1 ",h)
     t=re.sub(r"<[^>]+>"," ",h)
     return re.sub(r"\s+"," ",t.translate(FW))
@@ -162,7 +163,7 @@ def fetch_results(day, wanted=()):
             text=_text(fetch(f"https://www.boatrace.jp/owpc/pc/race/raceresult?rno={race}&jcd={jcd:02d}&hd={day:%Y%m%d}").decode("utf-8",errors="replace"))
         except Exception as e:
             print(f"raceresult jcd={jcd} r={race} failed: {e}",file=sys.stderr); continue
-        m=re.search(r"3連単\s+"+COMBO+r"\s*[¥￥]\s*([\d,]+)",text)
+        m=re.search(r"3\s*連\s*単.{0,20}?"+COMBO+r"\s*[¥￥]?\s*([\d,]{3,})",text)
         if m:
             out[(jcd,race)]=(f"{m.group(1)}-{m.group(2)}-{m.group(3)}",
                               int(m.group(4).replace(",","")))

@@ -13,7 +13,7 @@
  "perf_counted_date": "2026-12-12",
  "updated_at": "2026-12-12 22:04",
  "log": [
-  "Bファイル取得失敗: ",
+  "Bファイル取得失敗: RuntimeError: RuntimeError('Bファイル解析0件 file=B261213.TXT size=186591')",
   "払戻取得 0レース"
  ],
  "fetch_ok": false,

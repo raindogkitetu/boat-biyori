@@ -4,7 +4,7 @@
 上位25%レースを選び、静的HTMLを生成する。取得できない項目は「未取得」。
 状態（実績・当日レース・結果）は data/state.json に保持し、Actionsがコミットする。
 """
-import html, itertools, json, os, re, subprocess, sys, urllib.request
+import html, itertools, json, os, re, subprocess, sys, unicodedata, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -77,27 +77,61 @@ class Model:
         return ["-".join(str(x+1) for x in t) for t in six], round(conf,3)
 
 FW = str.maketrans("０１２３４５６７８９Ｒ：","0123456789R:")
+def _norm(line):
+    # Bファイルは全角混じり（１Ｒ・Ｈ１８００ｍ・全角空白・全角数字）。
+    # NFKCで半角へ寄せてから照合する（旧実装はＨ/ｍが残りレース行が全滅した）。
+    return unicodedata.normalize("NFKC",line).translate(FW)
+
 def parse_bfile(text):
     entries=[]; jcd=None; race=None; deadline=None; title=""
-    for line in text.splitlines():
-        m=re.match(r"(\d{2})BBGN",line)
-        if m: jcd=int(m.group(1)); continue
-        norm=line.translate(FW)
-        m=re.search(r"^\s*(\d{1,2})R\s+(.+?)\s+H1800m\s+電話投票締切予定(\d{1,2}):(\d{2})",norm)
-        if m and jcd:
-            race=int(m.group(1)); title=m.group(2).strip()
-            deadline=f"{int(m.group(3)):02d}:{m.group(4)}"; continue
-        m=re.match(r"^([1-6])\s+(\d{4}).*?(\d{2})(A1|A2|B1|B2)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+(\d+)\s+([\d.]+)",line)
+    cur=None
+    for raw in text.splitlines():
+        line=_norm(raw)
+        m=re.search(r"(\d{2})\s*BBGN",line)
+        if m: jcd=int(m.group(1)); race=None; cur=None; continue
+        # レース行: 「1R 予選 H1800m 電話投票締切予定10:30」等の緩い形。
+        # 締切時刻が別行/欠落でもレース番号だけ拾う。
+        m=re.match(r"^\s*(\d{1,2})\s*R(?![0-9A-Za-z])\s+(\S.*)$",line)
+        if m and jcd and 1<=int(m.group(1))<=12:
+            race=int(m.group(1)); cur=None
+            rest=m.group(2)
+            tm=re.search(r"(\d{1,2}):(\d{2})",rest) or re.search(r"(\d{1,2})時(\d{2})分",rest)
+            deadline=f"{int(tm.group(1)):02d}:{tm.group(2)}" if tm else None
+            title=re.sub(r"\s*H\s*1800\s*m.*$","",rest).strip()
+            title=re.sub(r"\s*電話投票.*$","",title).strip()
+            continue
+        if jcd and race and cur is None and "締切" in line:
+            tm=re.search(r"(\d{1,2}):(\d{2})",line) or re.search(r"(\d{1,2})時(\d{2})分",line)
+            if tm: deadline=f"{int(tm.group(1)):02d}:{tm.group(2)}"
+            continue
+        # 選手行: 艇番 登録番号 名前 支部 体重 級別 全国勝率 2率 当地勝率 2率 モーター番号 2率 …
+        # 体重と級別の空白有無・名前への登録番号密着など固定長の揺れを許容し、
+        # 級別の後ろの数値列をトークンで拾う。
+        m=re.match(r"^\s*([1-6])\s+(\d{4})(?!\d).*?(A1|A2|B1|B2)(?![0-9A-Za-z])\s*(.*)$",line)
         if m and jcd and race:
+            nums=re.findall(r"\d+(?:\.\d+)?",m.group(4))
+            if len(nums)<4: continue
+            nums+=["0"]*(6-len(nums))
             boat=int(m.group(1))
-            if boat==1:
-                entries.append({"jcd":jcd,"venue":VENUES.get(jcd,str(jcd)),"race_no":race,
-                                "title":title,"deadline":deadline,"racers":[]})
-            if entries and entries[-1]["jcd"]==jcd and entries[-1]["race_no"]==race:
-                entries[-1]["racers"].append({"boat":boat,"racer_no":int(m.group(2)),
-                    "cls":m.group(4),"win":float(m.group(5)),"local_win":float(m.group(7)),
-                    "motor2":float(m.group(10))})
+            if cur is None or cur["jcd"]!=jcd or cur["race_no"]!=race:
+                cur={"jcd":jcd,"venue":VENUES.get(jcd,str(jcd)),"race_no":race,
+                     "title":title,"deadline":deadline,"racers":[]}
+                entries.append(cur)
+            if any(r["boat"]==boat for r in cur["racers"]): continue
+            cur["racers"].append({"boat":boat,"racer_no":int(m.group(2)),
+                "cls":m.group(3),"win":float(nums[0]),"local_win":float(nums[2]),
+                "motor2":float(nums[5])})
     return [e for e in entries if len(e["racers"])==6]
+
+def decode_bfile(raw):
+    """cp932/shift_jis/euc_jp/utf-8を試し、BBGN・級別が最も拾える読みを選ぶ。"""
+    best=None
+    for enc in ("cp932","shift_jis","euc_jp","utf-8"):
+        try: text=raw.decode(enc)
+        except (UnicodeDecodeError,LookupError): continue
+        score=text.count("BBGN")*10+len(re.findall(r"\b[AB][12]\b",_norm(text)))-text.count("�")*5
+        if best is None or score>best[0]: best=(score,text)
+    return best[1] if best else raw.decode("cp932",errors="replace")
 
 def fetch_entries(day):
     url=f"https://www1.mbrace.or.jp/od2/B/{day:%Y%m}/b{day:%y%m%d}.lzh"
@@ -116,9 +150,15 @@ def fetch_entries(day):
     txts=[p for p in files if p.suffix.lower()==".txt"] or files
     if not txts:
         raise RuntimeError(f"展開後にファイルなし 7z出力={r.stdout[-500:]}")
-    entries=parse_bfile(txts[0].read_bytes().decode("shift_jis",errors="replace"))
+    text=decode_bfile(txts[0].read_bytes())
+    entries=parse_bfile(text)
     if not entries:
-        raise RuntimeError(f"Bファイル解析0件 file={txts[0].name} size={txts[0].stat().st_size}")
+        lines=text.splitlines()
+        diag=(f"行数={len(lines)} BBGN={text.count('BBGN')} "
+              f"級別={len(re.findall(r'[AB][12]',_norm(text)))} "
+              f"締切={text.count('締切')}")
+        head=" / ".join(_norm(l).strip()[:120] for l in lines[:20])
+        raise RuntimeError(f"Bファイル解析0件 file={txts[0].name} size={txts[0].stat().st_size} {diag} 先頭20行: {head}")
     return entries
 
 def fetch_water(day, jcds):

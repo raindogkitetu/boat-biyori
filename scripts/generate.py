@@ -289,41 +289,41 @@ def render(state,now):
 <title>ボート日和（お試し公開中）</title>
 <style>
 *{{box-sizing:border-box}}
-body{{font-family:-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif;margin:0;background:#e9eff4;color:#12242f;line-height:1.6}}
+body{{font-family:-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif;margin:0;background:#e9eff4;color:#12242f;line-height:1.55;font-size:15px}}
 .wrap{{max-width:720px;margin:0 auto;padding:0 12px 24px}}
-.hero{{background:linear-gradient(135deg,#06344d 0%,#0a5d86 45%,#0b8a9c 100%);color:#fff;padding:28px 16px 22px}}
+.hero{{background:linear-gradient(135deg,#06344d 0%,#0a5d86 45%,#0b8a9c 100%);color:#fff;padding:20px 14px 16px}}
 .hero .inner{{max-width:720px;margin:0 auto}}
-.hero h1{{margin:0;font-size:34px;letter-spacing:.02em}}
-.badge{{background:#f6c945;color:#3a2c00;border-radius:999px;padding:4px 14px;font-size:15px;font-weight:700;vertical-align:middle;white-space:nowrap}}
-.hero p{{margin:14px 0 0;font-size:15px}}
-.pill{{display:inline-block;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.10);border-radius:10px;padding:5px 14px;margin:12px 8px 0 0;font-size:14px}}
-h2{{font-size:23px;margin:26px 0 6px}}
+.hero h1{{margin:0;font-size:27px;letter-spacing:.02em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}}
+.badge{{background:#f6c945;color:#3a2c00;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;white-space:nowrap}}
+.hero p{{margin:10px 0 0;font-size:14px;line-height:1.55}}
+.pill{{display:inline-block;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.10);border-radius:9px;padding:3px 11px;margin:9px 6px 0 0;font-size:13px}}
+h2{{font-size:20px;margin:20px 0 4px}}
 .sub{{color:#5a7180;font-size:14px;margin:0 0 12px}}
 .stats{{display:flex;gap:10px}}
-.stat{{flex:1;background:#fff;border:1px solid #c9d8e2;border-radius:16px;padding:14px 4px;text-align:center}}
-.stat b{{display:block;font-size:28px;color:#0a6ea8}}
+.stat{{flex:1;background:#fff;border:1px solid #c9d8e2;border-radius:14px;padding:10px 4px;text-align:center}}
+.stat b{{display:block;font-size:23px;color:#0a6ea8}}
 .stat span{{color:#5a7180;font-size:13px}}
 .note{{background:#fff;border:1px solid #c9d8e2;border-radius:16px;padding:12px 16px;margin-top:12px;font-size:14px}}
 .venue{{background:#fff;border:1px solid #c9d8e2;border-radius:12px;padding:7px 12px;margin:5px 0;font-size:14px}}
 .rough{{background:#fff3cd;border-color:#e3c878}} .off{{color:#93a7b4}}
 .card{{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1.5px solid #c9d8e2;
-border-radius:16px;padding:12px 14px;margin:10px 0;gap:8px}}
+border-radius:14px;padding:10px 12px;margin:8px 0;gap:8px}}
 .card.gold{{border-color:#c98a12;border-width:2px}}
 .cardmain{{flex:1;min-width:0}}
 .cardhead{{display:flex;align-items:center;gap:8px;flex-wrap:wrap}}
-.deadline{{color:#0a6ea8;font-weight:800;font-size:18px}}
+.deadline{{color:#0a6ea8;font-weight:800;font-size:16px}}
 .rno{{background:#dcebf3;border-radius:7px;padding:1px 9px;font-weight:700}}
 .topbadge{{background:#fdf0d0;border:1px solid #e3c878;color:#9a6a00;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700}}
 .conf{{margin-left:auto;text-align:right;line-height:1.1}}
 .conf small{{display:block;color:#5a7180;font-size:11px}}
-.conf b{{font-size:22px}}
+.conf b{{font-size:19px}}
 .bar{{height:6px;background:#dce8ef;border-radius:99px;margin:10px 0;overflow:hidden}}
 .bar span{{display:block;height:100%;background:linear-gradient(90deg,#0a6ea8,#0aa08c);border-radius:99px}}
 .title{{color:#42586a;font-size:14px}}
 .chips{{margin:6px 0}}
 .chip{{display:inline-block;background:#f2f7fa;border:1px solid #c9d8e2;border-radius:9px;padding:3px 12px;margin:2px 4px 2px 0;font-weight:700}}
 .res{{font-size:14px;color:#42586a}}
-.stamp{{width:84px;height:84px;flex:none}}
+.stamp{{width:72px;height:72px;flex:none}}
 .warn{{background:#fdecea;border:1px solid #e0a3a3;border-radius:12px;padding:8px 12px}}
 details{{background:#fff;border:1px solid #c9d8e2;border-radius:16px;padding:12px 16px;margin-top:20px}}
 small{{color:#5a7180}}

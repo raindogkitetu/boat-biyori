@@ -126,28 +126,48 @@ def fetch_water(day, jcds):
             print(f"water jcd={jcd} failed: {e}",file=sys.stderr)
     return water
 
-def fetch_results(day):
-    """払戻金一覧から {(jcd,race): (combo,payout)}。失敗時は空。"""
+COMBO=r"([1-6])\s*[-－−]\s*([1-6])\s*[-－−]\s*([1-6])"
+def _text(h):
+    # img alt（場名等）も拾ってからタグ除去
+    h=re.sub(r'alt="([^"]*)"',r" \1 ",h)
+    t=re.sub(r"<[^>]+>"," ",h)
+    return re.sub(r"\s+"," ",t.translate(FW))
+
+def fetch_results(day, wanted=()):
+    """払戻 {(jcd,race):(combo,payout)}。一覧→個別結果ページの順で堅牢に。"""
     out={}
-    try:
-        h=fetch(f"https://www.boatrace.jp/owpc/pc/race/pay?hd={day:%Y%m%d}").decode("utf-8",errors="replace")
-    except Exception as e:
-        print(f"pay fetch failed: {e}",file=sys.stderr); return out
-    # タグ除去して場名見出しで分割。払戻一覧は「場名 … 1R 1-2-3 ¥1,230 …」形式想定。
-    text=re.sub(r"<[^>]+>"," ",h); text=re.sub(r"\s+"," ",text)
-    names=sorted(VENUES.items(),key=lambda kv:-len(kv[1]))
-    pat="("+"|".join(re.escape(n) for _,n in names)+")"
-    parts=re.split(pat,text)
-    name2jcd={n:j for j,n in VENUES.items()}
-    for i in range(1,len(parts)-1,2):
-        jcd=name2jcd[parts[i]]; block=parts[i+1]
-        for m in re.finditer(r"(\d{1,2})R\s+([1-6])-([1-6])-([1-6])\s*[¥￥]?\s*([\d,]+)",block):
-            race=int(m.group(1))
-            if 1<=race<=12 and (jcd,race) not in out:
-                out[(jcd,race)]=(f"{m.group(2)}-{m.group(3)}-{m.group(4)}",
-                                  int(m.group(5).replace(",","")))
-    if not out:
-        print(f"pay parse 0 sample: {text[:800]}",file=sys.stderr)
+    for url in (f"https://www.boatrace.jp/owpc/pc/race/pay?hd={day:%Y%m%d}",
+                f"https://boatrace.jp/owpc/pc/race/pay?hd={day:%Y%m%d}"):
+        try:
+            text=_text(fetch(url).decode("utf-8",errors="replace"))
+        except Exception as e:
+            print(f"pay fetch failed {url}: {e}",file=sys.stderr); continue
+        names=sorted(VENUES.items(),key=lambda kv:-len(kv[1]))
+        pat="("+"|".join(re.escape(n) for _,n in names)+")"
+        parts=re.split(pat,text); name2jcd={n:j for j,n in VENUES.items()}
+        for i in range(1,len(parts)-1,2):
+            jcd=name2jcd[parts[i]]; block=parts[i+1]
+            for m in re.finditer(r"(\d{1,2})R\b.{0,40}?"+COMBO+r"\s*[¥￥]?\s*([\d,]{3,})",block):
+                race=int(m.group(1))
+                if 1<=race<=12 and (jcd,race) not in out:
+                    out[(jcd,race)]=(f"{m.group(2)}-{m.group(3)}-{m.group(4)}",
+                                      int(m.group(5).replace(",","")))
+        print(f"pay list {url} -> {len(out)}",file=sys.stderr)
+        if out: break
+        print(f"pay parse 0 sample: {text[:1000]}",file=sys.stderr)
+    # 個別結果ページ（raceresult）で未取得分を補完: 「3連単 3 - 1 - 4 ¥14,150」形式
+    for jcd,race in wanted:
+        if (jcd,race) in out: continue
+        try:
+            text=_text(fetch(f"https://www.boatrace.jp/owpc/pc/race/raceresult?rno={race}&jcd={jcd:02d}&hd={day:%Y%m%d}").decode("utf-8",errors="replace"))
+        except Exception as e:
+            print(f"raceresult jcd={jcd} r={race} failed: {e}",file=sys.stderr); continue
+        m=re.search(r"3連単\s+"+COMBO+r"\s*[¥￥]\s*([\d,]+)",text)
+        if m:
+            out[(jcd,race)]=(f"{m.group(1)}-{m.group(2)}-{m.group(3)}",
+                              int(m.group(4).replace(",","")))
+        else:
+            print(f"raceresult parse0 jcd={jcd} r={race} sample:{text[:400]}",file=sys.stderr)
     return out
 
 def main():
@@ -196,7 +216,8 @@ def main():
         state["water"]=merged
         log.append(f"水面取得 {len(water)}/{len(state['venues'])}場")
     # 結果反映（当日のレースにだけ付ける）
-    results=fetch_results(day) if state.get("date")==str(day) else {}
+    wanted=[(r["jcd"],r["race_no"]) for r in state.get("races",[]) if not r.get("result")]
+    results=fetch_results(day,wanted) if state.get("date")==str(day) else {}
     log.append(f"払戻取得 {len(results)}レース")
     for r in state.get("races",[]):
         got=results.get((r["jcd"],r["race_no"]))

@@ -1,31 +1,42 @@
 name: ボート日和 自動更新
-# 多重化 v6（2026-12-14 朝スタート完全予防）
-# 核心: 06:02に「生成」しない。前夜18時以降の通常生成で翌日Bファイルを
-# プリ生成し、朝はネットワーク無しで昇格するだけにする（generate.py v6）。
-# 起床ポイント: 夜間連鎖は04:52/05:22/05:47/06:02に必ず着地し、各回昇格を試みる。
-# 当日化していない朝は5分バーストで再試行。生成がtimeout killされても
-# チェックポイントstateをcommit/deployする（always）。skipでも連鎖は切らない。
-# 朝の再起動失敗対策（三重）:
-#   ①自己連鎖は夜も止まらない。22時〜翌6時は生成せず ping 連鎖を約170分刻みで
-#     つなぎ、06:02に生成実行を起動する（朝の「再起動」自体が不要）。
-#   ②schedule 3系統（:02系/:07系/:12系）。連鎖が切れてもどれかが生成し連鎖再開。
-#   ③別ワークフロー watchdog.yml（独立連鎖＋schedule）が鮮度を見て、
-#     止まっていれば update を dispatch して連鎖を蘇らせる。Mac不要・承認不要。
-# Mac切断対策: 修復経路は全てGitHub内部（連鎖／schedule／watchdog dispatch）。
-#   Mac Run・PAT・外部サービス・承認カードは使わない。
-# 鮮度ガード: 更新10分以内は skip（連鎖もしない）＝重複連鎖は1本に収束。
-# 連鎖dispatch前に他dispatch実行（in_progress/queued）があれば譲る（重複剪定）。
+# 多重化 v7（2026-12-14 v6監査B修正）
+# 配置先は .github/workflows/update.yml（ファイル名を変えると自己dispatchが404になる）。
+# Mac・PAT・外部サービス・承認カードは使わない。修復は全てGitHub内部で完結する。
+#
+# v6からの主な修正:
+#  朝: 昇格を06:02単発から04:52開始に前倒し（04:30以降・当日化前はsource不問で生成）。
+#      watchdogの05:57 dispatchが夜pingで空振りする穴を解消。
+#      22時プリ生成取り直しをguardが塞いでいた穴を解消（next_try_atで55分スロットル）。
+#      昇格時はapt導入を省略し生成を150秒で打ち切って即commit/deploy（水面待ちで
+#      昇格公開が06:10を跨がない）。当日化失敗の朝は5分バースト。
+#  連鎖死: guard/checkout失敗でmode空→chain不発、を廃止。chainはalways()で必ず起動し、
+#      deploy完了にも依存しない。dispatchは4回・指数待機、既定ブランチをAPI文脈から取得。
+#  schedule: 夜間（JST22-06）にscheduleが無かった穴に疎な夜間枠を追加。
+#      schedule起動runも連鎖を引き継げるが、早期剪定＋chain concurrencyで1本に収束。
+#  deploy: concurrencyで直列化＋失敗時2回再試行。fresh-skipで再deployできない穴は
+#      watchdogの公開ページ照合→source=redeploy（生成なし再deploy）で塞ぐ。
+#  二重連鎖: chain job自体にconcurrency（同時sleepは1本、pendingは1件だけ残る）。
+#      剪定はper_page=100＋jobs APIでchain job実在を確認し、リーダー方式で相互死を防ぐ。
+#  commit: rebase競合の -X ours は「相手側優先」だったため -X theirs に修正。
+#      push最終失敗は無言成功にせずexit 1（deploy/chainはalwaysで継続）。
 on:
   schedule:
+    # GitHub cronはUTC。以下はJST 06:02-21:47 を5分刻み（3系統ずらし）
     - cron: "2,17,32,47 21-23,0-12 * * *"
     - cron: "7,22,37,52 21-23,0-12 * * *"
     - cron: "12,27,42,57 21-23,0-12 * * *"
+    # 夜間救済枠（JST 22:02 / 01:02 / 04:02、23:07 / 02:07 / 05:07）。
+    # 連鎖が夜に死んでもschedule単独で連鎖再開・22時取り直し・朝昇格ができる。
+    - cron: "2 13,16,19 * * *"
+    - cron: "7 14,17,20 * * *"
   workflow_dispatch:
     inputs:
       source:
-        description: "manual=手動Run（強制生成） / chain=自己連鎖・watchdog起動"
+        description: "manual=手動Run（強制生成） / chain=自己連鎖・watchdog起動 / redeploy=生成なし再deploy"
         required: false
         default: "manual"
+        type: choice
+        options: [manual, chain, redeploy]
   push:
     branches: [main]
     paths:
@@ -40,19 +51,22 @@ permissions:
   actions: write
 jobs:
   update:
-    # 競合対策: concurrencyはupdateジョブだけ（workflow全体だとpending連鎖runが
-    # 後続scheduleに取り消され連鎖が死ぬ穴があった）
     concurrency:
       group: boat-biyori-update-job
       cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     outputs:
       mode: ${{ steps.guard.outputs.mode }}
     steps:
+      # checkout失敗でもguardとchainを殺さない（次回runが再試行する）
       - uses: actions/checkout@v4
-      - name: モード判定（generate / ping / skip）
+        continue-on-error: true
+        with:
+          fetch-depth: 50
+      - name: モード判定（generate / ping / skip / redeploy）
         id: guard
+        if: always()
         env:
           EVENT: ${{ github.event_name }}
           SOURCE: ${{ inputs.source }}
@@ -61,44 +75,97 @@ jobs:
           import json, os, datetime
           JST = datetime.timezone(datetime.timedelta(hours=9))
           now = datetime.datetime.now(JST)
+          today = str(now.date())
+          tomorrow = str(now.date() + datetime.timedelta(days=1))
           event = os.environ.get("EVENT", "")
           source = os.environ.get("SOURCE", "")
-          fresh = False; next_ready = False; state_date = None
+
+          def parse_ts(v):
+              for fmt in ("%Y-%m-%d %H:%M", "%Y-%m-%d %H:%M:%S"):
+                  try:
+                      return datetime.datetime.strptime(str(v), fmt).replace(tzinfo=JST)
+                  except Exception:
+                      pass
+              try:
+                  d = datetime.datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+                  return d.astimezone(JST) if d.tzinfo else d.replace(tzinfo=JST)
+              except Exception:
+                  return None
+
+          state = {}
           try:
-              s = json.load(open("data/state.json"))
-              state_date = s.get("date")
-              upd = datetime.datetime.strptime(s["updated_at"], "%Y-%m-%d %H:%M").replace(tzinfo=JST)
-              age = (now - upd).total_seconds() / 60
-              fresh = (s.get("date") == str(now.date()) and age < 10)
-              nd = s.get("next_day") or {}
-              tomorrow = str(now.date() + datetime.timedelta(days=1))
-              next_ready = nd.get("date") in (str(now.date()), tomorrow) and bool(nd.get("races"))
-          except Exception:
-              fresh = False
-          daytime = 6 <= now.hour < 22
-          if source == "manual" or event == "push":
-              mode = "generate"          # 手動・コード変更は強制生成（夜でも検証できる）
-          elif daytime:
+              state = json.load(open("data/state.json"))
+          except Exception as e:
+              print(f"state読み失敗（生成側で回復を試みる）: {e!r}")
+          state_date = state.get("date")
+          upd = parse_ts(state.get("updated_at"))
+          age = (now - upd).total_seconds() / 60 if upd else None
+          # 未来時刻のstateでfresh判定が永久化しないよう下限も見る
+          fresh = state_date == today and age is not None and -5 <= age < 10
+          nd = state.get("next_day") or {}
+          next_ready = nd.get("date") in (today, tomorrow) and bool(nd.get("races"))
+          promote_ready = state_date != today and nd.get("date") == today and bool(nd.get("races"))
+          # 22時取り直し: 18時版プリ生成はナイター場が欠けうるため22時以降に1回更新する
+          prepared = parse_ts(nd.get("prepared_at"))
+          need_retake = (22 <= now.hour and nd.get("date") == tomorrow
+                         and (prepared is None or prepared.hour < 22))
+          need_pregen = 22 <= now.hour and nd.get("date") != tomorrow
+          last_try = parse_ts(state.get("next_try_at"))
+          try_due = last_try is None or (now - last_try).total_seconds() >= 55 * 60
+          outage = age is None or age > 26 * 60  # 丸1日以上止まっている異常系
+
+          if source == "redeploy":
+              mode = "redeploy"
+          elif source == "manual" or event == "push":
+              mode = "generate"
+          elif state_date != today and (now.hour >= 6 or now.hour * 60 + now.minute >= 270):
+              # 04:30以降の当日化前はsource不問で生成（昇格 or B取得）。
+              # v6は06時前chain/watchdog dispatchがpingになり昇格が06:02単発だった。
+              mode = "generate"
+          elif 6 <= now.hour < 22:
               mode = "skip" if fresh else "generate"
-          elif source == "chain":
-              # 夜: 翌日プリ生成が無ければ生成（プリ生成試行）、あればping
-              mode = "ping" if next_ready else "generate"
+          elif state_date == today and now.hour < 6:
+              mode = "ping"  # 昇格済みの早朝。06時の通常生成まで待つ（翌日プリ生成はしない）
+          elif 22 <= now.hour:
+              # 夜: 取り直し／プリ生成が要り、かつスロットル明けの時だけ生成。
+              # それ以外はpingで連鎖だけ維持（schedule起動でも同じ判定で救済できる）。
+              mode = "generate" if (need_retake or need_pregen) and try_due else "ping"
+          elif outage:
+              mode = "generate"  # 深夜でも長期停止からの回復を優先
           else:
-              mode = "skip"              # 夜のschedule等は連鎖を増やさない
-          print(f"JST {now:%Y-%m-%d %H:%M} event={event} source={source} fresh={fresh} next_ready={next_ready} state_date={state_date} mode={mode}")
+              # 00:00-04:30・当日化前・プリ生成なし: generate.pyはこの時間帯に
+              # 翌日プリ生成をせず、B取得失敗で前日ページを空にしうるため生成しない。
+              # ping連鎖で04:52の昇格／B取得までつなぐ。
+              mode = "ping"
+          gen_timeout = 150 if promote_ready else 360
+          print(f"JST {now:%Y-%m-%d %H:%M} event={event} source={source} state_date={state_date} "
+                f"age={age} fresh={fresh} next_ready={next_ready} promote_ready={promote_ready} "
+                f"need_retake={need_retake} need_pregen={need_pregen} try_due={try_due} mode={mode}")
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-              f.write(f"mode={mode}\n")
+              f.write(f"mode={mode}\npromote={str(promote_ready).lower()}\ngen_timeout={gen_timeout}\n")
           PY
-      - name: 公式データ取得→ページ生成（6分上限。失敗時は次回連鎖が再生成）
+      - name: 公式データ取得→ページ生成（昇格時は150秒で打ち切り即公開）
         if: steps.guard.outputs.mode == 'generate'
-        timeout-minutes: 6
-        continue-on-error: true   # kill/失敗でもチェックポイントcommitへ進む
+        timeout-minutes: 8
+        continue-on-error: true
+        env:
+          GEN_TIMEOUT: ${{ steps.guard.outputs.gen_timeout }}
+          PROMOTE: ${{ steps.guard.outputs.promote }}
         run: |
-          if ! command -v 7z >/dev/null 2>&1; then
-            timeout 90 sudo apt-get update -qq && timeout 60 sudo apt-get install -y -qq p7zip-full > /dev/null || echo "7z導入失敗（プリ生成昇格のみで続行）"
+          # 昇格はネットワーク不要。apt導入で朝の公開を遅らせない。
+          if [ "$PROMOTE" != "true" ] && ! command -v 7z >/dev/null 2>&1; then
+            timeout 90 sudo apt-get update -qq && timeout 60 sudo apt-get install -y -qq p7zip-full > /dev/null || echo "7z導入失敗（昇格・前回値で続行）"
           fi
-          python3 scripts/generate.py
-          python3 - <<'PY'
+          set +e
+          timeout --signal=TERM -k 15 "${GEN_TIMEOUT:-360}" python3 scripts/generate.py
+          rc=$?
+          set -e
+          if [ "$rc" = 124 ] || [ "$rc" = 137 ]; then
+            echo "::warning::generateを${GEN_TIMEOUT}秒で打ち切り。チェックポイントをcommit/deployし、続きは次回runで enrich する"
+          elif [ "$rc" != 0 ]; then
+            echo "::warning::generate失敗 rc=$rc。チェックポイントがあればcommit/deployする"
+          fi
+          python3 - <<'PY' || true
           import json
           s = json.load(open("data/state.json"))
           print("state date=", s.get("date"), "updated_at=", s.get("updated_at"),
@@ -106,78 +173,116 @@ jobs:
                 "venues=", len(s.get("venues", [])), "log=", s.get("log"))
           PY
       - name: 状態をコミット
-        if: always() && steps.guard.outputs.mode == 'generate'
+        if: always() && steps.guard.outputs.mode == 'generate' && github.ref_name == github.event.repository.default_branch
+        timeout-minutes: 4
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
+          BRANCH="${DEFAULT_BRANCH:-main}"
           git config user.name "boat-biyori-bot"
           git config user.email "actions@github.com"
-          git add data/state.json index.html archive
-          if ! git diff --cached --quiet; then
-            git commit -m "auto update $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST')"
-            # 競合対策: 生成物は最新（ours）優先でrebaseし、push競合は3回まで再試行
-            for i in 1 2 3; do
-              git pull --rebase -X ours origin main || { git rebase --abort; git fetch origin main; git reset --soft origin/main; git add data/state.json index.html archive; git commit -m "auto update retry $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST')" || true; }
-              if git push; then break; fi
-              echo "push競合 try$i"; sleep 10
-              if [ "$i" = 3 ]; then echo "push失敗。次回実行が再生成する"; fi
+          add_paths() {
+            for p in data/state.json index.html archive; do
+              if [ -e "$p" ]; then git add -A -- "$p"; fi
             done
+          }
+          add_paths
+          if git diff --cached --quiet; then
+            echo "変更なし"
+            exit 0
           fi
+          git commit -m "auto update $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST')"
+          for i in 1 2 3; do
+            # rebase競合では ours=相手(origin) / theirs=自分の生成物。生成物を優先する。
+            if ! git pull --rebase -X theirs origin "$BRANCH"; then
+              git rebase --abort || true
+              git fetch origin "$BRANCH"
+              git reset --soft "origin/$BRANCH"
+              add_paths
+              if ! git diff --cached --quiet; then
+                git commit -m "auto update retry $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST')"
+              fi
+            fi
+            if git push origin "HEAD:$BRANCH"; then
+              exit 0
+            fi
+            echo "push競合 try$i"
+            sleep $((i * 10))
+          done
+          echo "::error::push失敗。deployはartifactで公開するがstateは未永続化。次回runが再生成する"
+          exit 1
       - uses: actions/configure-pages@v5
-        if: always() && steps.guard.outputs.mode == 'generate'
+        if: always() && (steps.guard.outputs.mode == 'generate' || steps.guard.outputs.mode == 'redeploy') && github.ref_name == github.event.repository.default_branch
+        timeout-minutes: 2
       - uses: actions/upload-pages-artifact@v3
-        if: always() && steps.guard.outputs.mode == 'generate'
+        id: upload1
+        if: always() && (steps.guard.outputs.mode == 'generate' || steps.guard.outputs.mode == 'redeploy') && github.ref_name == github.event.repository.default_branch
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          path: .
+      - uses: actions/upload-pages-artifact@v3
+        if: always() && steps.upload1.outcome == 'failure' && github.ref_name == github.event.repository.default_branch
+        timeout-minutes: 3
         with:
           path: .
   deploy:
     needs: update
-    if: always() && needs.update.outputs.mode == 'generate'
+    if: always() && (needs.update.outputs.mode == 'generate' || needs.update.outputs.mode == 'redeploy') && github.ref_name == github.event.repository.default_branch
+    # 同時deployの競合失敗と古いartifactの後勝ちを防ぐ（pendingは最新1件だけ残る）
+    concurrency:
+      group: boat-biyori-pages
+      cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
-  # 自己連鎖。deploy失敗でも止めない（always）。skip実行は連鎖しない（剪定）。
-  # 昼は12分、夜は約170分刻みのpingホップで06:02の生成までつなぐ。
+        continue-on-error: true
+      - name: deploy再試行前の待機
+        if: failure()
+        run: sleep 30
+      - id: deployment2
+        if: failure()
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: deploy再々試行前の待機
+        if: failure()
+        run: sleep 60
+      - id: deployment3
+        if: failure()
+        uses: actions/deploy-pages@v4
+  # 自己連鎖。mode空・deploy失敗・update失敗でも止めない（always）。
+  # chain job自体のconcurrencyで同時sleepは1本だけになり、二重連鎖は収束する。
   chain:
-    needs: [update, deploy]
-    if: always() && needs.update.outputs.mode != ''   # skipでも連鎖維持（剪定で1本化）
+    needs: update
+    if: always()
+    concurrency:
+      group: boat-biyori-update-chain
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
+        continue-on-error: true
       - name: 待機時間を計算して次回を起動
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
+          EVENT: ${{ github.event_name }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           python3 - <<'PY'
           import datetime, json, os, time, urllib.request
           JST = datetime.timezone(datetime.timedelta(hours=9))
-          now = datetime.datetime.now(JST)
-          # 当日化できていない朝は5分バースト（06:10チェック前に複数回試行）
-          state_date = None
-          try: state_date = json.load(open("data/state.json")).get("date")
-          except Exception: pass
-          if 5 <= now.hour < 9 and state_date != str(now.date()):
-              wait = 300
-          elif 6 <= now.hour < 21 or (now.hour == 21 and now.minute < 45):
-              wait = 720
-          else:
-              # 起床ポイントへ必ず着地: 04:52 / 05:22 / 05:47 / 06:02（昇格試行を分散）
-              wakes = []
-              for d in (0, 1):
-                  base = now + datetime.timedelta(days=d)
-                  for hh, mm in ((4,52),(5,22),(5,47),(6,2)):
-                      wakes.append(base.replace(hour=hh, minute=mm, second=0, microsecond=0))
-              target = min(w for w in wakes if w > now + datetime.timedelta(minutes=2))
-              wait = min(int((target - now).total_seconds()), 95 * 60)
-          print(f"JST {now:%H:%M} chain wait {wait}s")
-          time.sleep(wait)
           token = os.environ["GH_TOKEN"]; repo = os.environ["REPO"]
-          run_id = int(os.environ["RUN_ID"])
+          run_id = int(os.environ["RUN_ID"]); event = os.environ.get("EVENT", "")
+          branch = os.environ.get("DEFAULT_BRANCH") or "main"
+
           def api(method, path, body=None):
               req = urllib.request.Request(
                   f"https://api.github.com/repos/{repo}{path}",
@@ -185,29 +290,95 @@ jobs:
                   data=json.dumps(body).encode() if body else None,
                   headers={"Authorization": f"Bearer {token}",
                            "Accept": "application/vnd.github+json",
-                           "Content-Type": "application/json"})
-              with urllib.request.urlopen(req, timeout=30) as r:
+                           "Content-Type": "application/json",
+                           "User-Agent": "boat-biyori-chain"})
+              with urllib.request.urlopen(req, timeout=20) as r:
                   return r.status, r.read()
-          # 重複剪定（リーダー方式）: 自分より古いdispatch実行にだけ譲る。
-          # 全員が譲る相互死と、全員が続ける二重化の両方を防ぐ（最古が続行）。
-          try:
-              others = 0
-              for st in ("in_progress", "queued"):
-                  _, raw = api("GET", f"/actions/workflows/update.yml/runs?status={st}&per_page=20")
+
+          def other_chains(statuses):
+              """他runで生きているchain job一覧 [(run_id, event, job_status)]"""
+              found = []
+              seen = set()
+              for st in ("in_progress", "queued", "waiting", "requested", "pending"):
+                  _, raw = api("GET", f"/actions/workflows/update.yml/runs?status={st}&per_page=100")
                   for run in json.loads(raw).get("workflow_runs", []):
-                      if run["event"] == "workflow_dispatch" and run["id"] < run_id:
-                          others += 1
-              if others:
-                  print(f"古いdispatch実行{others}件あり。連鎖を譲って終了")
+                      if run["id"] == run_id or run["id"] in seen:
+                          continue
+                      seen.add(run["id"])
+                      try:
+                          _, jraw = api("GET", f"/actions/runs/{run['id']}/jobs?per_page=100")
+                      except Exception:
+                          continue
+                      for job in json.loads(jraw).get("jobs", []):
+                          if job.get("name") == "chain" and job.get("status") in statuses:
+                              found.append((run["id"], run.get("event", ""), job.get("status")))
+              return found
+
+          def should_yield(others):
+              # リーダー方式: 相互に譲って全滅しないよう優先順位を一意にする。
+              # dispatch連鎖 > schedule/push連鎖、同種では古いrunが残る。
+              for oid, oevent, _ in others:
+                  if oevent == "workflow_dispatch" and event != "workflow_dispatch":
+                      return True
+                  if oevent == event and oid < run_id:
+                      return True
+                  if oevent != "workflow_dispatch" and event != "workflow_dispatch" and oid < run_id:
+                      return True
+              return False
+
+          # 早期剪定: 既に連鎖が生きていればsleepに入らず譲る（sleeper増殖・queue圧迫防止）。
+          # schedule/push起動runは、連鎖が死んでいる時だけ新しい連鎖の担い手になる。
+          try:
+              others = other_chains(("in_progress", "queued", "waiting"))
+              if should_yield(others):
+                  print(f"既存の連鎖あり {others}。譲って終了")
                   raise SystemExit(0)
           except SystemExit:
               raise
           except Exception as e:
-              print(f"重複確認失敗（続行）: {e!r}")
-          for i in range(1, 4):
+              print(f"早期剪定の確認失敗（concurrencyに任せて続行）: {e!r}")
+
+          now = datetime.datetime.now(JST)
+          state_date = None; age = None
+          try:
+              s = json.load(open("data/state.json"))
+              state_date = s.get("date")
+              upd = datetime.datetime.strptime(s["updated_at"], "%Y-%m-%d %H:%M").replace(tzinfo=JST)
+              age = (now - upd).total_seconds() / 60
+          except Exception:
+              pass
+          if 5 <= now.hour < 10 and (state_date != str(now.date()) or (age is not None and age > 25)):
+              wait = 300  # 当日化していない／朝に鮮度が落ちた場合は5分バースト
+          elif 6 <= now.hour < 21 or (now.hour == 21 and now.minute < 45):
+              # 次回生成を updated_at+15分 に寄せる（固定12分sleepだと周期が伸び続ける）
+              wait = 720 if age is None else max(240, min(720, int((15 - age) * 60)))
+          else:
+              # 起床ポイントへ必ず着地: 22:07取り直し / 04:52昇格 / 05:22 / 05:47 / 06:02
+              wakes = []
+              for d in (0, 1):
+                  base = now + datetime.timedelta(days=d)
+                  for hh, mm in ((22, 7), (4, 52), (5, 22), (5, 47), (6, 2)):
+                      wakes.append(base.replace(hour=hh, minute=mm, second=0, microsecond=0))
+              target = min(w for w in wakes if w > now + datetime.timedelta(minutes=2))
+              wait = min(int((target - now).total_seconds()), 95 * 60)
+          print(f"JST {now:%H:%M} state_date={state_date} age={age} chain wait {wait}s")
+          time.sleep(wait)
+
+          # 起床時剪定: 並行して走っている連鎖があれば譲る（queuedは自分の後ろで待つ分なので除く）
+          try:
+              others = other_chains(("in_progress",))
+              if should_yield(others):
+                  print(f"並行連鎖あり {others}。譲って終了")
+                  raise SystemExit(0)
+          except SystemExit:
+              raise
+          except Exception as e:
+              print(f"起床時剪定の確認失敗（続行）: {e!r}")
+
+          for i, backoff in enumerate((15, 30, 60, 0), start=1):
               try:
                   code, _ = api("POST", "/actions/workflows/update.yml/dispatches",
-                                {"ref": "main", "inputs": {"source": "chain"}})
+                                {"ref": branch, "inputs": {"source": "chain"}})
                   print(f"dispatch try{i} http={code}")
                   if code == 204:
                       raise SystemExit(0)
@@ -215,7 +386,8 @@ jobs:
                   raise
               except Exception as e:
                   print(f"dispatch try{i} failed: {e!r}")
-              time.sleep(30)
-          print("連鎖起動に失敗。schedule 3系統／watchdog.ymlが拾う")
+              if backoff:
+                  time.sleep(backoff)
+          print("連鎖起動に失敗。schedule夜間枠／watchdog.ymlが拾う")
           raise SystemExit(1)
           PY

@@ -1,0 +1,3 @@
+ボート日和 watchdog トリガー
+schedule実行が発火しない場合に、このファイルへのpushでワークフロー（push: scripts/**）を起動するための記録。
+最終トリガー: 2026-12-13 10:08 JST（updated_at 09:38、25分超、Actions実行中なし、クラウドブラウザ未ログインでRun workflow不可のため）

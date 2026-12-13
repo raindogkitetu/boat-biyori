@@ -272,7 +272,7 @@ def fetch_entries(day):
                  f"b{day:%y%m%d}.LZH",f"B{day:%y%m%d}.LZH"):
         url=f"https://www1.mbrace.or.jp/od2/B/{day:%Y%m}/{name}"
         try:
-            cand=fetch(url)
+            cand=fetch(url,timeout=20,max_attempts=1)
         except Exception as e:
             last=e; continue
         if len(cand)>=100 and cand[2:5]==b"-lh":
@@ -326,8 +326,7 @@ def fetch_water(day, jcds):
         return score,h,wind,wave,temp,wtemp
     def one(jcd):
         best=None; net_fail=0
-        routes=[("www.boatrace.jp",1),("www.boatrace.jp",2),("www.boatrace.jp",3),
-                ("boatrace.jp",1),("boatrace.jp",2),("boatrace.jp",3)]
+        routes=[("www.boatrace.jp",1),("www.boatrace.jp",2)]  # 朝対策: 最大2経路
         for idx,(host,rno) in enumerate(routes):
             if idx>0 and best is None:
                 # 初回がネットワーク失敗: 同一経路を1回だけ再試行して終了（最大2試行）
@@ -335,7 +334,7 @@ def fetch_water(day, jcds):
                 host,rno="www.boatrace.jp",1
             try:
                 raw=fetch(f"https://{host}/owpc/pc/race/beforeinfo?rno={rno}&jcd={jcd:02d}&hd={day:%Y%m%d}",
-                          timeout=30,max_attempts=1)
+                          timeout=12,max_attempts=1)
             except BlockedError:
                 raise
             except Exception:
@@ -356,7 +355,10 @@ def fetch_water(day, jcds):
                     "water_temp":wtemp,"wind_dir":m.group(1) if m else None}
     water={}
     jcds=list(jcds)
+    _deadline=time.time()+150  # 朝対策: 水面全体で150秒上限、部分取得で返す
     for bi in range(0,len(jcds),2):  # 403対策: 並列2
+        if bi>0 and time.time()>_deadline:
+            _diag_fail("water_deadline_abort"); break
         batch=jcds[bi:bi+2]; got=0
         with ThreadPoolExecutor(max_workers=2) as ex:
             futs={ex.submit(one,jcd):jcd for jcd in batch}
@@ -386,10 +388,11 @@ def _text(h):
 def fetch_results(day, wanted=()):
     """払戻 {(jcd,race):(combo,payout)}。一覧→個別結果ページの順で堅牢に。"""
     out={}
-    for url in (f"https://www.boatrace.jp/owpc/pc/race/pay?hd={day:%Y%m%d}",
-                f"https://boatrace.jp/owpc/pc/race/pay?hd={day:%Y%m%d}"):
+    if not wanted:
+        return out  # 朝対策: 締切+10分過ぎレースが無ければ払戻取得しない
+    for url in (f"https://www.boatrace.jp/owpc/pc/race/pay?hd={day:%Y%m%d}",):
         try:
-            text=_text(fetch(url,timeout=30).decode("utf-8",errors="replace"))
+            text=_text(fetch(url,timeout=15,max_attempts=1).decode("utf-8",errors="replace"))
         except BlockedError:
             raise
         except Exception as e:
@@ -412,7 +415,7 @@ def fetch_results(day, wanted=()):
     missing=[(jcd,race) for jcd,race in wanted if (jcd,race) not in out][:5]  # 403対策: 1回5件まで
     def one(item):
         jcd,race=item
-        text=_text(fetch(f"https://www.boatrace.jp/owpc/pc/race/raceresult?rno={race}&jcd={jcd:02d}&hd={day:%Y%m%d}",timeout=30,max_attempts=2).decode("utf-8",errors="replace"))
+        text=_text(fetch(f"https://www.boatrace.jp/owpc/pc/race/raceresult?rno={race}&jcd={jcd:02d}&hd={day:%Y%m%d}",timeout=15,max_attempts=1).decode("utf-8",errors="replace"))
         m=re.search(r"3\s*連\s*単.{0,20}?"+COMBO+r"\s*[¥￥]?\s*([\d,]{3,})",text)
         if not m:
             print(f"raceresult parse0 jcd={jcd} r={race} sample:{text[:400]}",file=sys.stderr)
@@ -509,6 +512,7 @@ def main():
             state["date"]=str(day); state["races"]=top
             state["venues"]=sorted({e["jcd"] for e in entries})
             state["water"]={str(k):v for k,v in water.items()}
+            if water: state["water_updated_at"]=now.strftime("%Y-%m-%d %H:%M")  # 朝対策: 二重取得防止
             state["perf_counted_date"]=None
     # 水面更新（当日分がある場合も毎回）。部分取得で取れた場だけ差し替え、
     # 取れなかった場の前回値を消さない。

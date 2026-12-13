@@ -1,9 +1,16 @@
 name: ボート日和 見張り
+# 独立見張りワークフロー v2（残リスク対策: 夜chain廃止で枠節約・リーダー剪定）
+# update.yml とは独立した schedule＋自己連鎖を持ち、鮮度が落ちたら
+# GITHUB_TOKEN で update.yml を dispatch して連鎖を蘇らせる。
+# Mac・PAT・外部サービス・承認カード不要。初回だけ手動Runで連鎖開始。
+# - 昼(06-22): state.json が当日でない／更新18分超なら update を起動。
+# - 夜: update の dispatch 実行が1件も生きていなければ ping 連鎖を再起動。
+# - 自分の連鎖は昼13分・夜約165分刻み（updateとずらして同時死を避ける）。
 on:
   schedule:
     - cron: "4,19,34,49 21-23,0-12 * * *"
     - cron: "9,24,39,54 21-23,0-12 * * *"
-    - cron: "4 14,17,20 * * *"
+    - cron: "4 14,17,20 * * *"   # JST 23:04 / 02:04 / 05:04 夜間チェック
   workflow_dispatch:
     inputs:
       source:
@@ -15,11 +22,11 @@ permissions:
   actions: write
 jobs:
   watch:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
     concurrency:
       group: boat-biyori-watchdog-job
       cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       mode: ${{ steps.check.outputs.mode }}
     steps:
@@ -68,6 +75,7 @@ jobs:
           if daytime and stale:
               dispatch_update("昼・鮮度低下")
           elif not daytime:
+              # 夜: update連鎖が生きているか。死んでいればping連鎖を再起動
               alive = 0
               try:
                   for st in ("in_progress", "queued"):
@@ -77,9 +85,10 @@ jobs:
               except Exception as e:
                   print(f"生存確認失敗: {e!r}"); alive = -1
               print(f"update dispatch生存={alive}")
-              if alive <= 0:
+              if alive == 0:
                   dispatch_update("夜・連鎖再起動")
-          mode = "chain" if (daytime and os.environ.get("SOURCE") in ("manual", "chain")) else "skip"
+          # 連鎖するのは手動開始と自己連鎖だけ。scheduleは単発チェック（重複防止）
+          mode = "chain" if daytime else "skip"  # 朝対策: schedule起動でも昼は連鎖再開（リーダー剪定で重複防止）。夜はschedule夜間チェックに任せる
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write(f"mode={mode}\n")
           PY
@@ -125,7 +134,7 @@ jobs:
               for st in ("in_progress", "queued"):
                   _, raw = api("GET", f"/actions/workflows/watchdog.yml/runs?status={st}&per_page=20")
                   others += sum(1 for r in json.loads(raw).get("workflow_runs", [])
-                                if r["event"] == "workflow_dispatch" and r["id"] < run_id)
+                                if r["event"] == "workflow_dispatch" and r["id"] < run_id)  # リーダー方式: 古い方にだけ譲る
               if others:
                   print(f"他のwatchdog dispatch実行{others}件あり。連鎖を譲って終了")
                   raise SystemExit(0)

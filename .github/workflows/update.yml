@@ -1,4 +1,15 @@
 name: ボート日和 自動更新
+# 多重化 v4（2026-12-13 ボス指示「起こりうることへの対策も全部三重に。macRunはダメ」）
+# 朝の再起動失敗対策（三重）:
+#   ①自己連鎖は夜も止まらない。22時〜翌6時は生成せず ping 連鎖を約170分刻みで
+#     つなぎ、06:02に生成実行を起動する（朝の「再起動」自体が不要）。
+#   ②schedule 3系統（:02系/:07系/:12系）。連鎖が切れてもどれかが生成し連鎖再開。
+#   ③別ワークフロー watchdog.yml（独立連鎖＋schedule）が鮮度を見て、
+#     止まっていれば update を dispatch して連鎖を蘇らせる。Mac不要・承認不要。
+# Mac切断対策: 修復経路は全てGitHub内部（連鎖／schedule／watchdog dispatch）。
+#   Mac Run・PAT・外部サービス・承認カードは使わない。
+# 鮮度ガード: 更新10分以内は skip（連鎖もしない）＝重複連鎖は1本に収束。
+# 連鎖dispatch前に他dispatch実行（in_progress/queued）があれば譲る（重複剪定）。
 on:
   schedule:
     - cron: "2,17,32,47 21-23,0-12 * * *"
@@ -24,11 +35,13 @@ permissions:
   actions: write
 jobs:
   update:
+    # 競合対策: concurrencyはupdateジョブだけ（workflow全体だとpending連鎖runが
+    # 後続scheduleに取り消され連鎖が死ぬ穴があった）
+    concurrency:
+      group: boat-biyori-update-job
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 12
-    concurrency:
-        group: boat-biyori-update-job
-        cancel-in-progress: false
     outputs:
       mode: ${{ steps.guard.outputs.mode }}
     steps:
@@ -55,24 +68,25 @@ jobs:
               fresh = False
           daytime = 6 <= now.hour < 22
           if source == "manual" or event == "push":
-              mode = "generate"
+              mode = "generate"          # 手動・コード変更は強制生成（夜でも検証できる）
           elif daytime:
               mode = "skip" if fresh else "generate"
           elif source == "chain":
-              mode = "ping"
+              mode = "ping"              # 夜は生成せず連鎖だけつなぐ
           else:
-              mode = "skip"
+              mode = "skip"              # 夜のschedule等は連鎖を増やさない
           print(f"JST {now:%Y-%m-%d %H:%M} event={event} source={source} fresh={fresh} mode={mode}")
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write(f"mode={mode}\n")
           PY
-      - name: 公式データ取得→ページ生成（失敗時は120秒後に1回再試行）
+      - name: 公式データ取得→ページ生成（6分上限。失敗時は次回連鎖が再生成）
         if: steps.guard.outputs.mode == 'generate'
+        timeout-minutes: 6
         run: |
           if ! command -v 7z >/dev/null 2>&1; then
             sudo apt-get update -qq && sudo apt-get install -y -qq p7zip-full > /dev/null
           fi
-          python3 scripts/generate.py || { echo "生成失敗。120秒後に再試行"; sleep 120; python3 scripts/generate.py; }
+          python3 scripts/generate.py
           python3 - <<'PY'
           import json
           s = json.load(open("data/state.json"))
@@ -88,13 +102,14 @@ jobs:
           git add data/state.json index.html archive
           if ! git diff --cached --quiet; then
             git commit -m "auto update $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST')"
+            # 競合対策: 生成物は最新（ours）優先でrebaseし、push競合は3回まで再試行
             for i in 1 2 3; do
               git pull --rebase -X ours origin main || { git rebase --abort; git fetch origin main; git reset --soft origin/main; git add data/state.json index.html archive; git commit -m "auto update retry $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST')" || true; }
               if git push; then break; fi
               echo "push競合 try$i"; sleep 10
               if [ "$i" = 3 ]; then echo "push失敗。次回実行が再生成する"; fi
             done
-            fi
+          fi
       - uses: actions/configure-pages@v5
         if: steps.guard.outputs.mode == 'generate'
       - uses: actions/upload-pages-artifact@v3
@@ -112,6 +127,8 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  # 自己連鎖。deploy失敗でも止めない（always）。skip実行は連鎖しない（剪定）。
+  # 昼は12分、夜は約170分刻みのpingホップで06:02の生成までつなぐ。
   chain:
     needs: [update, deploy]
     if: always() && needs.update.outputs.mode != 'skip' && needs.update.outputs.mode != ''
@@ -149,6 +166,8 @@ jobs:
                            "Content-Type": "application/json"})
               with urllib.request.urlopen(req, timeout=30) as r:
                   return r.status, r.read()
+          # 重複剪定（リーダー方式）: 自分より古いdispatch実行にだけ譲る。
+          # 全員が譲る相互死と、全員が続ける二重化の両方を防ぐ（最古が続行）。
           try:
               others = 0
               for st in ("in_progress", "queued"):
@@ -157,7 +176,7 @@ jobs:
                       if run["event"] == "workflow_dispatch" and run["id"] < run_id:
                           others += 1
               if others:
-                  print(f"他のdispatch実行{others}件あり。連鎖を譲って終了")
+                  print(f"古いdispatch実行{others}件あり。連鎖を譲って終了")
                   raise SystemExit(0)
           except SystemExit:
               raise

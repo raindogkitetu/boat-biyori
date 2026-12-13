@@ -22,13 +22,13 @@ permissions:
   pages: write
   id-token: write
   actions: write
-concurrency:
-  group: boat-biyori-update
-  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 12
+        concurrency:
+        group: boat-biyori-update-job
+        cancel-in-progress: false
     outputs:
       mode: ${{ steps.guard.outputs.mode }}
     steps:
@@ -88,9 +88,13 @@ jobs:
           git add data/state.json index.html archive
           if ! git diff --cached --quiet; then
             git commit -m "auto update $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST')"
-            git pull --rebase origin main
-            git push
-          fi
+            for i in 1 2 3; do
+              git pull --rebase -X ours origin main || { git rebase --abort; git fetch origin main; git reset --soft origin/main; git add data/state.json index.html archive; git commit -m "auto update retry $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST')" || true; }
+              if git push; then break; fi
+              echo "push競合 try$i"; sleep 10
+              if [ "$i" = 3 ]; then echo "push失敗。次回実行が再生成する"; fi
+            done
+            fi
       - uses: actions/configure-pages@v5
         if: steps.guard.outputs.mode == 'generate'
       - uses: actions/upload-pages-artifact@v3
@@ -150,7 +154,7 @@ jobs:
               for st in ("in_progress", "queued"):
                   _, raw = api("GET", f"/actions/workflows/update.yml/runs?status={st}&per_page=20")
                   for run in json.loads(raw).get("workflow_runs", []):
-                      if run["event"] == "workflow_dispatch" and run["id"] != run_id:
+                      if run["event"] == "workflow_dispatch" and run["id"] < run_id:
                           others += 1
               if others:
                   print(f"他のdispatch実行{others}件あり。連鎖を譲って終了")

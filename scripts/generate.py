@@ -21,9 +21,17 @@ DIRS = ["北","北東","東","南東","南","南西","西","北西"]
 UA = {"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"}
 
 def fetch(url, timeout=15):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+    import time
+    last = None
+    for i in range(3):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except Exception as e:
+            last = e
+            if i < 2: time.sleep(3 * (i + 1))
+    raise last
 
 def wind_class(venue, wind_dir):
     base = TAILWIND_DIR.get(venue)
@@ -79,8 +87,6 @@ class Model:
 
 FW = str.maketrans("０１２３４５６７８９Ｒ：","0123456789R:")
 def _norm(line):
-    # Bファイルは全角混じり（１Ｒ・Ｈ１８００ｍ・全角空白・全角数字）。
-    # NFKCで半角へ寄せてから照合する（旧実装はＨ/ｍが残りレース行が全滅した）。
     return unicodedata.normalize("NFKC",line).translate(FW)
 
 def parse_bfile(text):
@@ -90,8 +96,6 @@ def parse_bfile(text):
         line=_norm(raw)
         m=re.search(r"(\d{2})\s*BBGN",line)
         if m: jcd=int(m.group(1)); race=None; cur=None; continue
-        # レース行: 「1R 予選 H1800m 電話投票締切予定10:30」等の緩い形。
-        # 締切時刻が別行/欠落でもレース番号だけ拾う。
         m=re.match(r"^\s*(\d{1,2})\s*R(?![0-9A-Za-z])\s+(\S.*)$",line)
         if m and jcd and 1<=int(m.group(1))<=12:
             race=int(m.group(1)); cur=None
@@ -105,9 +109,6 @@ def parse_bfile(text):
             tm=re.search(r"(\d{1,2}):(\d{2})",line) or re.search(r"(\d{1,2})時(\d{2})分",line)
             if tm: deadline=f"{int(tm.group(1)):02d}:{tm.group(2)}"
             continue
-        # 選手行: 艇番 登録番号 名前 支部 体重 級別 全国勝率 2率 当地勝率 2率 モーター番号 2率 …
-        # 体重と級別の空白有無・名前への登録番号密着など固定長の揺れを許容し、
-        # 級別の後ろの数値列をトークンで拾う。
         m=re.match(r"^\s*([1-6])\s+(\d{4})(?!\d).*?(A1|A2|B1|B2)(?![0-9A-Za-z])\s*(.*)$",line)
         if m and jcd and race:
             nums=re.findall(r"\d+(?:\.\d+)?",m.group(4))
@@ -125,7 +126,6 @@ def parse_bfile(text):
     return [e for e in entries if len(e["racers"])==6]
 
 def decode_bfile(raw):
-    """cp932/shift_jis/euc_jp/utf-8を試し、BBGN・級別が最も拾える読みを選ぶ。"""
     best=None
     for enc in ("cp932","shift_jis","euc_jp","utf-8"):
         try: text=raw.decode(enc)
@@ -134,11 +134,53 @@ def decode_bfile(raw):
         if best is None or score>best[0]: best=(score,text)
     return best[1] if best else raw.decode("cp932",errors="replace")
 
+def parse_bfile_loose(text):
+    entries=[]; jcd=None; race=None; deadline=None; title=""; cur=None
+    for raw in text.splitlines():
+        line=_norm(raw)
+        m=re.search(r"(\d{2})\s*BBGN",line)
+        if m: jcd=int(m.group(1)); race=None; cur=None; continue
+        m=re.match(r"^\s*(\d{1,2})\s*R(?![0-9A-Za-z])\s+(\S.*)$",line)
+        if m and jcd and 1<=int(m.group(1))<=12:
+            race=int(m.group(1)); cur=None; rest=m.group(2)
+            tm=re.search(r"(\d{1,2}):(\d{2})",rest)
+            deadline=f"{int(tm.group(1)):02d}:{tm.group(2)}" if tm else None
+            title=re.sub(r"\s*H\s*1800\s*m.*$","",rest).strip()
+            continue
+        m=re.match(r"^\s*([1-6])\s+(\d{4})(?!\d)\s+(.*)$",line)
+        if m and jcd and race:
+            rest=m.group(3)
+            cm=re.search(r"(A1|A2|B1|B2)",rest)
+            nums=re.findall(r"\d+(?:\.\d+)?",rest[cm.end():] if cm else rest)
+            if not cm and nums and float(nums[0])>20:
+                nums=nums[1:]
+            if len(nums)<4: continue
+            nums+=["0"]*(6-len(nums))
+            boat=int(m.group(1))
+            if cur is None or cur["jcd"]!=jcd or cur["race_no"]!=race:
+                cur={"jcd":jcd,"venue":VENUES.get(jcd,str(jcd)),"race_no":race,
+                     "title":title,"deadline":deadline,"racers":[]}
+                entries.append(cur)
+            if any(r["boat"]==boat for r in cur["racers"]): continue
+            cur["racers"].append({"boat":boat,"racer_no":int(m.group(2)),
+                "cls":cm.group(1) if cm else "B1","win":float(nums[0]),
+                "local_win":float(nums[2]),"motor2":float(nums[5])})
+    return [e for e in entries if len(e["racers"])==6]
+
 def fetch_entries(day):
-    url=f"https://www1.mbrace.or.jp/od2/B/{day:%Y%m}/b{day:%y%m%d}.lzh"
-    raw=fetch(url)
-    # Akamai等の403はHTMLが返る。LZH署名（offset2の"-lh"）で検証し、
-    # 違う場合はサイズと先頭をエラーに残す（詳細空の失敗を二度と出さない）。
+    raw=None; url=None; last=None
+    for name in (f"b{day:%y%m%d}.lzh",f"B{day:%y%m%d}.lzh",
+                 f"b{day:%y%m%d}.LZH",f"B{day:%y%m%d}.LZH"):
+        url=f"https://www1.mbrace.or.jp/od2/B/{day:%Y%m}/{name}"
+        try:
+            cand=fetch(url)
+        except Exception as e:
+            last=e; continue
+        if len(cand)>=100 and cand[2:5]==b"-lh":
+            raw=cand; break
+        last=RuntimeError(f"LZHでない size={len(cand)} head={cand[:120]!r} url={url}")
+    if raw is None:
+        raise RuntimeError(f"Bファイル全候補失敗 last={last!r}")
     if len(raw)<100 or raw[2:5]!=b"-lh":
         raise RuntimeError(f"Bファイル応答がLZHでない size={len(raw)} head={raw[:120]!r} url={url}")
     Path("/tmp/b.lzh").write_bytes(raw)
@@ -146,13 +188,16 @@ def fetch_entries(day):
     r=subprocess.run(["7z","x","-y","-o/tmp/bout","/tmp/b.lzh"],capture_output=True,text=True)
     if r.returncode!=0:
         raise RuntimeError(f"7z展開失敗 rc={r.returncode} stdout={r.stdout[-500:]} stderr={r.stderr[-500:]}")
-    # 中身は B261213.TXT のように大文字拡張子のことがある。大文字小文字を問わず探す。
     files=[p for p in Path("/tmp/bout").rglob("*") if p.is_file()]
     txts=[p for p in files if p.suffix.lower()==".txt"] or files
     if not txts:
         raise RuntimeError(f"展開後にファイルなし 7z出力={r.stdout[-500:]}")
-    text=decode_bfile(txts[0].read_bytes())
-    entries=parse_bfile(text)
+    entries=[]; text=""
+    for p in txts:
+        t=decode_bfile(p.read_bytes())
+        got=parse_bfile(t) or parse_bfile_loose(t)
+        if len(got)>len(entries): entries, text = got, t
+        if not text: text=t
     if not entries:
         lines=text.splitlines()
         diag=(f"行数={len(lines)} BBGN={text.count('BBGN')} "
@@ -163,14 +208,29 @@ def fetch_entries(day):
     return entries
 
 def fetch_water(day, jcds):
-    """beforeinfo 1Rから場の水面を取得。場ごとに並列化し、失敗場は未取得。"""
     def one(jcd):
-        h=fetch(f"https://www.boatrace.jp/owpc/pc/race/beforeinfo?rno=1&jcd={jcd:02d}&hd={day:%Y%m%d}",timeout=12).decode("utf-8",errors="replace")
-        h=re.sub(r"<[^>]+>"," ",h); h=re.sub(r"\s+"," ",h)
-        def num(pat):
-            m=re.search(pat,h); return float(m.group(1)) if m else None
-        wind=num(r"風速\s*(\d+(?:\.\d+)?)\s*m"); wave=num(r"波高\s*(\d+(?:\.\d+)?)\s*cm")
-        temp=num(r"気温\s*(\d+(?:\.\d+)?)\s*℃"); wtemp=num(r"水温\s*(\d+(?:\.\d+)?)\s*℃")
+        best=None
+        for host in ("www.boatrace.jp","boatrace.jp"):
+            for rno in (1,2,3):
+                try:
+                    h=fetch(f"https://{host}/owpc/pc/race/beforeinfo?rno={rno}&jcd={jcd:02d}&hd={day:%Y%m%d}",timeout=12).decode("utf-8",errors="replace")
+                except Exception:
+                    continue
+                h=html.unescape(h)
+                h=re.sub(r"<[^>]+>"," ",h); h=re.sub(r"\s+"," ",h).translate(FW)
+                def num(pat):
+                    m=re.search(pat,h); return float(m.group(1)) if m else None
+                wind=num(r"風速\s*(\d+(?:\.\d+)?)\s*m") or num(r"風\s*(\d+(?:\.\d+)?)\s*m")
+                wave=num(r"波高\s*(\d+(?:\.\d+)?)\s*cm") or num(r"波\s*(\d+(?:\.\d+)?)\s*cm")
+                temp=num(r"気温\s*(\d+(?:\.\d+)?)\s*[℃度]"); wtemp=num(r"水温\s*(\d+(?:\.\d+)?)\s*[℃度]")
+                score=sum(v is not None for v in (wind,wave,temp,wtemp))
+                if best is None or score>best[0]:
+                    best=(score,h,wind,wave,temp,wtemp)
+                if score>=3: break
+            if best and best[0]>=3: break
+        if best is None:
+            raise RuntimeError(f"water all routes failed jcd={jcd}")
+        _,h,wind,wave,temp,wtemp=best
         m=re.search(r"(晴|曇り|曇|雨|雪)",h); weather=m.group(1) if m else None
         m=re.search(r"風向\s*(北東|南東|南西|北西|北|南|東|西)",h)
         return jcd,{"weather":weather,"wind_speed":wind,"wave_cm":wave,"temp":temp,
@@ -188,14 +248,12 @@ def fetch_water(day, jcds):
 
 COMBO=r"([1-6])\s*[-－−]\s*([1-6])\s*[-－−]\s*([1-6])"
 def _text(h):
-    # HTMLエンティティ（&yen;等）を戻し、img alt（場名等）も拾ってからタグ除去
     h=html.unescape(h)
     h=re.sub(r'alt="([^"]*)"',r" \1 ",h)
     t=re.sub(r"<[^>]+>"," ",h)
     return re.sub(r"\s+"," ",t.translate(FW))
 
 def fetch_results(day, wanted=()):
-    """払戻 {(jcd,race):(combo,payout)}。一覧→個別結果ページの順で堅牢に。"""
     out={}
     for url in (f"https://www.boatrace.jp/owpc/pc/race/pay?hd={day:%Y%m%d}",
                 f"https://boatrace.jp/owpc/pc/race/pay?hd={day:%Y%m%d}"):
@@ -216,8 +274,6 @@ def fetch_results(day, wanted=()):
         print(f"pay list {url} -> {len(out)}",file=sys.stderr)
         if out: break
         print(f"pay parse 0 sample: {text[:1000]}",file=sys.stderr)
-    # 個別結果ページ（raceresult）で未取得分を補完: 「3連単 3 - 1 - 4 ¥14,150」形式。
-    # 直列だと未確定レースが多い朝に数分〜十数分かかるため並列化する。
     missing=[(jcd,race) for jcd,race in wanted if (jcd,race) not in out]
     def one(item):
         jcd,race=item
@@ -248,7 +304,6 @@ def day_stats(races):
             "payout":payout,"rec":(100*payout/stake if stake else 0)}
 
 def snapshot(state):
-    """当日分を履歴へ保存（日付が変わっても過去分を見返せるように）。"""
     if not state.get("date") or not state.get("races"): return
     hist=state.setdefault("history",{})
     hist[state["date"]]={"races":state["races"],"venues":state.get("venues",[]),
@@ -262,10 +317,8 @@ def main():
     params=json.loads((ROOT/"data/model_params.json").read_text())
     model=Model(params)
     log=[]
-    # 日付が変わる前に前日分を履歴へ退避
     if state.get("date") and state.get("date")!=str(day):
         snapshot(state)
-    # 当日分レース（自信度上位）が無ければBファイルから生成
     if state.get("date")!=str(day) or not state.get("races"):
         try:
             entries=fetch_entries(day)
@@ -273,9 +326,6 @@ def main():
         except Exception as e:
             entries=[]; log.append(f"Bファイル取得失敗: {type(e).__name__}: {e!r}")
         if not entries and state.get("date")!=str(day):
-            # 新しい日の出走表が取れない間は前日のレースを残さない。
-            # 残すと当日の払戻が前日のレースに誤って付き、実績も壊れる。
-            # dateは前日のままにして次回実行で再取得を試みる。
             state["races"]=[]; state["venues"]=[]; state["water"]={}
         if entries:
             water=fetch_water(day,sorted({e['jcd'] for e in entries}))
@@ -292,8 +342,6 @@ def main():
             state["venues"]=sorted({e["jcd"] for e in entries})
             state["water"]={str(k):v for k,v in water.items()}
             state["perf_counted_date"]=None
-    # 水面更新（当日分がある場合も毎回）。部分取得で取れた場だけ差し替え、
-    # 取れなかった場の前回値を消さない。
     water_ok=0
     if state.get("venues"):
         water=fetch_water(day,state["venues"])
@@ -302,10 +350,7 @@ def main():
         merged.update({str(k):v for k,v in water.items()})
         state["water"]=merged
         log.append(f"水面取得 {len(water)}/{len(state['venues'])}場")
-    # 結果反映（当日のレースにだけ付ける）
     def result_due(r):
-        # 締切直後のレースを個別結果ページへ問い合わせても払戻はまだ無い。
-        # 朝に未確定42件を全件取得して実行が15分枠を超えるのを防ぐ。
         d=r.get("deadline")
         if not d: return True
         try:
@@ -322,7 +367,6 @@ def main():
         if got and r.get("result") is None:
             r["result"],r["payout"]=got
             r["hit"]=got[0] in r["tickets"]
-    # 全レース確定したら実績へ一度だけ加算（6点×100円換算）
     races=state.get("races",[])
     if races and all(r.get("result") for r in races) and state.get("perf_counted_date")!=str(day):
         p=state["performance"]
@@ -331,7 +375,6 @@ def main():
         p["hits"]+=sum(1 for r in races if r["hit"])
         p["virtual"]=p.get("virtual",0)+len(races)
         state["perf_counted_date"]=str(day)
-    # 何も取得できなかった回は更新時刻を進めない（古い内容を新しく見せない）。
     fetched = bool(water_ok or results or state.get("date")==str(day) and state.get("races") and any("Bファイル取得" in x and "失敗" not in x for x in log))
     state["fetch_ok"]=fetched
     if fetched:
@@ -405,6 +448,16 @@ def render(state,now,archive_date=None):
                 f"<div class='title'>{html.escape(r.get('title') or '')}</div>"
                 f"<div class='chips'>{chips}</div><div class='res'>{res}</div></div>{img}</div>")
     if not cards: cards="<p>当日の自信度レースは未取得です。</p>"
+    stale_script = "" if archive_date else (
+        "<script>(function(){"
+        f"var upd=new Date('{state['updated_at'][:10]}T{state['updated_at'][11:16]}:00+09:00');"
+        "var now=new Date();"
+        "var jst=new Date(now.getTime()+(now.getTimezoneOffset()+540)*60000);"
+        "var age=(now-upd)/60000;"
+        "var daytime=jst.getHours()>=6&&jst.getHours()<22;"
+        "if(daytime&&age>30){var d=document.createElement('p');d.className='warn';"
+        "d.textContent='⚠️ 自動更新が止まっている可能性があります（最終更新 '+Math.floor(age)+'分前）。表示は古い場合があります。';"
+        "document.querySelector('.wrap').prepend(d);}})();</script>")
     return f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ボート日和（お試し公開中）</title>
@@ -478,7 +531,7 @@ small{{color:#5a7180}}
 的中率約37.9%・回収率約75.8%（100%未満）。取得できない項目は「未取得」と表示し推測しません。</p></details>
 <p><small>免責: 無料・個人利用のお試し公開です。ノンクレームでお願いします。的中・利益は保証しません。
 参考にする場合は自己責任で。連絡先: muse-r2l2@muse.ai（鬼徹）</small></p>
-</div></body></html>"""
+</div>{stale_script}</body></html>"""
 
 if __name__=="__main__":
     main()

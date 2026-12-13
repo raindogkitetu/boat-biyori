@@ -3,7 +3,13 @@ name: ボート日和 自動更新
 on:
   schedule:
     - cron: "2,17,32,47 21-23,0-12 * * *"
+    - cron: "7,22,37,52 21-23,0-12 * * *"
   workflow_dispatch:
+    inputs:
+      source:
+        description: "manual=手動Run（強制） / chain=自己連鎖"
+        required: false
+        default: "manual"
   push:
     branches: [main]
     paths:
@@ -15,6 +21,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write
 concurrency:
   group: boat-biyori-update
   cancel-in-progress: false
@@ -25,19 +32,39 @@ jobs:
     outputs:
       run: ${{ steps.guard.outputs.run }}
     steps:
-      - name: JST 06-22 ガード
+      - uses: actions/checkout@v4
+      - name: JST 06-22 ガード＋鮮度ガード
         id: guard
+        env:
+          EVENT: ${{ github.event_name }}
+          SOURCE: ${{ inputs.source }}
         run: |
           H=$(TZ=Asia/Tokyo date +%H)
-          echo "JST hour=$H event=${{ github.event_name }}"
+          echo "JST hour=$H event=$EVENT source=$SOURCE"
           if [ "$H" -lt 6 ] || [ "$H" -ge 22 ]; then
-            if [ "${{ github.event_name }}" = "schedule" ]; then
+            if [ "$EVENT" = "schedule" ]; then
+              echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+          fi
+          if [ "$SOURCE" != "manual" ]; then
+            FRESH=$(python3 - <<'PY'
+          import json,datetime
+          JST=datetime.timezone(datetime.timedelta(hours=9))
+          try:
+              s=json.load(open("data/state.json"))
+              upd=datetime.datetime.strptime(s["updated_at"],"%Y-%m-%d %H:%M").replace(tzinfo=JST)
+              age=(datetime.datetime.now(JST)-upd).total_seconds()/60
+              print("yes" if (s.get("date")==str(datetime.datetime.now(JST).date()) and age<10) else "no")
+          except Exception as e:
+              print("no")
+          PY
+          )
+            echo "fresh=$FRESH"
+            if [ "$FRESH" = "yes" ]; then
               echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
             fi
           fi
           echo "run=true" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
-        if: steps.guard.outputs.run == 'true'
       - name: 公式データ取得→ページ生成
         if: steps.guard.outputs.run == 'true'
         run: |
@@ -73,3 +100,37 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  chain:
+    needs: [update, deploy]
+    if: always() && needs.update.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 12分待って次回を起動
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          HM=$(TZ=Asia/Tokyo date +%H%M)
+          echo "JST $HM"
+          if [ "$HM" -ge 2145 ] || [ "$HM" -lt 0600 ]; then
+            echo "夜間のため連鎖終了"
+            exit 0
+          fi
+          sleep 720
+          HM=$(TZ=Asia/Tokyo date +%H%M)
+          if [ "$HM" -ge 2145 ]; then
+            echo "21:45を過ぎたため連鎖終了"
+            exit 0
+          fi
+          for i in 1 2 3; do
+            CODE=$(curl -s -o /tmp/resp.txt -w "%{http_code}" -X POST \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/actions/workflows/update.yml/dispatches" \
+              -d '{"ref":"main","inputs":{"source":"chain"}}')
+            echo "dispatch try$i http=$CODE"
+            if [ "$CODE" = "204" ]; then exit 0; fi
+            cat /tmp/resp.txt; sleep 30
+          done
+          echo "連鎖起動に失敗。schedule／見張りcronが拾う"
+          exit 1

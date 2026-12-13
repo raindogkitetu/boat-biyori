@@ -1303,10 +1303,10 @@
  "perf_counted_date": null,
  "updated_at": "2026-12-13 16:43",
  "log": [
-  "水面は25分以内の取得値を使用",
-  "払戻取得 1レース"
+  "水面取得 0/17場",
+  "払戻取得 0レース"
  ],
- "fetch_ok": true,
+ "fetch_ok": false,
  "history": {
   "2026-12-12": {
    "races": [

@@ -5,6 +5,7 @@
 状態（実績・当日レース・結果）は data/state.json に保持し、Actionsがコミットする。
 """
 import html, itertools, json, os, re, subprocess, sys, unicodedata, urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -19,9 +20,9 @@ TAILWIND_DIR = {"びわこ":"北","江戸川":"南","平和島":"南","浜名湖
 DIRS = ["北","北東","東","南東","南","南西","西","北西"]
 UA = {"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"}
 
-def fetch(url):
+def fetch(url, timeout=15):
     req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=30) as r:
+    with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
 
 def wind_class(venue, wind_dir):
@@ -162,22 +163,27 @@ def fetch_entries(day):
     return entries
 
 def fetch_water(day, jcds):
-    """beforeinfo 1Rから場の水面（天気・風速・波高・気温・水温・風向）を取得。失敗場は未取得。"""
+    """beforeinfo 1Rから場の水面を取得。場ごとに並列化し、失敗場は未取得。"""
+    def one(jcd):
+        h=fetch(f"https://www.boatrace.jp/owpc/pc/race/beforeinfo?rno=1&jcd={jcd:02d}&hd={day:%Y%m%d}",timeout=12).decode("utf-8",errors="replace")
+        h=re.sub(r"<[^>]+>"," ",h); h=re.sub(r"\s+"," ",h)
+        def num(pat):
+            m=re.search(pat,h); return float(m.group(1)) if m else None
+        wind=num(r"風速\s*(\d+(?:\.\d+)?)\s*m"); wave=num(r"波高\s*(\d+(?:\.\d+)?)\s*cm")
+        temp=num(r"気温\s*(\d+(?:\.\d+)?)\s*℃"); wtemp=num(r"水温\s*(\d+(?:\.\d+)?)\s*℃")
+        m=re.search(r"(晴|曇り|曇|雨|雪)",h); weather=m.group(1) if m else None
+        m=re.search(r"風向\s*(北東|南東|南西|北西|北|南|東|西)",h)
+        return jcd,{"weather":weather,"wind_speed":wind,"wave_cm":wave,"temp":temp,
+                    "water_temp":wtemp,"wind_dir":m.group(1) if m else None}
     water={}
-    for jcd in jcds:
-        try:
-            h=fetch(f"https://www.boatrace.jp/owpc/pc/race/beforeinfo?rno=1&jcd={jcd:02d}&hd={day:%Y%m%d}").decode("utf-8",errors="replace")
-            h=re.sub(r"<[^>]+>"," ",h); h=re.sub(r"\s+"," ",h)
-            def num(pat):
-                m=re.search(pat,h); return float(m.group(1)) if m else None
-            wind=num(r"風速\s*(\d+(?:\.\d+)?)\s*m"); wave=num(r"波高\s*(\d+(?:\.\d+)?)\s*cm")
-            temp=num(r"気温\s*(\d+(?:\.\d+)?)\s*℃"); wtemp=num(r"水温\s*(\d+(?:\.\d+)?)\s*℃")
-            m=re.search(r"(晴|曇り|曇|雨|雪)",h); weather=m.group(1) if m else None
-            m=re.search(r"風向\s*(北東|南東|南西|北西|北|南|東|西)",h)
-            water[jcd]={"weather":weather,"wind_speed":wind,"wave_cm":wave,"temp":temp,
-                        "water_temp":wtemp,"wind_dir":m.group(1) if m else None}
-        except Exception as e:
-            print(f"water jcd={jcd} failed: {e}",file=sys.stderr)
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        futs={ex.submit(one,jcd):jcd for jcd in jcds}
+        for fut in as_completed(futs):
+            jcd=futs[fut]
+            try:
+                k,v=fut.result(); water[k]=v
+            except Exception as e:
+                print(f"water jcd={jcd} failed: {e}",file=sys.stderr)
     return water
 
 COMBO=r"([1-6])\s*[-－−]\s*([1-6])\s*[-－−]\s*([1-6])"
@@ -210,19 +216,27 @@ def fetch_results(day, wanted=()):
         print(f"pay list {url} -> {len(out)}",file=sys.stderr)
         if out: break
         print(f"pay parse 0 sample: {text[:1000]}",file=sys.stderr)
-    # 個別結果ページ（raceresult）で未取得分を補完: 「3連単 3 - 1 - 4 ¥14,150」形式
-    for jcd,race in wanted:
-        if (jcd,race) in out: continue
-        try:
-            text=_text(fetch(f"https://www.boatrace.jp/owpc/pc/race/raceresult?rno={race}&jcd={jcd:02d}&hd={day:%Y%m%d}").decode("utf-8",errors="replace"))
-        except Exception as e:
-            print(f"raceresult jcd={jcd} r={race} failed: {e}",file=sys.stderr); continue
+    # 個別結果ページ（raceresult）で未取得分を補完: 「3連単 3 - 1 - 4 ¥14,150」形式。
+    # 直列だと未確定レースが多い朝に数分〜十数分かかるため並列化する。
+    missing=[(jcd,race) for jcd,race in wanted if (jcd,race) not in out]
+    def one(item):
+        jcd,race=item
+        text=_text(fetch(f"https://www.boatrace.jp/owpc/pc/race/raceresult?rno={race}&jcd={jcd:02d}&hd={day:%Y%m%d}",timeout=12).decode("utf-8",errors="replace"))
         m=re.search(r"3\s*連\s*単.{0,20}?"+COMBO+r"\s*[¥￥]?\s*([\d,]{3,})",text)
-        if m:
-            out[(jcd,race)]=(f"{m.group(1)}-{m.group(2)}-{m.group(3)}",
-                              int(m.group(4).replace(",","")))
-        else:
+        if not m:
             print(f"raceresult parse0 jcd={jcd} r={race} sample:{text[:400]}",file=sys.stderr)
+            return item,None
+        return item,(f"{m.group(1)}-{m.group(2)}-{m.group(3)}",
+                     int(m.group(4).replace(",","")))
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        futs={ex.submit(one,item):item for item in missing}
+        for fut in as_completed(futs):
+            item=futs[fut]
+            try:
+                k,v=fut.result()
+                if v: out[k]=v
+            except Exception as e:
+                print(f"raceresult jcd={item[0]} r={item[1]} failed: {e}",file=sys.stderr)
     return out
 
 def day_stats(races):
@@ -289,7 +303,18 @@ def main():
         state["water"]=merged
         log.append(f"水面取得 {len(water)}/{len(state['venues'])}場")
     # 結果反映（当日のレースにだけ付ける）
-    wanted=[(r["jcd"],r["race_no"]) for r in state.get("races",[]) if not r.get("result")]
+    def result_due(r):
+        # 締切直後のレースを個別結果ページへ問い合わせても払戻はまだ無い。
+        # 朝に未確定42件を全件取得して実行が15分枠を超えるのを防ぐ。
+        d=r.get("deadline")
+        if not d: return True
+        try:
+            hh,mm=map(int,d.split(":"))
+        except Exception:
+            return True
+        return now >= now.replace(hour=hh,minute=mm,second=0,microsecond=0)+timedelta(minutes=10)
+    wanted=[(r["jcd"],r["race_no"]) for r in state.get("races",[])
+            if not r.get("result") and result_due(r)]
     results=fetch_results(day,wanted) if state.get("date")==str(day) else {}
     log.append(f"払戻取得 {len(results)}レース")
     for r in state.get("races",[]):

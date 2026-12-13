@@ -13,13 +13,13 @@ on:
 permissions:
   contents: read
   actions: write
-concurrency:
-  group: boat-biyori-watchdog
-  cancel-in-progress: false
 jobs:
   watch:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    concurrency:
+      group: boat-biyori-watchdog-job
+      cancel-in-progress: false
     outputs:
       mode: ${{ steps.check.outputs.mode }}
     steps:
@@ -77,9 +77,9 @@ jobs:
               except Exception as e:
                   print(f"生存確認失敗: {e!r}"); alive = -1
               print(f"update dispatch生存={alive}")
-              if alive == 0:
+              if alive <= 0:
                   dispatch_update("夜・連鎖再起動")
-          mode = "chain" if os.environ.get("SOURCE") in ("manual", "chain") else "skip"
+          mode = "chain" if (daytime and os.environ.get("SOURCE") in ("manual", "chain")) else "skip"
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write(f"mode={mode}\n")
           PY
@@ -125,7 +125,7 @@ jobs:
               for st in ("in_progress", "queued"):
                   _, raw = api("GET", f"/actions/workflows/watchdog.yml/runs?status={st}&per_page=20")
                   others += sum(1 for r in json.loads(raw).get("workflow_runs", [])
-                                if r["event"] == "workflow_dispatch" and r["id"] != run_id)
+                                if r["event"] == "workflow_dispatch" and r["id"] < run_id)
               if others:
                   print(f"他のwatchdog dispatch実行{others}件あり。連鎖を譲って終了")
                   raise SystemExit(0)

@@ -1238,9 +1238,10 @@
   "oana_payout": 0
  },
  "perf_counted_date": null,
- "updated_at": "2026-12-14 06:51",
+ "updated_at": "2026-12-14 07:01",
  "log": [
-  "水面は40分以内の取得値を使用",
+  "水面診断 試行28回 所要271.1秒 失敗[なし]",
+  "水面取得 14/14場",
   "払戻取得 0レース",
   "払戻診断 試行0回 所要0.0秒 失敗[なし]"
  ],
@@ -4700,10 +4701,10 @@
      "wind_dir": null
     }
    },
-   "updated_at": "2026-12-14 06:51"
+   "updated_at": "2026-12-14 07:01"
   }
  },
- "water_updated_at": "2026-12-14 06:21",
+ "water_updated_at": "2026-12-14 07:01",
  "ana_backfill_date": "2026-12-13",
  "block_backoff_min": 30,
  "perf_counted_dates": [

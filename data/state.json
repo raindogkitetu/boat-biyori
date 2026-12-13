@@ -54,7 +54,7 @@
   },
   "12": {
    "weather": "晴",
-   "wind_speed": 1.0,
+   "wind_speed": 2.0,
    "wave_cm": 1.0,
    "temp": 14.0,
    "water_temp": 14.0,
@@ -86,8 +86,8 @@
   },
   "15": {
    "weather": "雨",
-   "wind_speed": null,
-   "wave_cm": null,
+   "wind_speed": 1.0,
+   "wave_cm": 1.0,
    "temp": 13.0,
    "water_temp": 16.0,
    "wind_dir": null
@@ -1301,12 +1301,12 @@
   "virtual": 65
  },
  "perf_counted_date": null,
- "updated_at": "2026-12-13 18:07",
+ "updated_at": "2026-12-13 18:34",
  "log": [
-  "水面取得 0/17場",
+  "水面取得 17/17場",
   "払戻取得 0レース"
  ],
- "fetch_ok": false,
+ "fetch_ok": true,
  "history": {
   "2026-12-12": {
    "races": [
@@ -3432,7 +3432,7 @@
     },
     "12": {
      "weather": "晴",
-     "wind_speed": 1.0,
+     "wind_speed": 2.0,
      "wave_cm": 1.0,
      "temp": 14.0,
      "water_temp": 14.0,
@@ -3464,8 +3464,8 @@
     },
     "15": {
      "weather": "雨",
-     "wind_speed": null,
-     "wave_cm": null,
+     "wind_speed": 1.0,
+     "wave_cm": 1.0,
      "temp": 13.0,
      "water_temp": 16.0,
      "wind_dir": null
@@ -3535,9 +3535,9 @@
      "wind_dir": null
     }
    },
-   "updated_at": "2026-12-13 18:07"
+   "updated_at": "2026-12-13 18:34"
   }
  },
- "water_updated_at": "2026-12-13 17:53",
+ "water_updated_at": "2026-12-13 18:34",
  "ana_backfill_date": "2026-12-13"
 }

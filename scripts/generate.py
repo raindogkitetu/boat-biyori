@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """ボート日和 GitHub Pages版 生成スクリプト（GitHub Actionsで15分ごと実行）。
 公式Bファイル（出走表）＋boatrace.jp（水面・払戻）を取得し、自信度モデルで
 上位25%レースを選び、静的HTMLを生成する。取得できない項目は「未取得」。
@@ -8,7 +7,6 @@ import html, itertools, json, os, re, subprocess, sys, unicodedata, urllib.reque
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-
 ROOT = Path(__file__).resolve().parent.parent
 JST = timezone(timedelta(hours=9))
 VENUES = {1:"桐生",2:"戸田",3:"江戸川",4:"平和島",5:"多摩川",6:"浜名湖",7:"蒲郡",8:"常滑",
@@ -19,7 +17,6 @@ TAILWIND_DIR = {"びわこ":"北","江戸川":"南","平和島":"南","浜名湖
 "芦屋":"北西","鳴門":"北西","津":"南東","三国":"北西","桐生":"南","丸亀":"南西"}
 DIRS = ["北","北東","東","南東","南","南西","西","北西"]
 UA = {"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"}
-
 def fetch(url, timeout=15):
     import time
     last = None
@@ -32,13 +29,11 @@ def fetch(url, timeout=15):
             last = e
             if i < 2: time.sleep(3 * (i + 1))
     raise last
-
 def wind_class(venue, wind_dir):
     base = TAILWIND_DIR.get(venue)
     if base is None or wind_dir not in DIRS: return None
     d = min(abs(DIRS.index(wind_dir)-DIRS.index(base))%8, 8-abs(DIRS.index(wind_dir)-DIRS.index(base))%8)
     return "tail" if d<=1 else "head" if d>=3 else "cross"
-
 class Model:
     def __init__(self, params):
         self.vir = params["venue_in_rate"]
@@ -83,12 +78,35 @@ class Model:
             cand.append((adj,t))
         cand.sort(key=lambda x:-x[0])
         six = ranked[:3]+[t for _,t in cand[:3]]
-        return ["-".join(str(x+1) for x in t) for t in six], round(conf,3)
-
+        fmt_t=lambda t:"-".join(str(x+1) for x in t)
+        base_heads={t[0]+1 for t in ranked[:3]}
+        six_set=set(six)
+        ana=next((t for t in ranked[6:20]
+                  if t[0]+1 not in base_heads and t not in six_set),None)
+        if ana is None:
+            ana=next((t for t in ranked[20:40]
+                      if t[0]+1 not in base_heads and t not in six_set),None)
+        oana=next((t for t in ranked[20:60]
+                   if t[0]+1 in (5,6) and t not in six_set),None)
+        if oana is None:
+            oana=next((t for t in ranked[60:90]
+                       if t[0]+1 in (5,6) and t not in six_set),None)
+        def tags(t):
+            if t is None: return []
+            out=[]
+            if rough: out.append("🌊荒れ水面")
+            if wc=="head" and wind>=3: out.append("向かい風")
+            if venue in self.in_weak: out.append("イン弱い場")
+            head=t[0]+1
+            if self.ms.get(by_boat[head].get("racer_no"),0.30)>=0.39:
+                out.append("まくり型")
+            return out
+        return ([fmt_t(t) for t in six], round(conf,3),
+                fmt_t(ana) if ana else None, fmt_t(oana) if oana else None,
+                tags(ana), tags(oana))
 FW = str.maketrans("０１２３４５６７８９Ｒ：","0123456789R:")
 def _norm(line):
     return unicodedata.normalize("NFKC",line).translate(FW)
-
 def parse_bfile(text):
     entries=[]; jcd=None; race=None; deadline=None; title=""
     cur=None
@@ -124,7 +142,6 @@ def parse_bfile(text):
                 "cls":m.group(3),"win":float(nums[0]),"local_win":float(nums[2]),
                 "motor2":float(nums[5])})
     return [e for e in entries if len(e["racers"])==6]
-
 def decode_bfile(raw):
     best=None
     for enc in ("cp932","shift_jis","euc_jp","utf-8"):
@@ -133,8 +150,9 @@ def decode_bfile(raw):
         score=text.count("BBGN")*10+len(re.findall(r"\b[AB][12]\b",_norm(text)))-text.count("�")*5
         if best is None or score>best[0]: best=(score,text)
     return best[1] if best else raw.decode("cp932",errors="replace")
-
 def parse_bfile_loose(text):
+    """形式変化対策2: 級別表記が変わっても拾える緩い選手行パーサ（主パーサ0件時のみ）。
+    艇番+登録番号+数値列だけで構成し、級別は取れれば取る。"""
     entries=[]; jcd=None; race=None; deadline=None; title=""; cur=None
     for raw in text.splitlines():
         line=_norm(raw)
@@ -166,7 +184,6 @@ def parse_bfile_loose(text):
                 "cls":cm.group(1) if cm else "B1","win":float(nums[0]),
                 "local_win":float(nums[2]),"motor2":float(nums[5])})
     return [e for e in entries if len(e["racers"])==6]
-
 def fetch_entries(day):
     raw=None; url=None; last=None
     for name in (f"b{day:%y%m%d}.lzh",f"B{day:%y%m%d}.lzh",
@@ -206,7 +223,6 @@ def fetch_entries(day):
         head=" / ".join(_norm(l).strip()[:120] for l in lines[:20])
         raise RuntimeError(f"Bファイル解析0件 file={txts[0].name} size={txts[0].stat().st_size} {diag} 先頭20行: {head}")
     return entries
-
 def fetch_water(day, jcds):
     def one(jcd):
         best=None
@@ -226,8 +242,8 @@ def fetch_water(day, jcds):
                 score=sum(v is not None for v in (wind,wave,temp,wtemp))
                 if best is None or score>best[0]:
                     best=(score,h,wind,wave,temp,wtemp)
-                if score>=3: break
-            if best and best[0]>=3: break
+                if score>=2: break
+            if best and best[0]>=2: break
         if best is None:
             raise RuntimeError(f"water all routes failed jcd={jcd}")
         _,h,wind,wave,temp,wtemp=best
@@ -236,7 +252,7 @@ def fetch_water(day, jcds):
         return jcd,{"weather":weather,"wind_speed":wind,"wave_cm":wave,"temp":temp,
                     "water_temp":wtemp,"wind_dir":m.group(1) if m else None}
     water={}
-    with ThreadPoolExecutor(max_workers=8) as ex:
+    with ThreadPoolExecutor(max_workers=4) as ex:
         futs={ex.submit(one,jcd):jcd for jcd in jcds}
         for fut in as_completed(futs):
             jcd=futs[fut]
@@ -245,14 +261,12 @@ def fetch_water(day, jcds):
             except Exception as e:
                 print(f"water jcd={jcd} failed: {e}",file=sys.stderr)
     return water
-
 COMBO=r"([1-6])\s*[-－−]\s*([1-6])\s*[-－−]\s*([1-6])"
 def _text(h):
     h=html.unescape(h)
     h=re.sub(r'alt="([^"]*)"',r" \1 ",h)
     t=re.sub(r"<[^>]+>"," ",h)
     return re.sub(r"\s+"," ",t.translate(FW))
-
 def fetch_results(day, wanted=()):
     out={}
     for url in (f"https://www.boatrace.jp/owpc/pc/race/pay?hd={day:%Y%m%d}",
@@ -274,7 +288,7 @@ def fetch_results(day, wanted=()):
         print(f"pay list {url} -> {len(out)}",file=sys.stderr)
         if out: break
         print(f"pay parse 0 sample: {text[:1000]}",file=sys.stderr)
-    missing=[(jcd,race) for jcd,race in wanted if (jcd,race) not in out]
+    missing=[(jcd,race) for jcd,race in wanted if (jcd,race) not in out][:20]
     def one(item):
         jcd,race=item
         text=_text(fetch(f"https://www.boatrace.jp/owpc/pc/race/raceresult?rno={race}&jcd={jcd:02d}&hd={day:%Y%m%d}",timeout=12).decode("utf-8",errors="replace"))
@@ -284,7 +298,7 @@ def fetch_results(day, wanted=()):
             return item,None
         return item,(f"{m.group(1)}-{m.group(2)}-{m.group(3)}",
                      int(m.group(4).replace(",","")))
-    with ThreadPoolExecutor(max_workers=8) as ex:
+    with ThreadPoolExecutor(max_workers=4) as ex:
         futs={ex.submit(one,item):item for item in missing}
         for fut in as_completed(futs):
             item=futs[fut]
@@ -294,21 +308,20 @@ def fetch_results(day, wanted=()):
             except Exception as e:
                 print(f"raceresult jcd={item[0]} r={item[1]} failed: {e}",file=sys.stderr)
     return out
-
 def day_stats(races):
     done=[r for r in races if r.get("result")]
     hits=sum(1 for r in done if r.get("hit"))
     stake=len(done)*600
     payout=sum(r["payout"] for r in done if r.get("hit"))
     return {"races":len(races),"done":len(done),"hits":hits,"stake":stake,
-            "payout":payout,"rec":(100*payout/stake if stake else 0)}
-
+            "payout":payout,"rec":(100*payout/stake if stake else 0),
+            "ana_hits":sum(1 for r in done if r.get("ana_hit")),
+            "oana_hits":sum(1 for r in done if r.get("oana_hit"))}
 def snapshot(state):
     if not state.get("date") or not state.get("races"): return
     hist=state.setdefault("history",{})
     hist[state["date"]]={"races":state["races"],"venues":state.get("venues",[]),
                          "water":state.get("water",{}),"updated_at":state.get("updated_at","")}
-
 def main():
     now=datetime.now(JST); day=now.date()
     if os.environ.get("FORCE_DATE"):
@@ -332,9 +345,12 @@ def main():
             scored=[]
             for e in entries:
                 w=water.get(e["jcd"],{})
-                tickets,conf=model.tickets(e["venue"],w.get("wind_dir"),w.get("wind_speed"),w.get("wave_cm"),e["racers"])
+                tickets,conf,ana,oana,ana_tags,oana_tags=model.tickets(e["venue"],w.get("wind_dir"),w.get("wind_speed"),w.get("wave_cm"),e["racers"])
                 scored.append({**{k:e[k] for k in ("jcd","venue","race_no","title","deadline")},
-                               "confidence":conf,"tickets":tickets,"result":None,"payout":None,"hit":None})
+                               "confidence":conf,"tickets":tickets,"ana":ana,"oana":oana,
+                               "ana_tags":ana_tags,"oana_tags":oana_tags,
+                               "result":None,"payout":None,"hit":None,
+                               "ana_hit":None,"oana_hit":None})
             scored.sort(key=lambda x:-x["confidence"])
             top=scored[:max(1,len(scored)//4)]
             top.sort(key=lambda x:x["deadline"] or "99:99")
@@ -344,12 +360,55 @@ def main():
             state["perf_counted_date"]=None
     water_ok=0
     if state.get("venues"):
-        water=fetch_water(day,state["venues"])
-        water_ok=len(water)
-        merged=dict(state.get("water") or {})
-        merged.update({str(k):v for k,v in water.items()})
-        state["water"]=merged
-        log.append(f"水面取得 {len(water)}/{len(state['venues'])}場")
+        wu=state.get("water_updated_at")
+        fresh_water=False
+        try:
+            fresh_water=(now-datetime.strptime(wu,"%Y-%m-%d %H:%M").replace(tzinfo=JST))<timedelta(minutes=25) and bool(state.get("water"))
+        except Exception:
+            fresh_water=False
+        if fresh_water:
+            water_ok=len(state["venues"])
+            log.append("水面は25分以内の取得値を使用")
+        else:
+            water=fetch_water(day,state["venues"])
+            water_ok=len(water)
+            merged=dict(state.get("water") or {})
+            merged.update({str(k):v for k,v in water.items()})
+            state["water"]=merged
+            if water: state["water_updated_at"]=now.strftime("%Y-%m-%d %H:%M")
+            log.append(f"水面取得 {len(water)}/{len(state['venues'])}場")
+    def before_deadline(r):
+        d=r.get("deadline")
+        if not d: return False
+        try:
+            hh,mm=map(int,d.split(":"))
+        except Exception:
+            return False
+        return now < now.replace(hour=hh,minute=mm,second=0,microsecond=0)
+    missing_ana=[r for r in state.get("races",[])
+                 if state.get("date")==str(day) and not r.get("ana")
+                 and not r.get("result") and before_deadline(r)]
+    if missing_ana and state.get("ana_backfill_date")!=str(day):
+        try:
+            entries=fetch_entries(day)
+            by_key={(e["jcd"],e["race_no"]):e for e in entries}
+            filled=0
+            for r in missing_ana:
+                e=by_key.get((r["jcd"],r["race_no"]))
+                if not e: continue
+                w=(state.get("water") or {}).get(str(r["jcd"]),{})
+                _,_,ana,oana,ana_tags,oana_tags=model.tickets(
+                    r["venue"],w.get("wind_dir"),w.get("wind_speed"),
+                    w.get("wave_cm"),e["racers"])
+                r["ana"],r["oana"]=ana,oana
+                r["ana_tags"],r["oana_tags"]=ana_tags,oana_tags
+                r["ana_hit"]=r["oana_hit"]=None
+                filled+=1
+            log.append(f"穴・大穴後付け {filled}/{len(missing_ana)}レース")
+            if filled==len(missing_ana):
+                state["ana_backfill_date"]=str(day)
+        except Exception as e:
+            log.append(f"穴・大穴後付け失敗: {type(e).__name__}: {e!r}")
     def result_due(r):
         d=r.get("deadline")
         if not d: return True
@@ -367,14 +426,25 @@ def main():
         if got and r.get("result") is None:
             r["result"],r["payout"]=got
             r["hit"]=got[0] in r["tickets"]
+            r["ana_hit"]=(got[0]==r.get("ana")) if r.get("ana") else None
+            r["oana_hit"]=(got[0]==r.get("oana")) if r.get("oana") else None
     races=state.get("races",[])
-    if races and all(r.get("result") for r in races) and state.get("perf_counted_date")!=str(day):
+    counted=set(state.get("perf_counted_dates") or [])
+    if state.get("perf_counted_date"): counted.add(state["perf_counted_date"])
+    if races and all(r.get("result") for r in races) and str(day) not in counted:
         p=state["performance"]
         p["races"]+=len(races); p["stake"]+=len(races)*600
         p["payout"]+=sum(r["payout"] for r in races if r["hit"])
         p["hits"]+=sum(1 for r in races if r["hit"])
         p["virtual"]=p.get("virtual",0)+len(races)
+        for key in ("ana","oana"):
+            shown=[r for r in races if r.get(key)]
+            p[key+"_races"]=p.get(key+"_races",0)+len(shown)
+            p[key+"_hits"]=p.get(key+"_hits",0)+sum(1 for r in shown if r.get(key+"_hit"))
+            p[key+"_payout"]=p.get(key+"_payout",0)+sum(
+                r["payout"] for r in shown if r.get(key+"_hit"))
         state["perf_counted_date"]=str(day)
+        counted.add(str(day)); state["perf_counted_dates"]=sorted(counted)
     fetched = bool(water_ok or results or state.get("date")==str(day) and state.get("races") and any("Bファイル取得" in x and "失敗" not in x for x in log))
     state["fetch_ok"]=fetched
     if fetched:
@@ -387,11 +457,9 @@ def main():
     for d,hd in sorted(state.get("history",{}).items()):
         (adir/f"{d}.html").write_text(render(state,now,archive_date=d))
     print("\n".join(log)); print(f"races={len(races)} hits={sum(1 for r in races if r.get('hit'))}")
-
 def fmt(v,unit=""):
     if v is None: return "未取得"
     return f"{v:g}{unit}" if isinstance(v,(int,float)) else f"{v}{unit}"
-
 def archive_section(state,archive_date):
     hist=state.get("history",{})
     if archive_date:
@@ -400,11 +468,12 @@ def archive_section(state,archive_date):
     rows=""
     for d in sorted(hist,reverse=True):
         st=day_stats(hist[d].get("races",[]))
+        ana_txt=(f" 🎯穴的中{st['ana_hits']}" if st.get("ana_hits") else "")+(
+                 f" 💥大穴的中{st['oana_hits']}" if st.get("oana_hits") else "")
         rows+=(f"<div class='venue'><a href='archive/{d}.html'><b>{d}</b></a> "
                f"{st['done']}レース確定 的中{st['hits']} 回収率{st['rec']:.1f}%"
-               f"（投資¥{st['stake']:,} 払戻¥{st['payout']:,}）</div>")
+               f"（投資¥{st['stake']:,} 払戻¥{st['payout']:,}）{ana_txt}</div>")
     return f"<h2>日別アーカイブ</h2><p class='sub'>過去の自信度レースと実績を日付ごとに見返せます（6点×100円換算）。</p>{rows}"
-
 def render(state,now,archive_date=None):
     if archive_date:
         hd=state.get("history",{}).get(archive_date,{})
@@ -414,6 +483,14 @@ def render(state,now,archive_date=None):
     p=state["performance"]
     rec=100*p["payout"]/p["stake"] if p["stake"] else 0
     hitr=100*p["hits"]/p["races"] if p["races"] else 0
+    def ana_stat(key,label):
+        n=p.get(key+"_races",0); h=p.get(key+"_hits",0)
+        if not n: return f"{label} 仮想記録はまだありません"
+        return (f"{label} 仮想記録{n}レース 的中{h}（{100*h/n:.1f}%）"
+                f"払戻¥{p.get(key+'_payout',0):,}（1点×100円換算）")
+    ana_note=(f"🎯穴・💥大穴は買い目6点とは別のおまけ提示です。"
+              f"過去検証の的中率は穴約2.5%・大穴約0.5%で、回収率は100%未満です。"
+              f"{ana_stat('ana','穴')}／{ana_stat('oana','大穴')}。")
     water=state.get("water",{})
     venue_rows=""
     for jcd in range(1,25):
@@ -440,13 +517,31 @@ def render(state,now,archive_date=None):
         gold=" gold" if id(r) in top10 else ""
         topbadge="<span class='topbadge'>自信度 上位10</span>" if gold else ""
         bar=min(100,max(4,round(100*r["confidence"]/maxconf)))
-        cards+=(f"<div class='card{gold}'><div class='cardmain'>"
+        def tag_spans(tags):
+            return "".join(f"<span class='atag'>{html.escape(t)}</span>" for t in tags or [])
+        ana_row=""
+        if r.get("ana") or r.get("oana"):
+            ana_row="<div class='anachips'>"
+            if r.get("ana"):
+                ana_row+=f"<span class='ana'>🎯 穴 {r['ana']}</span>{tag_spans(r.get('ana_tags'))}"
+            if r.get("oana"):
+                ana_row+=f"<span class='oana'>💥 大穴 {r['oana']}</span>{tag_spans(r.get('oana_tags'))}"
+            ana_row+="</div>"
+        ana_banner=""
+        if r.get("ana_hit"):
+            ana_banner+=f"<div class='anahit'>🎯 穴的中！ ¥{r['payout']:,}</div>"
+        if r.get("oana_hit"):
+            ana_banner+=f"<div class='oanahit'>💥 大穴的中！！ ¥{r['payout']:,}</div>"
+        hitcls=(" oanahitcard" if r.get("oana_hit")
+                else " anahitcard" if r.get("ana_hit") else "")
+        cards+=(f"<div class='card{gold}{hitcls}'><div class='cardmain'>"
                 f"<div class='cardhead'><span class='deadline'>{r.get('deadline') or '未取得'} 締切</span> "
                 f"<b>{r['venue']}</b> <span class='rno'>{r['race_no']}R</span> {topbadge}"
                 f"<span class='conf'><small>自信度</small><b>{r['confidence']:.3f}</b></span></div>"
                 f"<div class='bar'><span style='width:{bar}%'></span></div>"
                 f"<div class='title'>{html.escape(r.get('title') or '')}</div>"
-                f"<div class='chips'>{chips}</div><div class='res'>{res}</div></div>{img}</div>")
+                f"<div class='chips'>{chips}</div>{ana_row}{ana_banner}"
+                f"<div class='res'>{res}</div></div>{img}</div>")
     if not cards: cards="<p>当日の自信度レースは未取得です。</p>"
     stale_script = "" if archive_date else (
         "<script>(function(){"
@@ -497,6 +592,14 @@ border-radius:14px;padding:10px 12px;margin:8px 0;gap:8px}}
 .chips{{margin:6px 0}}
 .chip{{display:inline-block;background:#f2f7fa;border:1px solid #c9d8e2;border-radius:9px;padding:3px 12px;margin:2px 4px 2px 0;font-weight:700}}
 .res{{font-size:14px;color:#42586a}}
+.anachips{{margin:2px 0 6px}}
+.ana{{display:inline-block;border:1.5px solid #7b3fa0;color:#7b3fa0;background:#f7f0fb;border-radius:9px;padding:3px 12px;margin:2px 4px 2px 0;font-weight:800}}
+.oana{{display:inline-block;border:1.5px solid #c0392b;color:#c0392b;background:linear-gradient(135deg,#fdf3d7,#fdecea);border-radius:9px;padding:3px 12px;margin:2px 4px 2px 0;font-weight:800}}
+.atag{{display:inline-block;color:#5a7180;background:#eef3f6;border-radius:999px;padding:1px 8px;margin:2px 4px 2px 0;font-size:12px}}
+.anahit{{color:#7b3fa0;font-weight:900;font-size:19px;margin:4px 0}}
+.oanahit{{color:#c0392b;font-weight:900;font-size:23px;margin:4px 0}}
+.card.anahitcard{{border-color:#7b3fa0;border-width:2.5px;box-shadow:0 0 0 3px rgba(123,63,160,.18)}}
+.card.oanahitcard{{border-color:#c0392b;border-width:3px;box-shadow:0 0 0 4px rgba(246,201,69,.45)}}
 .stampwrap{{flex:none;text-align:center}}
 .stamp{{width:72px;height:72px;display:block}}
 .stampamt{{color:#c0392b;font-weight:800;font-size:16px;margin-top:2px}}
@@ -519,8 +622,9 @@ small{{color:#5a7180}}
 <div class="stat"><b>{hitr:.1f}%</b><span>的中率</span></div>
 </div>
 <div class="note">※ この{p['races']}レースには<b>仮想記録{p.get('virtual',0)}レース</b>が含まれます。投資¥{p['stake']:,} 払戻¥{p['payout']:,}（6点×100円換算）。回収率は<b>100%を超えていません</b>。2026-12-12までは実購入＋仮想65レース、2026-12-13以降は自信度上位レースの仮想記録（6点×100円換算）を加算します。</div>
+<div class="note">{ana_note}</div>
 <h2>自信度上位レース（{state.get('date','')}）</h2>
-<p class="sub">買い目は選別6点。金色の枠は本日とくに自信度が高い上位10レースです。</p>
+<p class="sub">買い目は選別6点。金色の枠は本日とくに自信度が高い上位10レースです。🎯穴・💥大穴はおまけ提示です。</p>
 {cards}
 <h2>全24場 水面</h2>{venue_rows}
 {archive_section(state,archive_date)}
@@ -528,10 +632,13 @@ small{{color:#5a7180}}
 <p>出走表は公式Bファイル、水面・払戻はboatrace.jp公式ページから取得。自信度は勝率・当地勝率・
 モーター2連率・級別・艇番・会場イン強さ・風波・仕掛け型から120通りを順位付けし、土台3点＋
 選別遊び3点、自信度＝1位と6位のスコア差。過去約5.6万レースの後半検証で自信度上位25%は
-的中率約37.9%・回収率約75.8%（100%未満）。取得できない項目は「未取得」と表示し推測しません。</p></details>
+的中率約37.9%・回収率約75.8%（100%未満）。🎯穴は順位7〜20位で頭が土台と違う最上位1点
+（過去検証 的中率約2.5%・平均払戻約2,610円）、💥大穴は21〜60位で頭5/6号艇の最上位1点
+（的中率約0.5%・平均払戻約21,981円）。どちらも回収率は100%未満のおまけ提示で、
+実績は本体6点と混ぜず別枠の仮想記録にしています。
+取得できない項目は「未取得」と表示し推測しません。</p></details>
 <p><small>免責: 無料・個人利用のお試し公開です。ノンクレームでお願いします。的中・利益は保証しません。
 参考にする場合は自己責任で。連絡先: muse-r2l2@muse.ai（鬼徹）</small></p>
 </div>{stale_script}</body></html>"""
-
 if __name__=="__main__":
     main()

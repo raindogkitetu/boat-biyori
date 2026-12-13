@@ -1,5 +1,7 @@
 name: ボート日和 見張り
-# 独立見張りワークフロー v2（残リスク対策: 夜chain廃止で枠節約・リーダー剪定）
+# 独立見張りワークフロー v4（2026-12-14 朝スタート完全予防）
+# 夜も連鎖を維持し 05:57/06:07/06:17 に着地。当日化していなければ即dispatch。
+# update連鎖と刻み・起床時刻をずらし、同時死・同時起床を避ける。
 # update.yml とは独立した schedule＋自己連鎖を持ち、鮮度が落ちたら
 # GITHUB_TOKEN で update.yml を dispatch して連鎖を蘇らせる。
 # Mac・PAT・外部サービス・承認カード不要。初回だけ手動Runで連鎖開始。
@@ -72,7 +74,9 @@ jobs:
           except Exception as e:
               print(f"state読み失敗: {e!r}")
           print(f"JST {now:%Y-%m-%d %H:%M} daytime={daytime} date={sdate} age={age} stale={stale}")
-          if daytime and stale:
+          if sdate != str(now.date()) and now.hour >= 5:
+              dispatch_update("朝・当日化していない")  # 鮮度以前に即起動
+          elif daytime and stale:
               dispatch_update("昼・鮮度低下")
           elif not daytime:
               # 夜: update連鎖が生きているか。死んでいればping連鎖を再起動
@@ -88,7 +92,7 @@ jobs:
               if alive == 0:
                   dispatch_update("夜・連鎖再起動")
           # 連鎖するのは手動開始と自己連鎖だけ。scheduleは単発チェック（重複防止）
-          mode = "chain" if daytime else "skip"  # 朝対策: schedule起動でも昼は連鎖再開（リーダー剪定で重複防止）。夜はschedule夜間チェックに任せる
+          mode = "chain"  # v4: 夜も連鎖維持（schedule起動でも再開、剪定で1本化）
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write(f"mode={mode}\n")
           PY
@@ -108,13 +112,16 @@ jobs:
           import datetime, json, os, time, urllib.request
           JST = datetime.timezone(datetime.timedelta(hours=9))
           now = datetime.datetime.now(JST)
-          if 6 <= now.hour < 21 or (now.hour == 21 and now.minute < 40) or (now.hour == 5 and now.minute >= 50):
+          if 6 <= now.hour < 21 or (now.hour == 21 and now.minute < 40):
               wait = 780
           else:
-              target = now.replace(hour=5, minute=57, second=0, microsecond=0)
-              if target <= now:
-                  target += datetime.timedelta(days=1)
-              wait = min(int((target - now).total_seconds()), 165 * 60)
+              wakes = []
+              for d in (0, 1):
+                  base = now + datetime.timedelta(days=d)
+                  for hh, mm in ((5,57),(6,7),(6,17)):
+                      wakes.append(base.replace(hour=hh, minute=mm, second=0, microsecond=0))
+              target = min(w for w in wakes if w > now + datetime.timedelta(minutes=2))
+              wait = min(int((target - now).total_seconds()), 95 * 60)
           print(f"JST {now:%H:%M} watchdog chain wait {wait}s")
           time.sleep(wait)
           token = os.environ["GH_TOKEN"]; repo = os.environ["REPO"]

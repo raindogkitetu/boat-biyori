@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""ボート日和 GitHub Pages版 生成スクリプト（GitHub Actionsで15分ごと実行）。
+"""ボート日和 GitHub Pages版 生成スクリプト v6（朝スタート完全予防 2026-12-14）。
+前夜プリ生成: 翌日Bファイルを夜のうちに取得・採点し state.next_day に保持。
+朝はネットワーク無しで昇格して当日ページを即公開し、水面・払戻は後付けで enrich する。
+生成途中でtimeout killされても、チェックポイント書き込み済みstateをworkflowがcommitする。
 公式Bファイル（出走表）＋boatrace.jp（水面・払戻）を取得し、自信度モデルで
 上位25%レースを選び、静的HTMLを生成する。取得できない項目は「未取得」。
 状態（実績・当日レース・結果）は data/state.json に保持し、Actionsがコミットする。
@@ -272,7 +275,9 @@ def fetch_entries(day):
                  f"b{day:%y%m%d}.LZH",f"B{day:%y%m%d}.LZH"):
         url=f"https://www1.mbrace.or.jp/od2/B/{day:%Y%m}/{name}"
         try:
-            cand=fetch(url,timeout=20,max_attempts=1)
+            cand=fetch(url,timeout=12,max_attempts=1)
+        except BlockedError:
+            raise  # 403で候補を叩き続けない（ペナルティ延長防止）
         except Exception as e:
             last=e; continue
         if len(cand)>=100 and cand[2:5]==b"-lh":
@@ -446,14 +451,46 @@ def day_stats(races):
             "oana_hits":sum(1 for r in done if r.get("oana_hit"))}
 
 def snapshot(state):
+    # 履歴は直近14日分に制限（state肥大→checkout/commit遅延防止）
+    h=state.get("history") or {}
+    if len(h)>14:
+        for k in sorted(h)[:-14]: h.pop(k,None)
+        state["history"]=h
     """当日分を履歴へ保存（日付が変わっても過去分を見返せるように）。"""
     if not state.get("date") or not state.get("races"): return
     hist=state.setdefault("history",{})
     hist[state["date"]]={"races":state["races"],"venues":state.get("venues",[]),
                          "water":state.get("water",{}),"updated_at":state.get("updated_at","")}
 
+def write_checkpoint(state, now):
+    """state/indexを原子的に書く。timeout killでもworkflowがcommitできる形にする。"""
+    snapshot(state)
+    tmp=ROOT/"data/state.json.tmp"
+    tmp.write_text(json.dumps(state,ensure_ascii=False,indent=1))
+    tmp.replace(ROOT/"data/state.json")
+    (ROOT/"index.html").write_text(render(state,now))
+
+def score_entries(model, entries, water):
+    scored=[]
+    for e in entries:
+        w=water.get(e["jcd"],{}) if water else {}
+        tickets,conf,ana,oana,ana_tags,oana_tags=model.tickets(
+            e["venue"],w.get("wind_dir"),w.get("wind_speed"),w.get("wave_cm"),e["racers"])
+        scored.append({**{k:e[k] for k in ("jcd","venue","race_no","title","deadline")},
+                       "confidence":conf,"tickets":tickets,"ana":ana,"oana":oana,
+                       "ana_tags":ana_tags,"oana_tags":oana_tags,
+                       "result":None,"payout":None,"hit":None,
+                       "ana_hit":None,"oana_hit":None})
+    scored.sort(key=lambda x:-x["confidence"])
+    top=scored[:max(1,len(scored)//4)]
+    top.sort(key=lambda x:x["deadline"] or "99:99")
+    return top
+
 def main():
-    now=datetime.now(JST); day=now.date()
+    now=datetime.now(JST)
+    if os.environ.get("FORCE_NOW"):
+        now=datetime.strptime(os.environ["FORCE_NOW"],"%Y-%m-%d %H:%M").replace(tzinfo=JST)
+    day=now.date(); _t_start=time.time()
     if os.environ.get("FORCE_DATE"):
         day=datetime.strptime(os.environ["FORCE_DATE"],"%Y-%m-%d").date()
     state=json.loads((ROOT/"data/state.json").read_text())
@@ -478,6 +515,48 @@ def main():
     # 日付が変わる前に前日分を履歴へ退避
     if state.get("date") and state.get("date")!=str(day):
         snapshot(state)
+    # 【v6層1】前夜プリ生成分の昇格: ネットワーク無しで当日ページを即成立させる。
+    # 水面・払戻の取得が朝に失敗/遅延しても、当日分表示だけは既に公開済みになる。
+    promoted=False
+    nd=state.get("next_day") or {}
+    if state.get("date")!=str(day) and nd.get("date")==str(day) and nd.get("races"):
+        state["date"]=str(day); state["races"]=nd["races"]
+        state["venues"]=nd.get("venues",[]); state["water"]={}
+        state.pop("water_updated_at",None); state["perf_counted_date"]=None
+        state["provisional"]=True; state["entries_cache"]=nd.get("entries",[])
+        state["fetch_ok"]=True; state["updated_at"]=now.strftime("%Y-%m-%d %H:%M")
+        log.append(f"前夜プリ生成分を昇格 {len(nd['races'])}レース（水面は後付け）")
+        promoted=True
+        write_checkpoint(state,now)  # enrich前に公開可能な状態を確定
+    # 【v6層1b】翌日プリ生成: 18時以降〜翌6時、60分に1回だけBファイルを1候補ずつ試す。
+    # 失敗しても通常生成は止めない。mbrace 403は専用ブレーカーで翌朝まで叩かない。
+    tomorrow=day+timedelta(days=1)
+    _nd=state.get("next_day") or {}
+    # 翌日情報は通常18時/サマー20時/ナイター22時頃に順次出る。22時以降に一度だけ
+    # 取り直してナイター場の欠けを埋める（18時版で固定しない）。
+    _need_next=_nd.get("date")!=str(tomorrow) or (now.hour>=22 and str(_nd.get("prepared_at",""))[11:13] not in ("22","23"))
+    if now.hour>=18 and _need_next:
+        last_try=state.get("next_try_at")
+        due=True
+        try: due=(now-datetime.strptime(last_try,"%Y-%m-%d %H:%M").replace(tzinfo=JST))>=timedelta(minutes=60)
+        except Exception: due=True
+        mb=state.get("mbrace_blocked_until")
+        try: due=due and not (mb and now<datetime.strptime(mb,"%Y-%m-%d %H:%M").replace(tzinfo=JST))
+        except Exception: pass
+        if due:
+            state["next_try_at"]=now.strftime("%Y-%m-%d %H:%M")
+            try:
+                ent=fetch_entries(tomorrow)
+                state["next_day"]={"date":str(tomorrow),"races":score_entries(model,ent,{}),
+                    "venues":sorted({e['jcd'] for e in ent}),"entries":ent,
+                    "prepared_at":now.strftime("%Y-%m-%d %H:%M")}
+                log.append(f"翌日プリ生成完了 {tomorrow} {len(ent)}レース")
+            except BlockedError:
+                state["mbrace_blocked_until"]=(now+timedelta(hours=6)).strftime("%Y-%m-%d %H:%M")
+                log.append("mbrace 403: 6時間プリ生成を停止")
+            except Exception as e:
+                log.append(f"翌日プリ生成は未公開/失敗（次回再試行）: {type(e).__name__}")
+            write_checkpoint(state,now)
     # 当日分レース（自信度上位）が無ければBファイルから生成
     if state.get("date")!=str(day) or not state.get("races"):
         try:
@@ -491,29 +570,27 @@ def main():
             # dateは前日のままにして次回実行で再取得を試みる。
             state["races"]=[]; state["venues"]=[]; state["water"]={}
         if entries:
+            # 先に水面なしで当日ページを確定・チェックポイント（朝の公開を水面に依存させない）
+            state["date"]=str(day); state["races"]=score_entries(model,entries,{})
+            state["venues"]=sorted({e["jcd"] for e in entries})
+            state["water"]={}; state["provisional"]=True; state["entries_cache"]=entries
+            state["fetch_ok"]=True; state["updated_at"]=now.strftime("%Y-%m-%d %H:%M")
+            state["perf_counted_date"]=None
+            write_checkpoint(state,now)
             _d0=diag_snapshot()
             try:
-                water={} if circuit_open else fetch_water(day,sorted({e['jcd'] for e in entries}))
+                water={} if circuit_open else fetch_water(day,state["venues"])
             except BlockedError:
                 water={}; note_blocked("水面")
             log.append(diag_line("水面",_d0))
-            scored=[]
-            for e in entries:
-                w=water.get(e["jcd"],{})
-                tickets,conf,ana,oana,ana_tags,oana_tags=model.tickets(e["venue"],w.get("wind_dir"),w.get("wind_speed"),w.get("wave_cm"),e["racers"])
-                scored.append({**{k:e[k] for k in ("jcd","venue","race_no","title","deadline")},
-                               "confidence":conf,"tickets":tickets,"ana":ana,"oana":oana,
-                               "ana_tags":ana_tags,"oana_tags":oana_tags,
-                               "result":None,"payout":None,"hit":None,
-                               "ana_hit":None,"oana_hit":None})
-            scored.sort(key=lambda x:-x["confidence"])
-            top=scored[:max(1,len(scored)//4)]
-            top.sort(key=lambda x:x["deadline"] or "99:99")
-            state["date"]=str(day); state["races"]=top
-            state["venues"]=sorted({e["jcd"] for e in entries})
-            state["water"]={str(k):v for k,v in water.items()}
-            if water: state["water_updated_at"]=now.strftime("%Y-%m-%d %H:%M")  # 朝対策: 二重取得防止
-            state["perf_counted_date"]=None
+            if water:
+                state["water"]={str(k):v for k,v in water.items()}
+                state["water_updated_at"]=now.strftime("%Y-%m-%d %H:%M")
+                # 水面込みで再採点（締切前のみ・結果未確定の朝想定）
+                if not any(r.get("result") for r in state["races"]):
+                    state["races"]=score_entries(model,entries,water)
+                    state["provisional"]=False
+            write_checkpoint(state,now)
     # 水面更新（当日分がある場合も毎回）。部分取得で取れた場だけ差し替え、
     # 取れなかった場の前回値を消さない。
     water_ok=0
@@ -542,6 +619,15 @@ def main():
             state["water"]=merged
             if water: state["water_updated_at"]=now.strftime("%Y-%m-%d %H:%M")
             log.append(f"水面取得 {len(water)}/{len(state['venues'])}場")
+            # 昇格直後（水面なし採点）は、水面が取れた最初の回に再採点する。
+            # ただし結果確定後・昼以降の再採点は買い目が変わるためしない（09:30まで）。
+            if (water and state.get("provisional") and state.get("entries_cache")
+                    and now.hour*60+now.minute<=570
+                    and not any(r.get("result") for r in state.get("races",[]))):
+                wmap={int(k):v for k,v in state["water"].items()}
+                state["races"]=score_entries(model,state["entries_cache"],wmap)
+                state["provisional"]=False
+                log.append("水面込みで再採点完了")
     # 穴・大穴の後付け（導入日など当日カードに無い場合）。
     # 結果確定後・締切後のレースには付けない（後出しで仮想記録を盛らないため）。
     def before_deadline(r):
@@ -557,7 +643,13 @@ def main():
                  and not r.get("result") and before_deadline(r)]
     if missing_ana and state.get("ana_backfill_date")!=str(day):
         try:
-            entries=fetch_entries(day)
+            # entries_cacheがあれば再取得しない。mbrace遮断中も叩かない。
+            entries=state.get("entries_cache") or []
+            mb=state.get("mbrace_blocked_until")
+            if not entries and mb and now<datetime.strptime(mb,"%Y-%m-%d %H:%M").replace(tzinfo=JST):
+                raise RuntimeError("mbrace遮断中のため後付け取得を停止")
+            if not entries:
+                entries=fetch_entries(day)
             by_key={(e["jcd"],e["race_no"]):e for e in entries}
             filled=0
             for r in missing_ana:
@@ -625,14 +717,14 @@ def main():
         state["perf_counted_date"]=str(day)
         counted.add(str(day)); state["perf_counted_dates"]=sorted(counted)
     # 何も取得できなかった回は更新時刻を進めない（古い内容を新しく見せない）。
-    fetched = bool(water_ok or results or state.get("date")==str(day) and state.get("races") and any("Bファイル取得" in x and "失敗" not in x for x in log))
+    fetched = bool(promoted or water_ok or results or state.get("date")==str(day) and state.get("races") and any("Bファイル取得" in x and "失敗" not in x for x in log))
     state["fetch_ok"]=fetched
     if fetched:
         state["updated_at"]=now.strftime("%Y-%m-%d %H:%M")
+    if not state.get("provisional"): state.pop("entries_cache",None)
+    if (state.get("next_day") or {}).get("date","9999")<=str(day): state.pop("next_day",None)
     state["log"]=log
-    snapshot(state)
-    (ROOT/"data/state.json").write_text(json.dumps(state,ensure_ascii=False,indent=1))
-    (ROOT/"index.html").write_text(render(state,now))
+    write_checkpoint(state,now)
     adir=ROOT/"archive"; adir.mkdir(exist_ok=True)
     for d,hd in sorted(state.get("history",{}).items()):
         (adir/f"{d}.html").write_text(render(state,now,archive_date=d))
@@ -799,6 +891,7 @@ small{{color:#5a7180}}
 </div></div>
 <div class="wrap">
 {'' if state.get('fetch_ok',True) else '<p class="warn">⚠️ 公式データを取得できていないため、表示は前回取得時点のものです。</p>'}
+{ '<p class="warn">水面データ取得前の暫定表示です。水面が取れ次第、自信度・買い目を再計算します。</p>' if state.get('provisional') else ''}
 <h2>これまでの実績</h2>
 <p class="sub">正直に、盛らずに公開しています</p>
 <div class="stats">

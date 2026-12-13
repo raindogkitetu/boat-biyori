@@ -1,9 +1,16 @@
+---
 name: ボート日和 自動更新
 on:
   schedule:
-    # 15分ごと（JST 06:00-22:00 = UTC 21:00-13:00。実行側でもJST時刻ガード）
-    - cron: "*/15 * * * *"
+    - cron: "2,17,32,47 21-23,0-12 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "data/model_params.json"
+      - "data/stamp_b64.txt"
+      - ".github/workflows/update.yml"
 permissions:
   contents: write
   pages: write
@@ -14,17 +21,17 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 12
+    outputs:
+      run: ${{ steps.guard.outputs.run }}
     steps:
       - name: JST 06-22 ガード
         id: guard
         run: |
           H=$(TZ=Asia/Tokyo date +%H)
-          echo "JST hour=$H"
+          echo "JST hour=$H event=${{ github.event_name }}"
           if [ "$H" -lt 6 ] || [ "$H" -ge 22 ]; then
-            if [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            if [ "${{ github.event_name }}" = "schedule" ]; then
               echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
             fi
           fi
@@ -34,22 +41,35 @@ jobs:
       - name: 公式データ取得→ページ生成
         if: steps.guard.outputs.run == 'true'
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq p7zip-full > /dev/null
+          if ! command -v 7z >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq p7zip-full > /dev/null
+          fi
           python3 scripts/generate.py
       - name: 状態をコミット
         if: steps.guard.outputs.run == 'true'
         run: |
           git config user.name "boat-biyori-bot"
           git config user.email "actions@github.com"
-          git add data/state.json index.html
-          git diff --cached --quiet || git commit -m "auto update $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST')"
-          git push
+          git add data/state.json index.html archive
+          if ! git diff --cached --quiet; then
+            git commit -m "auto update $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST')"
+            git pull --rebase origin main
+            git push
+          fi
       - uses: actions/configure-pages@v5
         if: steps.guard.outputs.run == 'true'
       - uses: actions/upload-pages-artifact@v3
         if: steps.guard.outputs.run == 'true'
         with:
           path: .
+  deploy:
+    needs: update
+    if: needs.update.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
-        if: steps.guard.outputs.run == 'true'
         uses: actions/deploy-pages@v4

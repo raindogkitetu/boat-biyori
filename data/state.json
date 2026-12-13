@@ -1280,35 +1280,40 @@
     "1-4-3",
     "4-1-2"
    ],
-   "result": null,
-   "payout": null,
-   "hit": null,
+   "result": "1-2-5",
+   "payout": 1090,
+   "hit": false,
    "ana": "2-1-4",
    "oana": "6-1-4",
    "ana_tags": [],
    "oana_tags": [
     "まくり型"
    ],
-   "ana_hit": null,
-   "oana_hit": null
+   "ana_hit": false,
+   "oana_hit": false
   }
  ],
  "performance": {
-  "races": 147,
-  "stake": 153500,
-  "payout": 120020,
-  "hits": 51,
-  "virtual": 65
+  "races": 198,
+  "stake": 184100,
+  "payout": 148740,
+  "hits": 77,
+  "virtual": 116,
+  "ana_races": 23,
+  "ana_hits": 0,
+  "ana_payout": 0,
+  "oana_races": 23,
+  "oana_hits": 0,
+  "oana_payout": 0
  },
- "perf_counted_date": null,
- "updated_at": "2026-12-13 20:07",
+ "perf_counted_date": "2026-12-13",
+ "updated_at": "2026-12-13 20:28",
  "log": [
-  "水面診断 試行8回 所要0.3秒 失敗[HTTP403x8 water_batch_abortx1]",
-  "水面取得 0/17場",
-  "払戻取得 0レース",
-  "払戻診断 試行3回 所要0.1秒 失敗[HTTP403x3]"
+  "水面は40分以内の取得値を使用",
+  "払戻取得 1レース",
+  "払戻診断 試行3回 所要28.9秒 失敗[なし]"
  ],
- "fetch_ok": false,
+ "fetch_ok": true,
  "history": {
   "2026-12-12": {
    "races": [
@@ -3367,17 +3372,17 @@
       "1-4-3",
       "4-1-2"
      ],
-     "result": null,
-     "payout": null,
-     "hit": null,
+     "result": "1-2-5",
+     "payout": 1090,
+     "hit": false,
      "ana": "2-1-4",
      "oana": "6-1-4",
      "ana_tags": [],
      "oana_tags": [
       "まくり型"
      ],
-     "ana_hit": null,
-     "oana_hit": null
+     "ana_hit": false,
+     "oana_hit": false
     }
    ],
    "venues": [
@@ -3537,9 +3542,13 @@
      "wind_dir": null
     }
    },
-   "updated_at": "2026-12-13 20:07"
+   "updated_at": "2026-12-13 20:28"
   }
  },
  "water_updated_at": "2026-12-13 19:53",
- "ana_backfill_date": "2026-12-13"
+ "ana_backfill_date": "2026-12-13",
+ "block_backoff_min": 30,
+ "perf_counted_dates": [
+  "2026-12-13"
+ ]
 }

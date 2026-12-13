@@ -1238,7 +1238,7 @@
   "oana_payout": 0
  },
  "perf_counted_date": null,
- "updated_at": "2026-12-14 06:49",
+ "updated_at": "2026-12-14 06:51",
  "log": [
   "水面は40分以内の取得値を使用",
   "払戻取得 0レース",
@@ -4700,7 +4700,7 @@
      "wind_dir": null
     }
    },
-   "updated_at": "2026-12-14 06:49"
+   "updated_at": "2026-12-14 06:51"
   }
  },
  "water_updated_at": "2026-12-14 06:21",

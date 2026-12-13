@@ -62,15 +62,15 @@
   },
   "11": {
    "weather": "曇り",
-   "wind_speed": 3.0,
-   "wave_cm": 3.0,
+   "wind_speed": 2.0,
+   "wave_cm": 2.0,
    "temp": 11.0,
    "water_temp": 12.0,
    "wind_dir": null
   },
   "13": {
    "weather": "曇り",
-   "wind_speed": 2.0,
+   "wind_speed": 4.0,
    "wave_cm": null,
    "temp": 14.5,
    "water_temp": 12.7,
@@ -93,7 +93,7 @@
    "wind_dir": null
   },
   "19": {
-   "weather": "曇り",
+   "weather": "雨",
    "wind_speed": 2.0,
    "wave_cm": 2.0,
    "temp": 14.0,
@@ -118,7 +118,7 @@
   },
   "16": {
    "weather": "曇り",
-   "wind_speed": 3.0,
+   "wind_speed": 4.0,
    "wave_cm": 3.0,
    "temp": 13.0,
    "water_temp": 15.0,
@@ -133,9 +133,9 @@
    "wind_dir": null
   },
   "20": {
-   "weather": "曇り",
-   "wind_speed": 5.0,
-   "wave_cm": 5.0,
+   "weather": "雨",
+   "wind_speed": 4.0,
+   "wave_cm": 4.0,
    "temp": 14.0,
    "water_temp": 15.0,
    "wind_dir": null
@@ -1301,10 +1301,10 @@
   "virtual": 65
  },
  "perf_counted_date": null,
- "updated_at": "2026-12-13 15:22",
+ "updated_at": "2026-12-13 15:36",
  "log": [
-  "水面は25分以内の取得値を使用",
-  "払戻取得 1レース"
+  "水面取得 17/17場",
+  "払戻取得 0レース"
  ],
  "fetch_ok": true,
  "history": {
@@ -3440,15 +3440,15 @@
     },
     "11": {
      "weather": "曇り",
-     "wind_speed": 3.0,
-     "wave_cm": 3.0,
+     "wind_speed": 2.0,
+     "wave_cm": 2.0,
      "temp": 11.0,
      "water_temp": 12.0,
      "wind_dir": null
     },
     "13": {
      "weather": "曇り",
-     "wind_speed": 2.0,
+     "wind_speed": 4.0,
      "wave_cm": null,
      "temp": 14.5,
      "water_temp": 12.7,
@@ -3471,7 +3471,7 @@
      "wind_dir": null
     },
     "19": {
-     "weather": "曇り",
+     "weather": "雨",
      "wind_speed": 2.0,
      "wave_cm": 2.0,
      "temp": 14.0,
@@ -3496,7 +3496,7 @@
     },
     "16": {
      "weather": "曇り",
-     "wind_speed": 3.0,
+     "wind_speed": 4.0,
      "wave_cm": 3.0,
      "temp": 13.0,
      "water_temp": 15.0,
@@ -3511,9 +3511,9 @@
      "wind_dir": null
     },
     "20": {
-     "weather": "曇り",
-     "wind_speed": 5.0,
-     "wave_cm": 5.0,
+     "weather": "雨",
+     "wind_speed": 4.0,
+     "wave_cm": 4.0,
      "temp": 14.0,
      "water_temp": 15.0,
      "wind_dir": null
@@ -3535,9 +3535,9 @@
      "wind_dir": null
     }
    },
-   "updated_at": "2026-12-13 15:22"
+   "updated_at": "2026-12-13 15:36"
   }
  },
- "water_updated_at": "2026-12-13 15:09",
+ "water_updated_at": "2026-12-13 15:36",
  "ana_backfill_date": "2026-12-13"
 }

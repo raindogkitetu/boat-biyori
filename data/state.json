@@ -96,7 +96,7 @@
    "weather": "雨",
    "wind_speed": 2.0,
    "wave_cm": 2.0,
-   "temp": 14.0,
+   "temp": 13.0,
    "water_temp": 16.0,
    "wind_dir": null
   },
@@ -133,9 +133,9 @@
    "wind_dir": null
   },
   "20": {
-   "weather": "曇り",
-   "wind_speed": 3.0,
-   "wave_cm": 3.0,
+   "weather": "雨",
+   "wind_speed": 2.0,
+   "wave_cm": 2.0,
    "temp": 14.0,
    "water_temp": 15.0,
    "wind_dir": null
@@ -1078,15 +1078,15 @@
     "4-3-1",
     "3-1-4"
    ],
-   "result": null,
-   "payout": null,
-   "hit": null,
+   "result": "1-4-3",
+   "payout": 580,
+   "hit": true,
    "ana": "3-4-1",
    "oana": "5-1-4",
    "ana_tags": [],
    "oana_tags": [],
-   "ana_hit": null,
-   "oana_hit": null
+   "ana_hit": false,
+   "oana_hit": false
   },
   {
    "jcd": 12,
@@ -1103,15 +1103,15 @@
     "1-6-3",
     "1-6-4"
    ],
-   "result": null,
-   "payout": null,
-   "hit": null,
+   "result": "1-3-2",
+   "payout": 740,
+   "hit": false,
    "ana": "2-1-6",
    "oana": "6-1-4",
    "ana_tags": [],
    "oana_tags": [],
-   "ana_hit": null,
-   "oana_hit": null
+   "ana_hit": false,
+   "oana_hit": false
   },
   {
    "jcd": 19,
@@ -1301,10 +1301,10 @@
   "virtual": 65
  },
  "perf_counted_date": null,
- "updated_at": "2026-12-13 17:13",
+ "updated_at": "2026-12-13 17:27",
  "log": [
-  "水面は25分以内の取得値を使用",
-  "払戻取得 1レース"
+  "水面取得 17/17場",
+  "払戻取得 2レース"
  ],
  "fetch_ok": true,
  "history": {
@@ -3163,15 +3163,15 @@
       "4-3-1",
       "3-1-4"
      ],
-     "result": null,
-     "payout": null,
-     "hit": null,
+     "result": "1-4-3",
+     "payout": 580,
+     "hit": true,
      "ana": "3-4-1",
      "oana": "5-1-4",
      "ana_tags": [],
      "oana_tags": [],
-     "ana_hit": null,
-     "oana_hit": null
+     "ana_hit": false,
+     "oana_hit": false
     },
     {
      "jcd": 12,
@@ -3188,15 +3188,15 @@
       "1-6-3",
       "1-6-4"
      ],
-     "result": null,
-     "payout": null,
-     "hit": null,
+     "result": "1-3-2",
+     "payout": 740,
+     "hit": false,
      "ana": "2-1-6",
      "oana": "6-1-4",
      "ana_tags": [],
      "oana_tags": [],
-     "ana_hit": null,
-     "oana_hit": null
+     "ana_hit": false,
+     "oana_hit": false
     },
     {
      "jcd": 19,
@@ -3474,7 +3474,7 @@
      "weather": "雨",
      "wind_speed": 2.0,
      "wave_cm": 2.0,
-     "temp": 14.0,
+     "temp": 13.0,
      "water_temp": 16.0,
      "wind_dir": null
     },
@@ -3511,9 +3511,9 @@
      "wind_dir": null
     },
     "20": {
-     "weather": "曇り",
-     "wind_speed": 3.0,
-     "wave_cm": 3.0,
+     "weather": "雨",
+     "wind_speed": 2.0,
+     "wave_cm": 2.0,
      "temp": 14.0,
      "water_temp": 15.0,
      "wind_dir": null
@@ -3535,9 +3535,9 @@
      "wind_dir": null
     }
    },
-   "updated_at": "2026-12-13 17:13"
+   "updated_at": "2026-12-13 17:27"
   }
  },
- "water_updated_at": "2026-12-13 17:01",
+ "water_updated_at": "2026-12-13 17:27",
  "ana_backfill_date": "2026-12-13"
 }

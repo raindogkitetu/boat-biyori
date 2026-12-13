@@ -86,8 +86,8 @@
   },
   "15": {
    "weather": "雨",
-   "wind_speed": null,
-   "wave_cm": null,
+   "wind_speed": 1.0,
+   "wave_cm": 1.0,
    "temp": 13.0,
    "water_temp": 16.0,
    "wind_dir": null
@@ -96,7 +96,7 @@
    "weather": "雨",
    "wind_speed": 2.0,
    "wave_cm": 2.0,
-   "temp": 13.0,
+   "temp": 12.0,
    "water_temp": 16.0,
    "wind_dir": null
   },
@@ -134,8 +134,8 @@
   },
   "20": {
    "weather": "雨",
-   "wind_speed": 3.0,
-   "wave_cm": 3.0,
+   "wind_speed": 2.0,
+   "wave_cm": 2.0,
    "temp": 13.0,
    "water_temp": 15.0,
    "wind_dir": null
@@ -1255,15 +1255,15 @@
     "2-6-1",
     "6-2-1"
    ],
-   "result": null,
-   "payout": null,
-   "hit": null,
+   "result": "1-4-3",
+   "payout": 21930,
+   "hit": false,
    "ana": "6-1-5",
    "oana": "6-2-5",
    "ana_tags": [],
    "oana_tags": [],
-   "ana_hit": null,
-   "oana_hit": null
+   "ana_hit": false,
+   "oana_hit": false
   },
   {
    "jcd": 19,
@@ -1301,11 +1301,12 @@
   "virtual": 65
  },
  "perf_counted_date": null,
- "updated_at": "2026-12-13 19:41",
+ "updated_at": "2026-12-13 19:53",
  "log": [
-  "水面は25分以内の取得値を使用",
-  "払戻取得 0レース",
-  "払戻診断 試行2回 所要19.9秒 失敗[なし]"
+  "水面診断 試行17回 所要160.4秒 失敗[なし]",
+  "水面取得 17/17場",
+  "払戻取得 1レース",
+  "払戻診断 試行3回 所要27.3秒 失敗[なし]"
  ],
  "fetch_ok": true,
  "history": {
@@ -3341,15 +3342,15 @@
       "2-6-1",
       "6-2-1"
      ],
-     "result": null,
-     "payout": null,
-     "hit": null,
+     "result": "1-4-3",
+     "payout": 21930,
+     "hit": false,
      "ana": "6-1-5",
      "oana": "6-2-5",
      "ana_tags": [],
      "oana_tags": [],
-     "ana_hit": null,
-     "oana_hit": null
+     "ana_hit": false,
+     "oana_hit": false
     },
     {
      "jcd": 19,
@@ -3465,8 +3466,8 @@
     },
     "15": {
      "weather": "雨",
-     "wind_speed": null,
-     "wave_cm": null,
+     "wind_speed": 1.0,
+     "wave_cm": 1.0,
      "temp": 13.0,
      "water_temp": 16.0,
      "wind_dir": null
@@ -3475,7 +3476,7 @@
      "weather": "雨",
      "wind_speed": 2.0,
      "wave_cm": 2.0,
-     "temp": 13.0,
+     "temp": 12.0,
      "water_temp": 16.0,
      "wind_dir": null
     },
@@ -3513,8 +3514,8 @@
     },
     "20": {
      "weather": "雨",
-     "wind_speed": 3.0,
-     "wave_cm": 3.0,
+     "wind_speed": 2.0,
+     "wave_cm": 2.0,
      "temp": 13.0,
      "water_temp": 15.0,
      "wind_dir": null
@@ -3536,9 +3537,9 @@
      "wind_dir": null
     }
    },
-   "updated_at": "2026-12-13 19:41"
+   "updated_at": "2026-12-13 19:53"
   }
  },
- "water_updated_at": "2026-12-13 19:27",
+ "water_updated_at": "2026-12-13 19:53",
  "ana_backfill_date": "2026-12-13"
 }

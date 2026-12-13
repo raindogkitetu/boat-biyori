@@ -4,7 +4,7 @@
 上位25%レースを選び、静的HTMLを生成する。取得できない項目は「未取得」。
 状態（実績・当日レース・結果）は data/state.json に保持し、Actionsがコミットする。
 """
-import html, itertools, json, os, random, re, socket, subprocess, sys, threading, time, unicodedata, urllib.error, urllib.request
+import gzip, html, itertools, json, os, random, re, socket, subprocess, sys, threading, time, unicodedata, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -18,7 +18,24 @@ CLASS_BONUS = {"A1":0.5,"A2":0.25,"B1":0.0,"B2":-0.3}
 TAILWIND_DIR = {"びわこ":"北","江戸川":"南","平和島":"南","浜名湖":"北西","多摩川":"東",
 "芦屋":"北西","鳴門":"北西","津":"南東","三国":"北西","桐生":"南","丸亀":"南西"}
 DIRS = ["北","北東","東","南東","南","南西","西","北西"]
-UA = {"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"}
+# 403対策(2026-12-13): UA単独でなく通常ブラウザ相当のヘッダ一式を一貫して送る。
+# UAローテーション/IPローテーション等の回避策は使わない(遮断を悪化させる)。
+UA = {"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Accept":"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+      "Accept-Language":"ja,en-US;q=0.8,en;q=0.6",
+      "Accept-Encoding":"gzip",
+      "Referer":"https://www.boatrace.jp/"}
+
+class BlockedError(RuntimeError):
+    """403(Akamai遮断)。その実行では同一ホストへ二度と投げない合図。"""
+
+# 全リクエスト共通レート制限: 開始間隔1.2秒+ジッタ。並列バーストを潰す。
+_RATE_LOCK=threading.Lock(); _RATE_LAST=[0.0]
+def _rate_wait():
+    with _RATE_LOCK:
+        wait=_RATE_LAST[0]+1.2+random.uniform(0,0.6)-time.time()
+        if wait>0: time.sleep(wait)
+        _RATE_LAST[0]=time.time()
 
 # 取得診断（P0 2026-12-13）: 失敗内訳をstate logへ残すための集計
 DIAG={"attempts":0,"seconds":0.0,"fail":{}}
@@ -55,14 +72,19 @@ def fetch(url, timeout=30, max_attempts=3):
         t0=time.time()
         with _DIAG_LOCK: DIAG["attempts"]+=1
         try:
+            _rate_wait()
             req=urllib.request.Request(url,headers=UA)
             with urllib.request.urlopen(req,timeout=timeout) as r:
                 data=r.read()
+                if r.headers.get("Content-Encoding")=="gzip":
+                    data=gzip.decompress(data)
             with _DIAG_LOCK: DIAG["seconds"]+=time.time()-t0
             return data
         except Exception as e:
             with _DIAG_LOCK: DIAG["seconds"]+=time.time()-t0
             _diag_fail(_err_kind(e)); last=e
+            if isinstance(e,urllib.error.HTTPError) and e.code==403:
+                raise BlockedError(f"403 blocked: {url}") from e
             if i>=max_attempts-1 or not _retryable(e): break
             wait=min(30,2*(2**i))+random.uniform(0,1)  # 指数バックオフ+ジッタ
             if isinstance(e,urllib.error.HTTPError):
@@ -314,6 +336,8 @@ def fetch_water(day, jcds):
             try:
                 raw=fetch(f"https://{host}/owpc/pc/race/beforeinfo?rno={rno}&jcd={jcd:02d}&hd={day:%Y%m%d}",
                           timeout=30,max_attempts=1)
+            except BlockedError:
+                raise
             except Exception:
                 net_fail+=1
                 if best is not None: break  # 取得済み(マーカー不足)なら追加で負荷をかけない
@@ -332,14 +356,16 @@ def fetch_water(day, jcds):
                     "water_temp":wtemp,"wind_dir":m.group(1) if m else None}
     water={}
     jcds=list(jcds)
-    for bi in range(0,len(jcds),4):  # 並列4のバッチ単位
-        batch=jcds[bi:bi+4]; got=0
-        with ThreadPoolExecutor(max_workers=4) as ex:
+    for bi in range(0,len(jcds),2):  # 403対策: 並列2
+        batch=jcds[bi:bi+2]; got=0
+        with ThreadPoolExecutor(max_workers=2) as ex:
             futs={ex.submit(one,jcd):jcd for jcd in batch}
             for fut in as_completed(futs):
                 jcd=futs[fut]
                 try:
                     k,v=fut.result(); water[k]=v; got+=1
+                except BlockedError:
+                    raise
                 except Exception as e:
                     print(f"water jcd={jcd} failed: {e}",file=sys.stderr)
         if bi==0 and got==0 and len(jcds)>len(batch):
@@ -364,6 +390,8 @@ def fetch_results(day, wanted=()):
                 f"https://boatrace.jp/owpc/pc/race/pay?hd={day:%Y%m%d}"):
         try:
             text=_text(fetch(url,timeout=30).decode("utf-8",errors="replace"))
+        except BlockedError:
+            raise
         except Exception as e:
             print(f"pay fetch failed {url}: {e}",file=sys.stderr); continue
         names=sorted(VENUES.items(),key=lambda kv:-len(kv[1]))
@@ -381,7 +409,7 @@ def fetch_results(day, wanted=()):
         print(f"pay parse 0 sample: {text[:1000]}",file=sys.stderr)
     # 個別結果ページ（raceresult）で未取得分を補完: 「3連単 3 - 1 - 4 ¥14,150」形式。
     # 直列だと未確定レースが多い朝に数分〜十数分かかるため並列化する。
-    missing=[(jcd,race) for jcd,race in wanted if (jcd,race) not in out][:20]  # 1回20件まで、残りは次回
+    missing=[(jcd,race) for jcd,race in wanted if (jcd,race) not in out][:5]  # 403対策: 1回5件まで
     def one(item):
         jcd,race=item
         text=_text(fetch(f"https://www.boatrace.jp/owpc/pc/race/raceresult?rno={race}&jcd={jcd:02d}&hd={day:%Y%m%d}",timeout=30,max_attempts=2).decode("utf-8",errors="replace"))
@@ -391,13 +419,15 @@ def fetch_results(day, wanted=()):
             return item,None
         return item,(f"{m.group(1)}-{m.group(2)}-{m.group(3)}",
                      int(m.group(4).replace(",","")))
-    with ThreadPoolExecutor(max_workers=4) as ex:  # 公式サイト負荷軽減
+    with ThreadPoolExecutor(max_workers=2) as ex:  # 403対策: 並列2
         futs={ex.submit(one,item):item for item in missing}
         for fut in as_completed(futs):
             item=futs[fut]
             try:
                 k,v=fut.result()
                 if v: out[k]=v
+            except BlockedError:
+                raise
             except Exception as e:
                 print(f"raceresult jcd={item[0]} r={item[1]} failed: {e}",file=sys.stderr)
     return out
@@ -427,6 +457,21 @@ def main():
     params=json.loads((ROOT/"data/model_params.json").read_text())
     model=Model(params)
     log=[]
+    # 403サーキットブレーカー: 遮断中はboatrace.jpへ一切投げず、ペナルティ満了を待つ。
+    # 遮断のたびに待機を30→60→120分へ倍化(state保持)、成功でリセット。
+    blocked_until=state.get("blocked_until")
+    circuit_open=False
+    try:
+        circuit_open=bool(blocked_until) and now<datetime.strptime(blocked_until,"%Y-%m-%d %H:%M").replace(tzinfo=JST)
+    except Exception:
+        circuit_open=False
+    def note_blocked(where):
+        mins=min(120,int(state.get("block_backoff_min") or 30))
+        state["blocked_until"]=(now+timedelta(minutes=mins)).strftime("%Y-%m-%d %H:%M")
+        state["block_backoff_min"]=min(120,mins*2)
+        log.append(f"403遮断({where}) {mins}分間boatrace.jp取得を停止し前回値保持")
+    def note_success():
+        state.pop("blocked_until",None); state["block_backoff_min"]=30
     # 日付が変わる前に前日分を履歴へ退避
     if state.get("date") and state.get("date")!=str(day):
         snapshot(state)
@@ -444,7 +489,10 @@ def main():
             state["races"]=[]; state["venues"]=[]; state["water"]={}
         if entries:
             _d0=diag_snapshot()
-            water=fetch_water(day,sorted({e['jcd'] for e in entries}))
+            try:
+                water={} if circuit_open else fetch_water(day,sorted({e['jcd'] for e in entries}))
+            except BlockedError:
+                water={}; note_blocked("水面")
             log.append(diag_line("水面",_d0))
             scored=[]
             for e in entries:
@@ -466,19 +514,23 @@ def main():
     # 取れなかった場の前回値を消さない。
     water_ok=0
     if state.get("venues"):
-        # 負荷軽減: 水面は25分以内の取得値があれば再取得しない（表示鮮度は維持）
+        # 負荷軽減: 水面は40分以内の取得値があれば再取得しない
         wu=state.get("water_updated_at")
         fresh_water=False
         try:
-            fresh_water=(now-datetime.strptime(wu,"%Y-%m-%d %H:%M").replace(tzinfo=JST))<timedelta(minutes=25) and bool(state.get("water"))
+            fresh_water=(now-datetime.strptime(wu,"%Y-%m-%d %H:%M").replace(tzinfo=JST))<timedelta(minutes=40) and bool(state.get("water"))
         except Exception:
             fresh_water=False
         if fresh_water:
             water_ok=len(state["venues"])
-            log.append("水面は25分以内の取得値を使用")
+            log.append("水面は40分以内の取得値を使用")
         else:
             _d0=diag_snapshot()
-            water=fetch_water(day,state["venues"])
+            try:
+                water={} if circuit_open else fetch_water(day,state["venues"])
+                if water: note_success()
+            except BlockedError:
+                water={}; note_blocked("水面")
             log.append(diag_line("水面",_d0))
             water_ok=len(water)
             merged=dict(state.get("water") or {})
@@ -534,7 +586,11 @@ def main():
     wanted=[(r["jcd"],r["race_no"]) for r in state.get("races",[])
             if not r.get("result") and result_due(r)]
     _d0=diag_snapshot()
-    results=fetch_results(day,wanted) if state.get("date")==str(day) else {}
+    try:
+        results={} if circuit_open or state.get("date")!=str(day) else fetch_results(day,wanted)
+        if results: note_success()
+    except BlockedError:
+        results={}; note_blocked("払戻")
     log.append(f"払戻取得 {len(results)}レース")
     log.append(diag_line("払戻",_d0))
     for r in state.get("races",[]):

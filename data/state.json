@@ -30,7 +30,7 @@
   },
   "6": {
    "weather": "曇り",
-   "wind_speed": 1.0,
+   "wind_speed": 2.0,
    "wave_cm": 1.0,
    "temp": 15.0,
    "water_temp": 16.0,
@@ -38,7 +38,7 @@
   },
   "3": {
    "weather": "曇り",
-   "wind_speed": 4.0,
+   "wind_speed": 3.0,
    "wave_cm": 5.0,
    "temp": 10.0,
    "water_temp": 20.0,
@@ -85,11 +85,11 @@
    "wind_dir": null
   },
   "15": {
-   "weather": null,
-   "wind_speed": null,
-   "wave_cm": null,
-   "temp": null,
-   "water_temp": null,
+   "weather": "曇り",
+   "wind_speed": 3.0,
+   "wave_cm": 3.0,
+   "temp": 14.0,
+   "water_temp": 16.0,
    "wind_dir": null
   },
   "19": {
@@ -101,11 +101,11 @@
    "wind_dir": null
   },
   "21": {
-   "weather": "曇り",
+   "weather": "雨",
    "wind_speed": null,
    "wave_cm": 1.0,
    "temp": 14.2,
-   "water_temp": 14.6,
+   "water_temp": 14.7,
    "wind_dir": null
   },
   "17": {
@@ -118,7 +118,7 @@
   },
   "16": {
    "weather": "曇り",
-   "wind_speed": 3.0,
+   "wind_speed": 2.0,
    "wave_cm": 3.0,
    "temp": 13.0,
    "water_temp": 15.0,
@@ -142,7 +142,7 @@
   },
   "22": {
    "weather": "曇り",
-   "wind_speed": 1.0,
+   "wind_speed": 2.0,
    "wave_cm": 2.0,
    "temp": 15.0,
    "water_temp": 17.0,
@@ -150,8 +150,8 @@
   },
   "23": {
    "weather": "雨",
-   "wind_speed": 2.0,
-   "wave_cm": 2.0,
+   "wind_speed": 1.0,
+   "wave_cm": 1.0,
    "temp": 13.0,
    "water_temp": 15.0,
    "wind_dir": null
@@ -759,9 +759,9 @@
     "6-1-2",
     "4-6-1"
    ],
-   "result": null,
-   "payout": null,
-   "hit": null,
+   "result": "1-6-3",
+   "payout": 2010,
+   "hit": false,
    "ana": "4-1-6",
    "oana": "6-5-1",
    "ana_tags": [
@@ -771,8 +771,8 @@
    "oana_tags": [
     "イン弱い場"
    ],
-   "ana_hit": null,
-   "oana_hit": null
+   "ana_hit": false,
+   "oana_hit": false
   },
   {
    "jcd": 8,
@@ -789,15 +789,15 @@
     "6-1-2",
     "1-5-6"
    ],
-   "result": null,
-   "payout": null,
-   "hit": null,
+   "result": "1-4-6",
+   "payout": 2840,
+   "hit": false,
    "ana": "2-1-6",
    "oana": "6-1-4",
    "ana_tags": [],
    "oana_tags": [],
-   "ana_hit": null,
-   "oana_hit": null
+   "ana_hit": false,
+   "oana_hit": false
   },
   {
    "jcd": 11,
@@ -1301,10 +1301,10 @@
   "virtual": 65
  },
  "perf_counted_date": null,
- "updated_at": "2026-12-13 14:29",
+ "updated_at": "2026-12-13 14:42",
  "log": [
-  "水面は25分以内の取得値を使用",
-  "払戻取得 0レース"
+  "水面取得 17/17場",
+  "払戻取得 2レース"
  ],
  "fetch_ok": true,
  "history": {
@@ -2844,9 +2844,9 @@
       "6-1-2",
       "4-6-1"
      ],
-     "result": null,
-     "payout": null,
-     "hit": null,
+     "result": "1-6-3",
+     "payout": 2010,
+     "hit": false,
      "ana": "4-1-6",
      "oana": "6-5-1",
      "ana_tags": [
@@ -2856,8 +2856,8 @@
      "oana_tags": [
       "イン弱い場"
      ],
-     "ana_hit": null,
-     "oana_hit": null
+     "ana_hit": false,
+     "oana_hit": false
     },
     {
      "jcd": 8,
@@ -2874,15 +2874,15 @@
       "6-1-2",
       "1-5-6"
      ],
-     "result": null,
-     "payout": null,
-     "hit": null,
+     "result": "1-4-6",
+     "payout": 2840,
+     "hit": false,
      "ana": "2-1-6",
      "oana": "6-1-4",
      "ana_tags": [],
      "oana_tags": [],
-     "ana_hit": null,
-     "oana_hit": null
+     "ana_hit": false,
+     "oana_hit": false
     },
     {
      "jcd": 11,
@@ -3408,7 +3408,7 @@
     },
     "6": {
      "weather": "曇り",
-     "wind_speed": 1.0,
+     "wind_speed": 2.0,
      "wave_cm": 1.0,
      "temp": 15.0,
      "water_temp": 16.0,
@@ -3416,7 +3416,7 @@
     },
     "3": {
      "weather": "曇り",
-     "wind_speed": 4.0,
+     "wind_speed": 3.0,
      "wave_cm": 5.0,
      "temp": 10.0,
      "water_temp": 20.0,
@@ -3463,11 +3463,11 @@
      "wind_dir": null
     },
     "15": {
-     "weather": null,
-     "wind_speed": null,
-     "wave_cm": null,
-     "temp": null,
-     "water_temp": null,
+     "weather": "曇り",
+     "wind_speed": 3.0,
+     "wave_cm": 3.0,
+     "temp": 14.0,
+     "water_temp": 16.0,
      "wind_dir": null
     },
     "19": {
@@ -3479,11 +3479,11 @@
      "wind_dir": null
     },
     "21": {
-     "weather": "曇り",
+     "weather": "雨",
      "wind_speed": null,
      "wave_cm": 1.0,
      "temp": 14.2,
-     "water_temp": 14.6,
+     "water_temp": 14.7,
      "wind_dir": null
     },
     "17": {
@@ -3496,7 +3496,7 @@
     },
     "16": {
      "weather": "曇り",
-     "wind_speed": 3.0,
+     "wind_speed": 2.0,
      "wave_cm": 3.0,
      "temp": 13.0,
      "water_temp": 15.0,
@@ -3520,7 +3520,7 @@
     },
     "22": {
      "weather": "曇り",
-     "wind_speed": 1.0,
+     "wind_speed": 2.0,
      "wave_cm": 2.0,
      "temp": 15.0,
      "water_temp": 17.0,
@@ -3528,16 +3528,16 @@
     },
     "23": {
      "weather": "雨",
-     "wind_speed": 2.0,
-     "wave_cm": 2.0,
+     "wind_speed": 1.0,
+     "wave_cm": 1.0,
      "temp": 13.0,
      "water_temp": 15.0,
      "wind_dir": null
     }
    },
-   "updated_at": "2026-12-13 14:29"
+   "updated_at": "2026-12-13 14:42"
   }
  },
- "water_updated_at": "2026-12-13 14:15",
+ "water_updated_at": "2026-12-13 14:42",
  "ana_backfill_date": "2026-12-13"
 }

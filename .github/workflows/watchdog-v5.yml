@@ -1,0 +1,307 @@
+name: ボート日和 見張り
+# 独立見張りワークフロー v5（2026-12-14 v4監査B修正）
+# 配置先は .github/workflows/watchdog.yml（ファイル名を変えると自己dispatchが404になる）。
+# update.yml とは独立した schedule＋自己連鎖を持ち、Mac・PAT・外部サービス・
+# 承認カードなしで update を蘇らせる。
+#
+# v4からの主な修正:
+#  朝: 起床を04:57からに前倒しし、update側guard（04:30以降は当日化前なら生成）と
+#      組み合わせて昇格を二重に試みる。夜間scheduleに22:04/04:04枠を追加。
+#  連鎖死: checkout/チェック失敗でmode空→chain不発、を廃止。chainはalways()。
+#      生存判定は「dispatch runがあるか」ではなくjobs APIでchain job実在を見る
+#      （deploy滞留runを連鎖生存と誤認しない）。
+#  二重起動: update jobが実行中ならdispatchしない（生成中の重複起動防止）。
+#      自分の連鎖もconcurrency＋早期剪定（リーダー方式）で1本に収束。
+#  deploy失敗: stateは新しいのに公開ページが古い状態を、Pages URLの実ページ照合で
+#      検知し source=redeploy（生成なし再deploy）を起動する。v4はこの故障に盲目だった。
+#  鮮度: 未来時刻stateでstale判定が永久に真にならないようage下限を見る。
+#      昼の閾値は18→22分（通常周期15分＋実行時間での誤dispatch防止）。
+on:
+  schedule:
+    # GitHub cronはUTC。以下はJST 06:04-21:54 を5分刻み（updateと2分ずらし）
+    - cron: "4,19,34,49 21-23,0-12 * * *"
+    - cron: "9,24,39,54 21-23,0-12 * * *"
+    # 夜間チェック JST 22:04 / 23:04 / 02:04 / 04:04 / 05:04
+    - cron: "4 13,14,17,19,20 * * *"
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "manual=手動Run（連鎖開始） / chain=自己連鎖"
+        required: false
+        default: "manual"
+        type: choice
+        options: [manual, chain]
+permissions:
+  contents: read
+  actions: write
+  pages: read
+jobs:
+  watch:
+    concurrency:
+      group: boat-biyori-watchdog-job
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        continue-on-error: true
+      - name: 鮮度・連鎖・公開ページをチェック→必要ならupdateを起動
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          SOURCE: ${{ inputs.source }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, time, urllib.request
+          JST = datetime.timezone(datetime.timedelta(hours=9))
+          now = datetime.datetime.now(JST)
+          today = str(now.date())
+          token = os.environ["GH_TOKEN"]; repo = os.environ["REPO"]
+          branch = os.environ.get("DEFAULT_BRANCH") or "main"
+
+          def api(method, path, body=None):
+              req = urllib.request.Request(
+                  f"https://api.github.com/repos/{repo}{path}",
+                  method=method,
+                  data=json.dumps(body).encode() if body else None,
+                  headers={"Authorization": f"Bearer {token}",
+                           "Accept": "application/vnd.github+json",
+                           "Content-Type": "application/json",
+                           "User-Agent": "boat-biyori-watchdog"})
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  return r.status, r.read()
+
+          def dispatch_update(source, reason):
+              for i, backoff in enumerate((10, 30, 0), start=1):
+                  try:
+                      code, _ = api("POST", "/actions/workflows/update.yml/dispatches",
+                                    {"ref": branch, "inputs": {"source": source}})
+                      print(f"update dispatch source={source} ({reason}) try{i} http={code}")
+                      if code == 204:
+                          return True
+                  except Exception as e:
+                      print(f"update dispatch failed ({reason}) try{i}: {e!r}")
+                  if backoff:
+                      time.sleep(backoff)
+              return False
+
+          def update_jobs_active():
+              """update workflowの job 実在判定。API失敗時は (False, False, False) で
+              dispatch側に倒す（鮮度ガードとconcurrencyが重複を吸収する）。"""
+              update_active = deploy_active = chain_alive = False
+              seen = set()
+              try:
+                  for st in ("in_progress", "queued", "waiting", "requested", "pending"):
+                      _, raw = api("GET", f"/actions/workflows/update.yml/runs?status={st}&per_page=100")
+                      for run in json.loads(raw).get("workflow_runs", []):
+                          if run["id"] in seen:
+                              continue
+                          seen.add(run["id"])
+                          try:
+                              _, jraw = api("GET", f"/actions/runs/{run['id']}/jobs?per_page=100")
+                          except Exception:
+                              continue
+                          for job in json.loads(jraw).get("jobs", []):
+                              if job.get("status") not in ("in_progress", "queued", "waiting"):
+                                  continue
+                              if job.get("name") == "update":
+                                  update_active = True
+                              elif job.get("name") == "deploy":
+                                  deploy_active = True
+                              elif job.get("name") == "chain":
+                                  chain_alive = True
+              except Exception as e:
+                  print(f"update job生存確認失敗（dispatch側に倒す）: {e!r}")
+              return update_active, deploy_active, chain_alive
+
+          def parse_ts(v):
+              for fmt in ("%Y-%m-%d %H:%M", "%Y-%m-%d %H:%M:%S"):
+                  try:
+                      return datetime.datetime.strptime(str(v), fmt).replace(tzinfo=JST)
+                  except Exception:
+                      pass
+              return None
+
+          state = {}
+          try:
+              state = json.load(open("data/state.json"))
+          except Exception as e:
+              print(f"state読み失敗: {e!r}")
+          sdate = state.get("date")
+          updated_at = state.get("updated_at")
+          upd = parse_ts(updated_at)
+          age = (now - upd).total_seconds() / 60 if upd else None
+          daytime = 6 <= now.hour < 22
+          update_active, deploy_active, chain_alive = update_jobs_active()
+          print(f"JST {now:%Y-%m-%d %H:%M} daytime={daytime} date={sdate} age={age} "
+                f"update_active={update_active} deploy_active={deploy_active} chain_alive={chain_alive}")
+
+          if update_active:
+              print("update job実行中のためdispatchしない（重複起動防止）")
+          elif sdate != today and now.hour >= 4 and (now.hour * 60 + now.minute >= 297 or not chain_alive):
+              # 04:57以降は連鎖sleeperの05:22着地を待たず即dispatch。
+              # 04:00-04:56は連鎖が生きていれば04:52昇格に任せ、死んでいれば即蘇生。
+              dispatch_update("chain", "朝・当日化していない")
+          elif daytime and (sdate != today or age is None or age > 22 or age < -5):
+              dispatch_update("chain", "昼・鮮度低下")
+          elif not daytime and not chain_alive:
+              # 夜: 連鎖が死んでいれば蘇生する。生成するかpingかはupdate側guardが決める
+              # （22時取り直し・深夜ping・04:52昇格）。
+              dispatch_update("chain", "夜・連鎖再起動")
+          elif sdate == today and age is not None and 8 <= age <= 60 and not deploy_active:
+              # deploy失敗の検知: repoのstateは新しいのに公開ページが古い。
+              # Pages APIのhtml_urlを実取得し、更新時刻文字列の有無で照合する。
+              try:
+                  page_url = None
+                  try:
+                      _, raw = api("GET", "/pages")
+                      page_url = json.loads(raw).get("html_url")
+                  except Exception as e:
+                      print(f"Pages API取得失敗（推定URLで照合）: {e!r}")
+                  if not page_url:
+                      owner, name = repo.split("/", 1)
+                      page_url = f"https://{owner}.github.io/{name}/"
+                  sep = "&" if "?" in page_url else "?"
+                  req = urllib.request.Request(
+                      f"{page_url}{sep}watchdog={int(time.time())}",
+                      headers={"User-Agent": "boat-biyori-watchdog", "Cache-Control": "no-cache"})
+                  with urllib.request.urlopen(req, timeout=20) as r:
+                      html = r.read().decode("utf-8", "replace")
+                  if updated_at and str(updated_at) not in html:
+                      print(f"公開ページが古い（state updated_at={updated_at} がページに無い）: {page_url}")
+                      dispatch_update("redeploy", "deploy失敗・公開ページ古い")
+                  else:
+                      print("公開ページ照合OK")
+              except Exception as e:
+                  # 照合自体の失敗でredeployを連発しない。次回チェックで再照合する。
+                  print(f"公開ページ照合失敗（次回再照合）: {e!r}")
+          else:
+              print("異常なし")
+          PY
+  chain:
+    needs: watch
+    if: always()
+    concurrency:
+      group: boat-biyori-watchdog-chain
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+        continue-on-error: true
+      - name: 待機して自分を再起動（updateとずらした刻み）
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          EVENT: ${{ github.event_name }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, time, urllib.request
+          JST = datetime.timezone(datetime.timedelta(hours=9))
+          token = os.environ["GH_TOKEN"]; repo = os.environ["REPO"]
+          run_id = int(os.environ["RUN_ID"]); event = os.environ.get("EVENT", "")
+          branch = os.environ.get("DEFAULT_BRANCH") or "main"
+
+          def api(method, path, body=None):
+              req = urllib.request.Request(
+                  f"https://api.github.com/repos/{repo}{path}",
+                  method=method,
+                  data=json.dumps(body).encode() if body else None,
+                  headers={"Authorization": f"Bearer {token}",
+                           "Accept": "application/vnd.github+json",
+                           "Content-Type": "application/json",
+                           "User-Agent": "boat-biyori-watchdog"})
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  return r.status, r.read()
+
+          def other_chains(statuses):
+              found = []
+              seen = set()
+              for st in ("in_progress", "queued", "waiting", "requested", "pending"):
+                  _, raw = api("GET", f"/actions/workflows/watchdog.yml/runs?status={st}&per_page=100")
+                  for run in json.loads(raw).get("workflow_runs", []):
+                      if run["id"] == run_id or run["id"] in seen:
+                          continue
+                      seen.add(run["id"])
+                      try:
+                          _, jraw = api("GET", f"/actions/runs/{run['id']}/jobs?per_page=100")
+                      except Exception:
+                          continue
+                      for job in json.loads(jraw).get("jobs", []):
+                          if job.get("name") == "chain" and job.get("status") in statuses:
+                              found.append((run["id"], run.get("event", ""), job.get("status")))
+              return found
+
+          def should_yield(others):
+              for oid, oevent, _ in others:
+                  if oevent == "workflow_dispatch" and event != "workflow_dispatch":
+                      return True
+                  if oevent == event and oid < run_id:
+                      return True
+                  if oevent != "workflow_dispatch" and event != "workflow_dispatch" and oid < run_id:
+                      return True
+              return False
+
+          try:
+              others = other_chains(("in_progress", "queued", "waiting"))
+              if should_yield(others):
+                  print(f"既存のwatchdog連鎖あり {others}。譲って終了")
+                  raise SystemExit(0)
+          except SystemExit:
+              raise
+          except Exception as e:
+              print(f"早期剪定の確認失敗（concurrencyに任せて続行）: {e!r}")
+
+          now = datetime.datetime.now(JST)
+          state_date = None
+          try:
+              state_date = json.load(open("data/state.json")).get("date")
+          except Exception:
+              pass
+          if 5 <= now.hour < 10 and state_date != str(now.date()):
+              wait = 300  # 当日化していない朝は5分刻みで再チェック
+          elif 6 <= now.hour < 21 or (now.hour == 21 and now.minute < 40):
+              wait = 780
+          else:
+              # 起床ポイント: 22:12取り直し確認 / 04:57昇格確認 / 05:57 / 06:07 / 06:17
+              wakes = []
+              for d in (0, 1):
+                  base = now + datetime.timedelta(days=d)
+                  for hh, mm in ((22, 12), (4, 57), (5, 57), (6, 7), (6, 17)):
+                      wakes.append(base.replace(hour=hh, minute=mm, second=0, microsecond=0))
+              target = min(w for w in wakes if w > now + datetime.timedelta(minutes=2))
+              wait = min(int((target - now).total_seconds()), 95 * 60)
+          print(f"JST {now:%H:%M} state_date={state_date} watchdog chain wait {wait}s")
+          time.sleep(wait)
+
+          try:
+              others = other_chains(("in_progress",))
+              if should_yield(others):
+                  print(f"並行watchdog連鎖あり {others}。譲って終了")
+                  raise SystemExit(0)
+          except SystemExit:
+              raise
+          except Exception as e:
+              print(f"起床時剪定の確認失敗（続行）: {e!r}")
+
+          for i, backoff in enumerate((15, 30, 60, 0), start=1):
+              try:
+                  code, _ = api("POST", "/actions/workflows/watchdog.yml/dispatches",
+                                {"ref": branch, "inputs": {"source": "chain"}})
+                  print(f"self dispatch try{i} http={code}")
+                  if code == 204:
+                      raise SystemExit(0)
+              except SystemExit:
+                  raise
+              except Exception as e:
+                  print(f"self dispatch try{i} failed: {e!r}")
+              if backoff:
+                  time.sleep(backoff)
+          print("watchdog連鎖起動に失敗。schedule（夜間枠含む）が単発チェックを続ける")
+          raise SystemExit(1)
+          PY

@@ -110,8 +110,8 @@
   },
   "17": {
    "weather": "曇り",
-   "wind_speed": 1.0,
-   "wave_cm": 2.0,
+   "wind_speed": 0.0,
+   "wave_cm": 1.0,
    "temp": 11.0,
    "water_temp": 16.0,
    "wind_dir": null
@@ -1136,10 +1136,10 @@
   "virtual": 65
  },
  "perf_counted_date": null,
- "updated_at": "2026-12-13 10:52",
+ "updated_at": "2026-12-13 10:56",
  "log": [
   "水面取得 17/17場",
-  "払戻取得 3レース"
+  "払戻取得 0レース"
  ],
  "fetch_ok": true,
  "history": {
@@ -3158,8 +3158,8 @@
     },
     "17": {
      "weather": "曇り",
-     "wind_speed": 1.0,
-     "wave_cm": 2.0,
+     "wind_speed": 0.0,
+     "wave_cm": 1.0,
      "temp": 11.0,
      "water_temp": 16.0,
      "wind_dir": null
@@ -3205,7 +3205,7 @@
      "wind_dir": null
     }
    },
-   "updated_at": "2026-12-13 10:52"
+   "updated_at": "2026-12-13 10:56"
   }
  }
 }

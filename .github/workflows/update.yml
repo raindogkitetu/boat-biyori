@@ -1,13 +1,13 @@
----
 name: ボート日和 自動更新
 on:
   schedule:
     - cron: "2,17,32,47 21-23,0-12 * * *"
     - cron: "7,22,37,52 21-23,0-12 * * *"
+    - cron: "12,27,42,57 21-23,0-12 * * *"
   workflow_dispatch:
     inputs:
       source:
-        description: "manual=手動Run（強制） / chain=自己連鎖"
+        description: "manual=手動Run（強制生成） / chain=自己連鎖・watchdog起動"
         required: false
         default: "manual"
   push:
@@ -30,50 +30,58 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     outputs:
-      run: ${{ steps.guard.outputs.run }}
+      mode: ${{ steps.guard.outputs.mode }}
     steps:
       - uses: actions/checkout@v4
-      - name: JST 06-22 ガード＋鮮度ガード
+      - name: モード判定（generate / ping / skip）
         id: guard
         env:
           EVENT: ${{ github.event_name }}
           SOURCE: ${{ inputs.source }}
         run: |
-          H=$(TZ=Asia/Tokyo date +%H)
-          echo "JST hour=$H event=$EVENT source=$SOURCE"
-          if [ "$H" -lt 6 ] || [ "$H" -ge 22 ]; then
-            if [ "$EVENT" = "schedule" ]; then
-              echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
-            fi
-          fi
-          if [ "$SOURCE" != "manual" ]; then
-            FRESH=$(python3 - <<'PY'
-          import json,datetime
-          JST=datetime.timezone(datetime.timedelta(hours=9))
+          python3 - <<'PY'
+          import json, os, datetime
+          JST = datetime.timezone(datetime.timedelta(hours=9))
+          now = datetime.datetime.now(JST)
+          event = os.environ.get("EVENT", "")
+          source = os.environ.get("SOURCE", "")
+          fresh = False
           try:
-              s=json.load(open("data/state.json"))
-              upd=datetime.datetime.strptime(s["updated_at"],"%Y-%m-%d %H:%M").replace(tzinfo=JST)
-              age=(datetime.datetime.now(JST)-upd).total_seconds()/60
-              print("yes" if (s.get("date")==str(datetime.datetime.now(JST).date()) and age<10) else "no")
-          except Exception as e:
-              print("no")
+              s = json.load(open("data/state.json"))
+              upd = datetime.datetime.strptime(s["updated_at"], "%Y-%m-%d %H:%M").replace(tzinfo=JST)
+              age = (now - upd).total_seconds() / 60
+              fresh = (s.get("date") == str(now.date()) and age < 10)
+          except Exception:
+              fresh = False
+          daytime = 6 <= now.hour < 22
+          if source == "manual" or event == "push":
+              mode = "generate"
+          elif daytime:
+              mode = "skip" if fresh else "generate"
+          elif source == "chain":
+              mode = "ping"
+          else:
+              mode = "skip"
+          print(f"JST {now:%Y-%m-%d %H:%M} event={event} source={source} fresh={fresh} mode={mode}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"mode={mode}\n")
           PY
-          )
-            echo "fresh=$FRESH"
-            if [ "$FRESH" = "yes" ]; then
-              echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
-            fi
-          fi
-          echo "run=true" >> "$GITHUB_OUTPUT"
-      - name: 公式データ取得→ページ生成
-        if: steps.guard.outputs.run == 'true'
+      - name: 公式データ取得→ページ生成（失敗時は120秒後に1回再試行）
+        if: steps.guard.outputs.mode == 'generate'
         run: |
           if ! command -v 7z >/dev/null 2>&1; then
             sudo apt-get update -qq && sudo apt-get install -y -qq p7zip-full > /dev/null
           fi
-          python3 scripts/generate.py
+          python3 scripts/generate.py || { echo "生成失敗。120秒後に再試行"; sleep 120; python3 scripts/generate.py; }
+          python3 - <<'PY'
+          import json
+          s = json.load(open("data/state.json"))
+          print("state date=", s.get("date"), "updated_at=", s.get("updated_at"),
+                "fetch_ok=", s.get("fetch_ok"), "races=", len(s.get("races", [])),
+                "venues=", len(s.get("venues", [])), "log=", s.get("log"))
+          PY
       - name: 状態をコミット
-        if: steps.guard.outputs.run == 'true'
+        if: steps.guard.outputs.mode == 'generate'
         run: |
           git config user.name "boat-biyori-bot"
           git config user.email "actions@github.com"
@@ -84,14 +92,14 @@ jobs:
             git push
           fi
       - uses: actions/configure-pages@v5
-        if: steps.guard.outputs.run == 'true'
+        if: steps.guard.outputs.mode == 'generate'
       - uses: actions/upload-pages-artifact@v3
-        if: steps.guard.outputs.run == 'true'
+        if: steps.guard.outputs.mode == 'generate'
         with:
           path: .
   deploy:
     needs: update
-    if: needs.update.outputs.run == 'true'
+    if: needs.update.outputs.mode == 'generate'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     environment:
@@ -102,35 +110,67 @@ jobs:
         uses: actions/deploy-pages@v4
   chain:
     needs: [update, deploy]
-    if: always() && needs.update.outputs.run == 'true'
+    if: always() && needs.update.outputs.mode != 'skip' && needs.update.outputs.mode != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 200
     steps:
-      - name: 12分待って次回を起動
+      - name: 待機時間を計算して次回を起動
         env:
           GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
         run: |
-          HM=$(TZ=Asia/Tokyo date +%H%M)
-          echo "JST $HM"
-          if [ "$HM" -ge 2145 ] || [ "$HM" -lt 0600 ]; then
-            echo "夜間のため連鎖終了"
-            exit 0
-          fi
-          sleep 720
-          HM=$(TZ=Asia/Tokyo date +%H%M)
-          if [ "$HM" -ge 2145 ]; then
-            echo "21:45を過ぎたため連鎖終了"
-            exit 0
-          fi
-          for i in 1 2 3; do
-            CODE=$(curl -s -o /tmp/resp.txt -w "%{http_code}" -X POST \
-              -H "Authorization: Bearer $GH_TOKEN" \
-              -H "Accept: application/vnd.github+json" \
-              "https://api.github.com/repos/${{ github.repository }}/actions/workflows/update.yml/dispatches" \
-              -d '{"ref":"main","inputs":{"source":"chain"}}')
-            echo "dispatch try$i http=$CODE"
-            if [ "$CODE" = "204" ]; then exit 0; fi
-            cat /tmp/resp.txt; sleep 30
-          done
-          echo "連鎖起動に失敗。schedule／見張りcronが拾う"
-          exit 1
+          python3 - <<'PY'
+          import datetime, json, os, time, urllib.request
+          JST = datetime.timezone(datetime.timedelta(hours=9))
+          now = datetime.datetime.now(JST)
+          if 6 <= now.hour < 21 or (now.hour == 21 and now.minute < 45):
+              wait = 720
+          else:
+              target = now.replace(hour=6, minute=2, second=0, microsecond=0)
+              if target <= now:
+                  target += datetime.timedelta(days=1)
+              wait = min(int((target - now).total_seconds()), 170 * 60)
+          print(f"JST {now:%H:%M} chain wait {wait}s")
+          time.sleep(wait)
+          token = os.environ["GH_TOKEN"]; repo = os.environ["REPO"]
+          run_id = int(os.environ["RUN_ID"])
+          def api(method, path, body=None):
+              req = urllib.request.Request(
+                  f"https://api.github.com/repos/{repo}{path}",
+                  method=method,
+                  data=json.dumps(body).encode() if body else None,
+                  headers={"Authorization": f"Bearer {token}",
+                           "Accept": "application/vnd.github+json",
+                           "Content-Type": "application/json"})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return r.status, r.read()
+          try:
+              others = 0
+              for st in ("in_progress", "queued"):
+                  _, raw = api("GET", f"/actions/workflows/update.yml/runs?status={st}&per_page=20")
+                  for run in json.loads(raw).get("workflow_runs", []):
+                      if run["event"] == "workflow_dispatch" and run["id"] != run_id:
+                          others += 1
+              if others:
+                  print(f"他のdispatch実行{others}件あり。連鎖を譲って終了")
+                  raise SystemExit(0)
+          except SystemExit:
+              raise
+          except Exception as e:
+              print(f"重複確認失敗（続行）: {e!r}")
+          for i in range(1, 4):
+              try:
+                  code, _ = api("POST", "/actions/workflows/update.yml/dispatches",
+                                {"ref": "main", "inputs": {"source": "chain"}})
+                  print(f"dispatch try{i} http={code}")
+                  if code == 204:
+                      raise SystemExit(0)
+              except SystemExit:
+                  raise
+              except Exception as e:
+                  print(f"dispatch try{i} failed: {e!r}")
+              time.sleep(30)
+          print("連鎖起動に失敗。schedule 3系統／watchdog.ymlが拾う")
+          raise SystemExit(1)
+          PY

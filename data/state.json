@@ -46,8 +46,8 @@
   },
   "8": {
    "weather": "曇り",
-   "wind_speed": 1.0,
-   "wave_cm": null,
+   "wind_speed": 2.0,
+   "wave_cm": 1.0,
    "temp": 12.0,
    "water_temp": 14.0,
    "wind_dir": null
@@ -110,7 +110,7 @@
   },
   "17": {
    "weather": "曇り",
-   "wind_speed": null,
+   "wind_speed": 1.0,
    "wave_cm": 1.0,
    "temp": 12.0,
    "water_temp": 15.0,
@@ -149,9 +149,9 @@
    "wind_dir": null
   },
   "23": {
-   "weather": "曇り",
-   "wind_speed": 2.0,
-   "wave_cm": 2.0,
+   "weather": "雨",
+   "wind_speed": 1.0,
+   "wave_cm": 1.0,
    "temp": 13.0,
    "water_temp": 15.0,
    "wind_dir": null
@@ -610,9 +610,9 @@
     "1-2-4",
     "1-3-2"
    ],
-   "result": null,
-   "payout": null,
-   "hit": null
+   "result": "1-3-5",
+   "payout": 990,
+   "hit": false
   },
   {
    "jcd": 18,
@@ -629,9 +629,9 @@
     "3-6-1",
     "3-6-2"
    ],
-   "result": null,
-   "payout": null,
-   "hit": null
+   "result": "3-2-1",
+   "payout": 1340,
+   "hit": true
   },
   {
    "jcd": 3,
@@ -648,9 +648,9 @@
     "5-6-1",
     "1-5-3"
    ],
-   "result": null,
-   "payout": null,
-   "hit": null
+   "result": "1-2-6",
+   "payout": 6110,
+   "hit": false
   },
   {
    "jcd": 13,
@@ -1136,10 +1136,10 @@
   "virtual": 65
  },
  "perf_counted_date": null,
- "updated_at": "2026-12-13 13:06",
+ "updated_at": "2026-12-13 13:20",
  "log": [
   "水面取得 17/17場",
-  "払戻取得 2レース"
+  "払戻取得 3レース"
  ],
  "fetch_ok": true,
  "history": {
@@ -2530,9 +2530,9 @@
       "1-2-4",
       "1-3-2"
      ],
-     "result": null,
-     "payout": null,
-     "hit": null
+     "result": "1-3-5",
+     "payout": 990,
+     "hit": false
     },
     {
      "jcd": 18,
@@ -2549,9 +2549,9 @@
       "3-6-1",
       "3-6-2"
      ],
-     "result": null,
-     "payout": null,
-     "hit": null
+     "result": "3-2-1",
+     "payout": 1340,
+     "hit": true
     },
     {
      "jcd": 3,
@@ -2568,9 +2568,9 @@
       "5-6-1",
       "1-5-3"
      ],
-     "result": null,
-     "payout": null,
-     "hit": null
+     "result": "1-2-6",
+     "payout": 6110,
+     "hit": false
     },
     {
      "jcd": 13,
@@ -3094,8 +3094,8 @@
     },
     "8": {
      "weather": "曇り",
-     "wind_speed": 1.0,
-     "wave_cm": null,
+     "wind_speed": 2.0,
+     "wave_cm": 1.0,
      "temp": 12.0,
      "water_temp": 14.0,
      "wind_dir": null
@@ -3158,7 +3158,7 @@
     },
     "17": {
      "weather": "曇り",
-     "wind_speed": null,
+     "wind_speed": 1.0,
      "wave_cm": 1.0,
      "temp": 12.0,
      "water_temp": 15.0,
@@ -3197,15 +3197,15 @@
      "wind_dir": null
     },
     "23": {
-     "weather": "曇り",
-     "wind_speed": 2.0,
-     "wave_cm": 2.0,
+     "weather": "雨",
+     "wind_speed": 1.0,
+     "wave_cm": 1.0,
      "temp": 13.0,
      "water_temp": 15.0,
      "wind_dir": null
     }
    },
-   "updated_at": "2026-12-13 13:06"
+   "updated_at": "2026-12-13 13:20"
   }
  }
 }

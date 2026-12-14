@@ -325,11 +325,11 @@
    "oana": "5-2-4",
    "ana_tags": [],
    "oana_tags": [],
-   "result": null,
-   "payout": null,
-   "hit": null,
-   "ana_hit": null,
-   "oana_hit": null
+   "result": "1-5-4",
+   "payout": 4400,
+   "hit": false,
+   "ana_hit": false,
+   "oana_hit": false
   },
   {
    "jcd": 23,
@@ -354,11 +354,11 @@
    "oana_tags": [
     "まくり型"
    ],
-   "result": null,
-   "payout": null,
-   "hit": null,
-   "ana_hit": null,
-   "oana_hit": null
+   "result": "4-2-6",
+   "payout": 7750,
+   "hit": false,
+   "ana_hit": false,
+   "oana_hit": false
   },
   {
    "jcd": 6,
@@ -379,11 +379,11 @@
    "oana": "6-3-1",
    "ana_tags": [],
    "oana_tags": [],
-   "result": null,
-   "payout": null,
-   "hit": null,
-   "ana_hit": null,
-   "oana_hit": null
+   "result": "3-4-5",
+   "payout": 11580,
+   "hit": false,
+   "ana_hit": false,
+   "oana_hit": false
   },
   {
    "jcd": 18,
@@ -1225,26 +1225,25 @@
   }
  ],
  "performance": {
-  "races": 297,
-  "stake": 243500,
+  "races": 300,
+  "stake": 245300,
   "payout": 201610,
   "hits": 121,
-  "virtual": 215,
-  "ana_races": 53,
+  "virtual": 218,
+  "ana_races": 56,
   "ana_hits": 0,
   "ana_payout": 0,
-  "oana_races": 53,
+  "oana_races": 56,
   "oana_hits": 0,
   "oana_payout": 0
  },
  "perf_counted_date": "2026-12-13",
- "updated_at": "2026-12-14 10:52",
+ "updated_at": "2026-12-14 11:07",
  "log": [
-  "水面診断 試行17回 所要169.6秒 失敗[なし]",
-  "水面取得 14/14場",
-  "払戻取得 1レース",
-  "払戻診断 試行2回 所要17.5秒 失敗[なし]",
-  "実績台帳更新 1レース"
+  "水面は40分以内の取得値を使用（更新時刻は進めない）",
+  "払戻取得 3レース",
+  "払戻診断 試行4回 所要41.9秒 失敗[なし]",
+  "実績台帳更新 3レース"
  ],
  "fetch_ok": true,
  "history": {
@@ -3673,11 +3672,11 @@
      "oana": "5-2-4",
      "ana_tags": [],
      "oana_tags": [],
-     "result": null,
-     "payout": null,
-     "hit": null,
-     "ana_hit": null,
-     "oana_hit": null
+     "result": "1-5-4",
+     "payout": 4400,
+     "hit": false,
+     "ana_hit": false,
+     "oana_hit": false
     },
     {
      "jcd": 23,
@@ -3702,11 +3701,11 @@
      "oana_tags": [
       "まくり型"
      ],
-     "result": null,
-     "payout": null,
-     "hit": null,
-     "ana_hit": null,
-     "oana_hit": null
+     "result": "4-2-6",
+     "payout": 7750,
+     "hit": false,
+     "ana_hit": false,
+     "oana_hit": false
     },
     {
      "jcd": 6,
@@ -3727,11 +3726,11 @@
      "oana": "6-3-1",
      "ana_tags": [],
      "oana_tags": [],
-     "result": null,
-     "payout": null,
-     "hit": null,
-     "ana_hit": null,
-     "oana_hit": null
+     "result": "3-4-5",
+     "payout": 11580,
+     "hit": false,
+     "ana_hit": false,
+     "oana_hit": false
     },
     {
      "jcd": 18,
@@ -4702,7 +4701,7 @@
      "wind_dir": null
     }
    },
-   "updated_at": "2026-12-14 10:52",
+   "updated_at": "2026-12-14 11:07",
    "finalize_tries": 0
   }
  },
@@ -6013,8 +6012,47 @@
    "oana_races": 1,
    "oana_hits": 0,
    "oana_payout": 0
+  },
+  "2026-12-14:8:2": {
+   "races": 1,
+   "stake": 600,
+   "payout": 0,
+   "hits": 0,
+   "virtual": 1,
+   "ana_races": 1,
+   "ana_hits": 0,
+   "ana_payout": 0,
+   "oana_races": 1,
+   "oana_hits": 0,
+   "oana_payout": 0
+  },
+  "2026-12-14:23:6": {
+   "races": 1,
+   "stake": 600,
+   "payout": 0,
+   "hits": 0,
+   "virtual": 1,
+   "ana_races": 1,
+   "ana_hits": 0,
+   "ana_payout": 0,
+   "oana_races": 1,
+   "oana_hits": 0,
+   "oana_payout": 0
+  },
+  "2026-12-14:6:2": {
+   "races": 1,
+   "stake": 600,
+   "payout": 0,
+   "hits": 0,
+   "virtual": 1,
+   "ana_races": 1,
+   "ana_hits": 0,
+   "ana_payout": 0,
+   "oana_races": 1,
+   "oana_hits": 0,
+   "oana_payout": 0
   }
  },
- "generated_at": "2026-12-14 10:52",
- "result_cursor": 0
+ "generated_at": "2026-12-14 11:07",
+ "result_cursor": 2
 }

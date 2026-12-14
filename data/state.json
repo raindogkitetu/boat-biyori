@@ -1238,9 +1238,9 @@
   "oana_payout": 25630
  },
  "perf_counted_date": "2026-12-13",
- "updated_at": "2026-12-14 21:19",
+ "updated_at": "2026-12-14 21:20",
  "log": [
-  "水面診断 試行14回 所要143.0秒 失敗[なし]",
+  "水面診断 試行14回 所要140.9秒 失敗[なし]",
   "水面取得 14/14場",
   "払戻取得 0レース",
   "払戻診断 試行0回 所要0.0秒 失敗[なし]"
@@ -4701,11 +4701,11 @@
      "wind_dir": "北"
     }
    },
-   "updated_at": "2026-12-14 21:19",
+   "updated_at": "2026-12-14 21:20",
    "finalize_tries": 0
   }
  },
- "water_updated_at": "2026-12-14 21:19",
+ "water_updated_at": "2026-12-14 21:20",
  "ana_backfill_date": "2026-12-13",
  "block_backoff_min": 30,
  "perf_counted_dates": [
@@ -6470,7 +6470,7 @@
    "oana_payout": 0
   }
  },
- "generated_at": "2026-12-14 21:19",
+ "generated_at": "2026-12-14 21:20",
  "result_cursor": 0,
  "next_try_at": "2026-12-14 18:11",
  "next_day": {

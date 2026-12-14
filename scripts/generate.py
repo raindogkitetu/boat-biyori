@@ -1116,6 +1116,16 @@ def render(state,now,archive_date=None):
     def _conf(r):
         v=r.get("confidence")
         return float(v) if isinstance(v,(int,float)) and math.isfinite(v) else 0.0
+    # 自信度%表示: 過去検証の後半27,794レース（2026-05-31〜2026-11-27）で
+    # 自信度帯ごとの実的中率（6点）へ換算したもの。帯中心点の線形補間。
+    # 最上位帯は標本が小さい（1.4以上 n=60）ため55%で頭打ちにし、誇張しない。
+    _CAL=[(0.15,21.7),(0.375,25.6),(0.50,28.3),(0.60,32.1),(0.70,33.3),
+          (0.80,37.1),(0.90,38.2),(1.00,41.3),(1.125,46.5),(1.30,52.5)]
+    def _conf_pct(c):
+        if c<=_CAL[0][0]: return _CAL[0][1]
+        for (x0,y0),(x1,y1) in zip(_CAL,_CAL[1:]):
+            if c<=x1: return y0+(y1-y0)*(c-x0)/(x1-x0)
+        return min(55.0,_CAL[-1][1]+(c-_CAL[-1][0])*10)
     top10={id(r) for r in sorted(races,key=lambda x:-_conf(x))[:10]}
     maxconf=max((_conf(r) for r in races),default=1) or 1
     if maxconf<=0: maxconf=1
@@ -1155,7 +1165,7 @@ def render(state,now,archive_date=None):
         cards+=(f"<div class='card{gold}{hitcls}'><div class='cardmain'>"
                 f"<div class='cardhead'><span class='deadline'>{html.escape(str(r.get('deadline') or '未取得'))} 締切</span> "
                 f"<b>{html.escape(str(r.get('venue','')))}</b> <span class='rno'>{html.escape(str(r.get('race_no','')))}R</span> {topbadge}"
-                f"<span class='conf'><small>自信度</small><b>{_conf(r):.3f}</b></span></div>"
+                f"<span class='conf'><small>自信度</small><b>約{_conf_pct(_conf(r)):.0f}%</b></span></div>"
                 f"<div class='bar'><span style='width:{bar}%'></span></div>"
                 f"<div class='title'>{html.escape(r.get('title') or '')}</div>"
                 f"<div class='chips'>{chips}</div>{ana_row}{ana_banner}"
@@ -1251,14 +1261,18 @@ body{{font-size:14px}} .hero h1{{font-size:23px}} .stat b{{font-size:19px}}
 <div class="note">※ この{p['races']}レースには<b>仮想記録{p.get('virtual',0)}レース</b>が含まれます。投資¥{p['stake']:,} 払戻¥{p['payout']:,}（6点×100円換算）。回収率は<b>100%を超えていません</b>。2026-12-12までは実購入＋仮想65レース、2026-12-13以降は自信度上位レースの仮想記録（6点×100円換算）を加算します。</div>
 <div class="note">{ana_note}</div>
 <h2>自信度上位レース（{state.get('date','')}）</h2>
-<p class="sub">買い目は選別6点。金色の枠は本日とくに自信度が高い上位10レースです。🎯穴・💥大穴はおまけ提示です。</p>
+<p class="sub">買い目は選別6点。金色の枠は本日とくに自信度が高い上位10レースです。🎯穴・💥大穴はおまけ提示です。自信度の%は、過去検証で同じ自信度帯だったレースの実的中率への換算です（的中の保証ではありません）。</p>
 {cards}
 <h2>全24場 水面</h2>{venue_rows}
 {archive_section(state,archive_date)}
 <details><summary>データの根拠（エビデンス）</summary>
 <p>出走表は公式Bファイル、水面・払戻はboatrace.jp公式ページから取得。自信度は勝率・当地勝率・
 モーター2連率・級別・艇番・会場イン強さ・風波・仕掛け型から120通りを順位付けし、土台3点＋
-選別遊び3点、自信度＝1位と6位のスコア差。過去約5.6万レースの後半検証で自信度上位25%は
+選別遊び3点、自信度＝1位と6位のスコア差。表示する自信度%は、そのスコア差を
+過去検証の後半27,794レース（2026-05-31〜2026-11-27）における自信度帯ごとの
+実的中率（6点）へ換算した目安です（例: スコア差0.8前後→約37%、1.0前後→約41%）。
+標本の小さい最上位帯は55%で頭打ちにしています。あくまで過去の割合で、
+個々のレースの的中を保証するものではありません。過去約5.6万レースの後半検証で自信度上位25%は
 的中率約37.9%・回収率約75.8%（100%未満）。🎯穴は順位7〜20位で頭が土台と違う最上位1点
 （過去検証 的中率約2.5%・平均払戻約2,610円）、💥大穴は21〜60位で頭5/6号艇の最上位1点
 （的中率約0.5%・平均払戻約21,981円）。どちらも回収率は100%未満のおまけ提示で、

@@ -404,11 +404,11 @@
    "oana": "6-4-5",
    "ana_tags": [],
    "oana_tags": [],
-   "result": null,
-   "payout": null,
-   "hit": null,
-   "ana_hit": null,
-   "oana_hit": null
+   "result": "4-6-5",
+   "payout": 17510,
+   "hit": false,
+   "ana_hit": false,
+   "oana_hit": false
   },
   {
    "jcd": 23,
@@ -1225,25 +1225,25 @@
   }
  ],
  "performance": {
-  "races": 300,
-  "stake": 245300,
+  "races": 301,
+  "stake": 245900,
   "payout": 201610,
   "hits": 121,
-  "virtual": 218,
-  "ana_races": 56,
+  "virtual": 219,
+  "ana_races": 57,
   "ana_hits": 0,
   "ana_payout": 0,
-  "oana_races": 56,
+  "oana_races": 57,
   "oana_hits": 0,
   "oana_payout": 0
  },
  "perf_counted_date": "2026-12-13",
- "updated_at": "2026-12-14 11:07",
+ "updated_at": "2026-12-14 11:22",
  "log": [
   "水面は40分以内の取得値を使用（更新時刻は進めない）",
-  "払戻取得 3レース",
-  "払戻診断 試行4回 所要41.9秒 失敗[なし]",
-  "実績台帳更新 3レース"
+  "払戻取得 1レース",
+  "払戻診断 試行2回 所要17.6秒 失敗[なし]",
+  "実績台帳更新 1レース"
  ],
  "fetch_ok": true,
  "history": {
@@ -3751,11 +3751,11 @@
      "oana": "6-4-5",
      "ana_tags": [],
      "oana_tags": [],
-     "result": null,
-     "payout": null,
-     "hit": null,
-     "ana_hit": null,
-     "oana_hit": null
+     "result": "4-6-5",
+     "payout": 17510,
+     "hit": false,
+     "ana_hit": false,
+     "oana_hit": false
     },
     {
      "jcd": 23,
@@ -4701,7 +4701,7 @@
      "wind_dir": null
     }
    },
-   "updated_at": "2026-12-14 11:07",
+   "updated_at": "2026-12-14 11:22",
    "finalize_tries": 0
   }
  },
@@ -6051,8 +6051,21 @@
    "oana_races": 1,
    "oana_hits": 0,
    "oana_payout": 0
+  },
+  "2026-12-14:18:6": {
+   "races": 1,
+   "stake": 600,
+   "payout": 0,
+   "hits": 0,
+   "virtual": 1,
+   "ana_races": 1,
+   "ana_hits": 0,
+   "ana_payout": 0,
+   "oana_races": 1,
+   "oana_hits": 0,
+   "oana_payout": 0
   }
  },
- "generated_at": "2026-12-14 11:07",
- "result_cursor": 2
+ "generated_at": "2026-12-14 11:22",
+ "result_cursor": 0
 }

@@ -828,11 +828,11 @@
    "oana_tags": [
     "イン弱い場"
    ],
-   "result": null,
-   "payout": null,
-   "hit": null,
-   "ana_hit": null,
-   "oana_hit": null
+   "result": "2-3-6",
+   "payout": 3110,
+   "hit": false,
+   "ana_hit": false,
+   "oana_hit": false
   },
   {
    "jcd": 8,
@@ -853,11 +853,11 @@
    "oana": "6-2-1",
    "ana_tags": [],
    "oana_tags": [],
-   "result": null,
-   "payout": null,
-   "hit": null,
-   "ana_hit": null,
-   "oana_hit": null
+   "result": "1-2-3",
+   "payout": 470,
+   "hit": true,
+   "ana_hit": false,
+   "oana_hit": false
   },
   {
    "jcd": 9,
@@ -1225,26 +1225,25 @@
   }
  ],
  "performance": {
-  "races": 316,
-  "stake": 254900,
-  "payout": 208620,
-  "hits": 126,
-  "virtual": 234,
-  "ana_races": 72,
+  "races": 318,
+  "stake": 256100,
+  "payout": 209090,
+  "hits": 127,
+  "virtual": 236,
+  "ana_races": 74,
   "ana_hits": 0,
   "ana_payout": 0,
-  "oana_races": 72,
+  "oana_races": 74,
   "oana_hits": 0,
   "oana_payout": 0
  },
  "perf_counted_date": "2026-12-13",
- "updated_at": "2026-12-14 14:42",
+ "updated_at": "2026-12-14 14:57",
  "log": [
-  "水面診断 試行14回 所要144.4秒 失敗[なし]",
-  "水面取得 14/14場",
-  "払戻取得 1レース",
-  "払戻診断 試行2回 所要18.7秒 失敗[なし]",
-  "実績台帳更新 1レース"
+  "水面は40分以内の取得値を使用（更新時刻は進めない）",
+  "払戻取得 2レース",
+  "払戻診断 試行3回 所要32.4秒 失敗[なし]",
+  "実績台帳更新 2レース"
  ],
  "fetch_ok": true,
  "history": {
@@ -4176,11 +4175,11 @@
      "oana_tags": [
       "イン弱い場"
      ],
-     "result": null,
-     "payout": null,
-     "hit": null,
-     "ana_hit": null,
-     "oana_hit": null
+     "result": "2-3-6",
+     "payout": 3110,
+     "hit": false,
+     "ana_hit": false,
+     "oana_hit": false
     },
     {
      "jcd": 8,
@@ -4201,11 +4200,11 @@
      "oana": "6-2-1",
      "ana_tags": [],
      "oana_tags": [],
-     "result": null,
-     "payout": null,
-     "hit": null,
-     "ana_hit": null,
-     "oana_hit": null
+     "result": "1-2-3",
+     "payout": 470,
+     "hit": true,
+     "ana_hit": false,
+     "oana_hit": false
     },
     {
      "jcd": 9,
@@ -4702,7 +4701,7 @@
      "wind_dir": "北"
     }
    },
-   "updated_at": "2026-12-14 14:42",
+   "updated_at": "2026-12-14 14:57",
    "finalize_tries": 0
   }
  },
@@ -6260,8 +6259,34 @@
    "oana_races": 1,
    "oana_hits": 0,
    "oana_payout": 0
+  },
+  "2026-12-14:11:9": {
+   "races": 1,
+   "stake": 600,
+   "payout": 0,
+   "hits": 0,
+   "virtual": 1,
+   "ana_races": 1,
+   "ana_hits": 0,
+   "ana_payout": 0,
+   "oana_races": 1,
+   "oana_hits": 0,
+   "oana_payout": 0
+  },
+  "2026-12-14:8:10": {
+   "races": 1,
+   "stake": 600,
+   "payout": 470,
+   "hits": 1,
+   "virtual": 1,
+   "ana_races": 1,
+   "ana_hits": 0,
+   "ana_payout": 0,
+   "oana_races": 1,
+   "oana_hits": 0,
+   "oana_payout": 0
   }
  },
- "generated_at": "2026-12-14 14:42",
- "result_cursor": 0
+ "generated_at": "2026-12-14 14:57",
+ "result_cursor": 1
 }

@@ -151,6 +151,31 @@ def wind_class(venue, wind_dir):
     d = min(abs(DIRS.index(wind_dir)-DIRS.index(base))%8, 8-abs(DIRS.index(wind_dir)-DIRS.index(base))%8)
     return "tail" if d<=1 else "head" if d>=3 else "cross"
 
+def wind_dir_from_icons(raw_html):
+    """beforeinfoの風向アイコンclassから方角（吹いてくる向き）を復元する。
+
+    公式ページに「風向 北」のようなテキストは無く、風向は
+    <div class="weather1_bodyUnit is-windDirection">
+      <p class="weather1_bodyUnitImage is-wind12"></p></div>
+    の番号だけで表される（2026-12-14実HTMLで確認。旧パーサはタグ除去後の
+    テキストを検索していたため全場nullだった）。
+    is-windN: コース図（スタンド下・1マーク右）上の矢印＝風の吹いていく向き。
+      1=上向きから時計回り22.5度刻み、17=無風。
+    is-directionN: 同じ図で北が指す向き。1=北が上から時計回り22.5度刻み。
+    よって吹いていく方位角=(Nwind-Ndir)*22.5度、吹いてくる方角はその反対。
+    16方位を8方位へ丸める（中間は時計回り側へ寄せる）。
+    無風(17)・アイコン欠落・範囲外はNone（推測しない）。
+    """
+    wm=re.search(r"is-windDirection[\s\S]{0,300}?weather1_bodyUnitImage\s+is-wind(\d{1,2})\b",raw_html)
+    dm=re.search(r"weather1_bodyUnit is-direction[\s\S]{0,300}?weather1_bodyUnitImage\s+is-direction(\d{1,2})\b",raw_html)
+    if not wm or not dm: return None
+    wind_no, dir_no = int(wm.group(1)), int(dm.group(1))
+    if wind_no==17: return None  # 無風
+    if not (1<=wind_no<=16 and 1<=dir_no<=16): return None
+    # steps: 吹いてくる方角を16方位で表した値（0=北,2=北東,4=東,…,14=北西）
+    steps=((wind_no-dir_no)%16+8)%16
+    return DIRS[((steps+1)//2)%8]
+
 class Model:
     def __init__(self, params):
         # 形式変化で即死しない: 欠落/非数は既定値へ寄せる
@@ -415,8 +440,10 @@ def fetch_water(day, jcds):
     """beforeinfoから場の水面を取得（P0: 公式応答遅延対策）。
     初回はwww・1Rのみ。200だがマーカー不足の時だけ2R/3R・host切替。
     ネットワーク失敗は場あたり最大2試行。最初の並列バッチ全滅なら打ち切る。"""
-    def parse(h):
-        h=html.unescape(h)
+    def parse(raw_html):
+        # 風向はタグ除去で消えるアイコンclassにあるため、生HTMLから先に取る
+        wind_dir=wind_dir_from_icons(raw_html)
+        h=html.unescape(raw_html)
         h=re.sub(r"<[^>]+>"," ",h); h=re.sub(r"\s+"," ",h).translate(FW)
         def num(pat):
             m=re.search(pat,h); return float(m.group(1)) if m else None
@@ -427,7 +454,7 @@ def fetch_water(day, jcds):
         temp=num(r"気温\s*(-?\d+(?:\.\d+)?)\s*[℃度]"); wtemp=num(r"水温\s*(-?\d+(?:\.\d+)?)\s*[℃度]")
         # 風速・波高（採点に効く）を重く数える。気温+水温だけで打ち切らない。
         score=(2 if wind is not None else 0)+(2 if wave is not None else 0)+sum(v is not None for v in (temp,wtemp))
-        return score,h,wind,wave,temp,wtemp
+        return score,h,wind,wave,temp,wtemp,wind_dir
     def one(jcd):
         best=None; net_fail=0
         routes=[("www.boatrace.jp",1),("www.boatrace.jp",2)]  # 朝対策: 最大2経路
@@ -452,12 +479,15 @@ def fetch_water(day, jcds):
             # 200だがマーカー不足の時だけ次のrno/hostへ進む
         if best is None:
             raise RuntimeError(f"water all routes failed jcd={jcd}")
-        _,h,wind,wave,temp,wtemp=best
+        _,h,wind,wave,temp,wtemp,wind_dir=best
         m=re.search(r"天候\s*[:：]?\s*(晴|曇り|曇|雨|雪)",h) or re.search(r"(晴|曇り|曇|雨|雪)",h)
         weather=m.group(1) if m else None
-        m=re.search(r"風向\s*[:：]?\s*(北東|南東|南西|北西|北|南|東|西)",h)
+        if wind_dir is None:
+            # 形式が変わってテキスト表示に戻った場合の保険（現行HTMLには無い）
+            m=re.search(r"風向\s*[:：]?\s*(北東|南東|南西|北西|北|南|東|西)",h)
+            wind_dir=m.group(1) if m else None
         return jcd,{"weather":weather,"wind_speed":wind,"wave_cm":wave,"temp":temp,
-                    "water_temp":wtemp,"wind_dir":m.group(1) if m else None}
+                    "water_temp":wtemp,"wind_dir":wind_dir}
     water={}
     jcds=list(jcds)
     _deadline=time.time()+150  # 水面全体で150秒上限、部分取得で返す

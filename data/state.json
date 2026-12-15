@@ -983,11 +983,11 @@
    "oana": "5-2-3",
    "ana_tags": [],
    "oana_tags": [],
-   "result": null,
-   "payout": null,
-   "hit": null,
-   "ana_hit": null,
-   "oana_hit": null
+   "result": "1-3-4",
+   "payout": 3490,
+   "hit": false,
+   "ana_hit": false,
+   "oana_hit": false
   },
   {
    "jcd": 22,
@@ -1143,25 +1143,25 @@
   }
  ],
  "performance": {
-  "races": 364,
-  "stake": 283700,
+  "races": 365,
+  "stake": 284300,
   "payout": 234260,
   "hits": 147,
-  "virtual": 282,
-  "ana_races": 120,
+  "virtual": 283,
+  "ana_races": 121,
   "ana_hits": 1,
   "ana_payout": 2160,
-  "oana_races": 120,
+  "oana_races": 121,
   "oana_hits": 1,
   "oana_payout": 25630
  },
  "perf_counted_date": "2026-12-14",
- "updated_at": "2026-12-15 16:08",
+ "updated_at": "2026-12-15 16:23",
  "log": [
-  "水面診断 試行13回 所要131.9秒 失敗[なし]",
-  "水面取得 13/13場",
-  "払戻取得 0レース",
-  "払戻診断 試行0回 所要0.0秒 失敗[なし]"
+  "水面は40分以内の取得値を使用（更新時刻は進めない）",
+  "払戻取得 1レース",
+  "払戻診断 試行2回 所要19.7秒 失敗[なし]",
+  "実績台帳更新 1レース"
  ],
  "fetch_ok": true,
  "history": {
@@ -5485,11 +5485,11 @@
      "oana": "5-2-3",
      "ana_tags": [],
      "oana_tags": [],
-     "result": null,
-     "payout": null,
-     "hit": null,
-     "ana_hit": null,
-     "oana_hit": null
+     "result": "1-3-4",
+     "payout": 3490,
+     "hit": false,
+     "ana_hit": false,
+     "oana_hit": false
     },
     {
      "jcd": 22,
@@ -5765,7 +5765,7 @@
      "wind_dir": "北"
     }
    },
-   "updated_at": "2026-12-15 16:08",
+   "updated_at": "2026-12-15 16:23",
    "finalize_tries": 0
   }
  },
@@ -7947,10 +7947,23 @@
    "oana_races": 1,
    "oana_hits": 0,
    "oana_payout": 0
+  },
+  "2026-12-15:12:3": {
+   "races": 1,
+   "stake": 600,
+   "payout": 0,
+   "hits": 0,
+   "virtual": 1,
+   "ana_races": 1,
+   "ana_hits": 0,
+   "ana_payout": 0,
+   "oana_races": 1,
+   "oana_hits": 0,
+   "oana_payout": 0
   }
  },
- "generated_at": "2026-12-15 16:08",
- "result_cursor": 1,
+ "generated_at": "2026-12-15 16:23",
+ "result_cursor": 0,
  "next_try_at": "2026-12-14 22:07",
  "mbrace_backoff_min": 60,
  "provisional": false,

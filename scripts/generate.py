@@ -189,6 +189,13 @@ class Model:
             try:
                 if isinstance(v,(int,float)) and math.isfinite(v): self.ms[int(k)]=float(v)
             except (TypeError,ValueError): pass
+        il=params.get("in_lose") or {}
+        def _nums(k,n):
+            v=il.get(k) if isinstance(il,dict) else None
+            if isinstance(v,list) and len(v)==n and all(isinstance(x,(int,float)) and math.isfinite(x) for x in v):
+                return [float(x) for x in v]
+            return None
+        self.il_w=_nums("weights",9); self.il_mu=_nums("mu",8); self.il_sd=_nums("sd",8)
         rates = sorted(self.vir.items(), key=lambda kv: kv[1])
         self.in_weak = {v for v,_ in rates[:8]}
         self.in_strong = {v for v,_ in rates[-8:]}
@@ -260,9 +267,26 @@ class Model:
             if self.ms.get(by_boat[head].get("racer_no"),0.30)>=0.39:
                 out.append("まくり型")
             return out
+        # 1号艇が敗れる確率: 前半28,241レースで学習したロジスティック回帰。
+        # 後半27,794レース較正: 予測帯と実頻度差は概ね±2pt（0.8超は過大のため表示80%上限）。
+        in_lose=None; labels=[]
+        if self.il_w and self.il_mu and self.il_sd:
+            b1=by_boat[1]
+            feats=[bs[0]-max(bs[1:]), self.vir.get(venue,0.53), b1.get("win") or 0,
+                   max((by_boat[b].get("win") or 0) for b in range(2,7)),
+                   max(self.ms.get(by_boat[b].get("racer_no"),0.30) for b in range(3,7)),
+                   1.0 if rough else 0.0,
+                   1.0 if (wc=="head" and wind>=3) else 0.0,
+                   1.0 if (wc=="tail" and wind>=3) else 0.0]
+            z=self.il_w[0]+sum(self.il_w[i+1]*(feats[i]-self.il_mu[i])/(self.il_sd[i] or 1)
+                               for i in range(8))
+            in_lose=round(min(0.80,max(0.15,1/(1+math.exp(-z)))),3)
+            if in_lose>=0.65: labels.append("荒れる候補")
+            if in_lose<=0.25: labels.append("本命・鉄板候補")
+            if oana and in_lose>=0.55: labels.append("万舟枠")
         return ([fmt_t(t) for t in six], round(conf,3),
                 fmt_t(ana) if ana else None, fmt_t(oana) if oana else None,
-                tags(ana), tags(oana))
+                tags(ana), tags(oana), in_lose, labels)
 
 FW = str.maketrans("０１２３４５６７８９Ｒ：","0123456789R:")
 def _norm(line):
@@ -713,7 +737,7 @@ def score_entries(model, entries, water):
     for e in entries:
         w=water.get(e["jcd"],{}) if water else {}
         try:
-            tickets,conf,ana,oana,ana_tags,oana_tags=model.tickets(
+            tickets,conf,ana,oana,ana_tags,oana_tags,in_lose,labels=model.tickets(
                 e["venue"],w.get("wind_dir"),w.get("wind_speed"),w.get("wave_cm"),e["racers"])
         except Exception as ex:
             print(f"score skip jcd={e.get('jcd')} r={e.get('race_no')}: {ex!r}",file=sys.stderr)
@@ -721,7 +745,7 @@ def score_entries(model, entries, water):
         if not math.isfinite(conf): continue
         scored.append({**{k:e[k] for k in ("jcd","venue","race_no","title","deadline")},
                        "confidence":conf,"tickets":tickets,"ana":ana,"oana":oana,
-                       "ana_tags":ana_tags,"oana_tags":oana_tags,
+                       "ana_tags":ana_tags,"oana_tags":oana_tags,"in_lose":in_lose,"labels":labels,
                        "result":None,"payout":None,"hit":None,
                        "ana_hit":None,"oana_hit":None})
     scored.sort(key=lambda x:(-x["confidence"],x["deadline"] or "99:99",x["jcd"],x["race_no"]))
@@ -955,7 +979,7 @@ def main():
             return False
         return now < now.replace(hour=hh,minute=mm,second=0,microsecond=0)
     missing_ana=[r for r in state.get("races",[])
-                 if state.get("date")==str(day) and (not r.get("ana") or not r.get("oana"))
+                 if state.get("date")==str(day) and (not r.get("ana") or not r.get("oana") or r.get("in_lose") is None)
                  and not r.get("result") and before_deadline(r)]
     _ab=_until("ana_backfill_try_at")
     if missing_ana and (_ab is None or now-_ab>=timedelta(minutes=60)):
@@ -974,12 +998,12 @@ def main():
                 e=by_key.get((r["jcd"],r["race_no"]))
                 if not e: continue
                 w=(state.get("water") or {}).get(str(r["jcd"]),{})
-                _,_,ana,oana,ana_tags,oana_tags=model.tickets(
+                _,_,ana,oana,ana_tags,oana_tags,in_lose,labels=model.tickets(
                     r["venue"],w.get("wind_dir"),w.get("wind_speed"),
                     w.get("wave_cm"),e["racers"],exclude=r.get("tickets",[]))
-                r["ana"],r["oana"]=ana,oana
-                r["ana_tags"],r["oana_tags"]=ana_tags,oana_tags
-                r["ana_hit"]=r["oana_hit"]=None
+                if not r.get("ana"): r["ana"],r["ana_tags"]=ana,ana_tags
+                if not r.get("oana"): r["oana"],r["oana_tags"]=oana,oana_tags
+                r["in_lose"],r["labels"]=in_lose,labels
                 filled+=1
             log.append(f"穴・大穴後付け {filled}/{len(missing_ana)}レース")
         except BlockedError:
@@ -1157,6 +1181,12 @@ def render(state,now,archive_date=None):
             if c<=x1: return y0+(y1-y0)*(c-x0)/(x1-x0)
         return min(55.0,_CAL[-1][1]+(c-_CAL[-1][0])*10)
     top10={id(r) for r in sorted(races,key=lambda x:-_conf(x))[:10]}
+    def _il(r):
+        v=r.get("in_lose")
+        return float(v) if isinstance(v,(int,float)) and math.isfinite(v) else None
+    _ils=[(_il(r),id(r)) for r in races if _il(r) is not None]
+    are_id=max(_ils)[1] if _ils and max(_ils)[0]>=0.55 else None
+    tep_id=min(_ils)[1] if _ils and min(_ils)[0]<=0.35 else None
     maxconf=max((_conf(r) for r in races),default=1) or 1
     if maxconf<=0: maxconf=1
     cards=""
@@ -1173,6 +1203,12 @@ def render(state,now,archive_date=None):
         chips="".join(f"<span class='chip'>{html.escape(str(t))}</span>" for t in r.get("tickets",[]))
         gold=" gold" if id(r) in top10 else ""
         topbadge="<span class='topbadge'>自信度 上位10</span>" if gold else ""
+        if id(r)==are_id: topbadge+="<span class='arebadge'>💥 一番荒れる</span>"
+        if id(r)==tep_id: topbadge+="<span class='tepbadge'>🎯 本命・鉄板</span>"
+        il=_il(r)
+        il_row=(f"<div class='inlose'>1号艇が敗れる確率 <b>約{il*100:.0f}%</b>"
+                +("".join(f"<span class='atag'>{html.escape(str(x))}</span>" for x in r.get('labels') or []))
+                +"</div>") if il is not None else ""
         bar=min(100,max(4,round(100*_conf(r)/maxconf)))
         # 穴・大穴チップ（おまけ提示）と的中強調
         def tag_spans(tags):
@@ -1198,7 +1234,7 @@ def render(state,now,archive_date=None):
                 f"<span class='conf'><small>自信度</small><b>約{_conf_pct(_conf(r)):.0f}%</b></span></div>"
                 f"<div class='bar'><span style='width:{bar}%'></span></div>"
                 f"<div class='title'>{html.escape(r.get('title') or '')}</div>"
-                f"<div class='chips'>{chips}</div>{ana_row}{ana_banner}"
+                f"<div class='chips'>{chips}</div>{il_row}{ana_row}{ana_banner}"
                 f"<div class='res'>{res}</div></div>{img}</div>")
     if not cards: cards="<p>当日の自信度レースは未取得です。</p>"
     # 障害対策: 更新が止まったら閲覧者にも分かるよう、表示時刻との差で警告を出す
@@ -1254,6 +1290,9 @@ border-radius:14px;padding:10px 12px;margin:8px 0;gap:8px}}
 .anachips{{margin:2px 0 6px}}
 .ana{{display:inline-block;border:1.5px solid #7b3fa0;color:#7b3fa0;background:#f7f0fb;border-radius:9px;padding:3px 12px;margin:2px 4px 2px 0;font-weight:800}}
 .oana{{display:inline-block;border:1.5px solid #c0392b;color:#c0392b;background:linear-gradient(135deg,#fdf3d7,#fdecea);border-radius:9px;padding:3px 12px;margin:2px 4px 2px 0;font-weight:800}}
+.arebadge{{background:#fdecea;border:1px solid #e0a3a3;color:#c0392b;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:800}}
+.tepbadge{{background:#e6f4ea;border:1px solid #9ccc9c;color:#1e7a34;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:800}}
+.inlose{{font-size:13px;color:#5a7180;margin:2px 0}}
 .atag{{display:inline-block;color:#5a7180;background:#eef3f6;border-radius:999px;padding:1px 8px;margin:2px 4px 2px 0;font-size:12px}}
 .anahit{{color:#7b3fa0;font-weight:900;font-size:19px;margin:4px 0}}
 .oanahit{{color:#c0392b;font-weight:900;font-size:23px;margin:4px 0}}
@@ -1291,7 +1330,7 @@ body{{font-size:14px}} .hero h1{{font-size:23px}} .stat b{{font-size:19px}}
 <div class="note">※ この{p['races']}レースには<b>仮想記録{p.get('virtual',0)}レース</b>が含まれます。投資¥{p['stake']:,} 払戻¥{p['payout']:,}（6点×100円換算）。回収率は<b>100%を超えていません</b>。2026-12-12までは実購入＋仮想65レース、2026-12-13以降は自信度上位レースの仮想記録（6点×100円換算）を加算します。</div>
 <div class="note">{ana_note}</div>
 <h2>自信度上位レース（{state.get('date','')}）</h2>
-<p class="sub">買い目は選別6点。金色の枠は本日とくに自信度が高い上位10レースです。🎯穴・💥大穴はおまけ提示です。自信度の%は、過去検証で同じ自信度帯だったレースの実的中率への換算です（的中の保証ではありません）。</p>
+<p class="sub">買い目は選別6点。金色の枠は本日とくに自信度が高い上位10レースです。🎯穴・💥大穴はおまけ提示です。自信度の%は、過去検証で同じ自信度帯だったレースの実的中率への換算です（的中の保証ではありません）。「1号艇が敗れる確率」は過去約5.6万レースの前半で学習し後半で較正を確認した推定で、表示は80%上限です。💥一番荒れる／🎯本命・鉄板は表示レース内での相対ラベルです。</p>
 {cards}
 <h2>全24場 水面</h2>{venue_rows}
 {archive_section(state,archive_date)}

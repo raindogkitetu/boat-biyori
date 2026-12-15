@@ -779,11 +779,11 @@
    "oana_tags": [
     "イン弱い場"
    ],
-   "result": null,
-   "payout": null,
-   "hit": null,
-   "ana_hit": null,
-   "oana_hit": null
+   "result": "1-2-3",
+   "payout": 3780,
+   "hit": false,
+   "ana_hit": false,
+   "oana_hit": false
   },
   {
    "jcd": 16,
@@ -804,11 +804,11 @@
    "oana": "5-2-1",
    "ana_tags": [],
    "oana_tags": [],
-   "result": null,
-   "payout": null,
-   "hit": null,
-   "ana_hit": null,
-   "oana_hit": null
+   "result": "1-2-6",
+   "payout": 1420,
+   "hit": true,
+   "ana_hit": false,
+   "oana_hit": false
   },
   {
    "jcd": 6,
@@ -1143,25 +1143,25 @@
   }
  ],
  "performance": {
-  "races": 356,
-  "stake": 278900,
-  "payout": 226830,
-  "hits": 144,
-  "virtual": 274,
-  "ana_races": 112,
+  "races": 358,
+  "stake": 280100,
+  "payout": 228250,
+  "hits": 145,
+  "virtual": 276,
+  "ana_races": 114,
   "ana_hits": 1,
   "ana_payout": 2160,
-  "oana_races": 112,
+  "oana_races": 114,
   "oana_hits": 1,
   "oana_payout": 25630
  },
  "perf_counted_date": "2026-12-14",
- "updated_at": "2026-12-15 14:11",
+ "updated_at": "2026-12-15 14:26",
  "log": [
   "水面は40分以内の取得値を使用（更新時刻は進めない）",
-  "払戻取得 1レース",
-  "払戻診断 試行2回 所要18.7秒 失敗[なし]",
-  "実績台帳更新 1レース"
+  "払戻取得 2レース",
+  "払戻診断 試行3回 所要29.5秒 失敗[なし]",
+  "実績台帳更新 2レース"
  ],
  "fetch_ok": true,
  "history": {
@@ -5281,11 +5281,11 @@
      "oana_tags": [
       "イン弱い場"
      ],
-     "result": null,
-     "payout": null,
-     "hit": null,
-     "ana_hit": null,
-     "oana_hit": null
+     "result": "1-2-3",
+     "payout": 3780,
+     "hit": false,
+     "ana_hit": false,
+     "oana_hit": false
     },
     {
      "jcd": 16,
@@ -5306,11 +5306,11 @@
      "oana": "5-2-1",
      "ana_tags": [],
      "oana_tags": [],
-     "result": null,
-     "payout": null,
-     "hit": null,
-     "ana_hit": null,
-     "oana_hit": null
+     "result": "1-2-6",
+     "payout": 1420,
+     "hit": true,
+     "ana_hit": false,
+     "oana_hit": false
     },
     {
      "jcd": 6,
@@ -5765,7 +5765,7 @@
      "wind_dir": "北"
     }
    },
-   "updated_at": "2026-12-15 14:11",
+   "updated_at": "2026-12-15 14:26",
    "finalize_tries": 0
   }
  },
@@ -7843,10 +7843,36 @@
    "oana_races": 1,
    "oana_hits": 0,
    "oana_payout": 0
+  },
+  "2026-12-15:3:8": {
+   "races": 1,
+   "stake": 600,
+   "payout": 0,
+   "hits": 0,
+   "virtual": 1,
+   "ana_races": 1,
+   "ana_hits": 0,
+   "ana_payout": 0,
+   "oana_races": 1,
+   "oana_hits": 0,
+   "oana_payout": 0
+  },
+  "2026-12-15:16:8": {
+   "races": 1,
+   "stake": 600,
+   "payout": 1420,
+   "hits": 1,
+   "virtual": 1,
+   "ana_races": 1,
+   "ana_hits": 0,
+   "ana_payout": 0,
+   "oana_races": 1,
+   "oana_hits": 0,
+   "oana_payout": 0
   }
  },
- "generated_at": "2026-12-15 14:11",
- "result_cursor": 0,
+ "generated_at": "2026-12-15 14:26",
+ "result_cursor": 1,
  "next_try_at": "2026-12-14 22:07",
  "mbrace_backoff_min": 60,
  "provisional": false,

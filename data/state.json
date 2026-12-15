@@ -58,12 +58,12 @@
    "wind_dir": null
   },
   "10": {
-   "weather": null,
-   "wind_speed": null,
-   "wave_cm": null,
-   "temp": null,
-   "water_temp": null,
-   "wind_dir": null
+   "weather": "晴",
+   "wind_speed": 3.0,
+   "wave_cm": 3.0,
+   "temp": 4.0,
+   "water_temp": 9.0,
+   "wind_dir": "南東"
   },
   "12": {
    "weather": null,
@@ -83,11 +83,11 @@
   },
   "14": {
    "weather": "晴",
-   "wind_speed": null,
-   "wave_cm": null,
-   "temp": null,
-   "water_temp": null,
-   "wind_dir": null
+   "wind_speed": 1.0,
+   "wave_cm": 1.0,
+   "temp": 11.0,
+   "water_temp": 16.0,
+   "wind_dir": "北"
   },
   "15": {
    "weather": null,
@@ -106,12 +106,12 @@
    "wind_dir": null
   },
   "18": {
-   "weather": null,
-   "wind_speed": null,
-   "wave_cm": null,
-   "temp": null,
-   "water_temp": null,
-   "wind_dir": null
+   "weather": "曇り",
+   "wind_speed": 2.0,
+   "wave_cm": 2.0,
+   "temp": 8.0,
+   "water_temp": 16.0,
+   "wind_dir": "東"
   },
   "22": {
    "weather": "晴",
@@ -158,7 +158,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.276,
+   "labels": []
   },
   {
    "jcd": 14,
@@ -188,7 +190,12 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.8,
+   "labels": [
+    "荒れる候補",
+    "万舟枠"
+   ]
   },
   {
    "jcd": 18,
@@ -213,7 +220,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.285,
+   "labels": []
   },
   {
    "jcd": 14,
@@ -242,7 +251,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.341,
+   "labels": []
   },
   {
    "jcd": 10,
@@ -271,7 +282,11 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.184,
+   "labels": [
+    "本命・鉄板候補"
+   ]
   },
   {
    "jcd": 14,
@@ -300,7 +315,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.294,
+   "labels": []
   },
   {
    "jcd": 18,
@@ -327,7 +344,11 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.21,
+   "labels": [
+    "本命・鉄板候補"
+   ]
   },
   {
    "jcd": 17,
@@ -352,7 +373,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.33,
+   "labels": []
   },
   {
    "jcd": 10,
@@ -381,7 +404,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.258,
+   "labels": []
   },
   {
    "jcd": 14,
@@ -410,7 +435,12 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.8,
+   "labels": [
+    "荒れる候補",
+    "万舟枠"
+   ]
   },
   {
    "jcd": 11,
@@ -440,7 +470,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.262,
+   "labels": []
   },
   {
    "jcd": 18,
@@ -465,7 +497,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.426,
+   "labels": []
   },
   {
    "jcd": 6,
@@ -490,7 +524,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.521,
+   "labels": []
   },
   {
    "jcd": 18,
@@ -515,7 +551,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.453,
+   "labels": []
   },
   {
    "jcd": 6,
@@ -540,7 +578,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.29,
+   "labels": []
   },
   {
    "jcd": 13,
@@ -565,7 +605,11 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.214,
+   "labels": [
+    "本命・鉄板候補"
+   ]
   },
   {
    "jcd": 11,
@@ -594,7 +638,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.348,
+   "labels": []
   },
   {
    "jcd": 17,
@@ -619,7 +665,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.473,
+   "labels": []
   },
   {
    "jcd": 6,
@@ -644,7 +692,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.374,
+   "labels": []
   },
   {
    "jcd": 14,
@@ -673,7 +723,12 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.706,
+   "labels": [
+    "荒れる候補",
+    "万舟枠"
+   ]
   },
   {
    "jcd": 11,
@@ -702,7 +757,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.318,
+   "labels": []
   },
   {
    "jcd": 3,
@@ -731,7 +788,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.387,
+   "labels": []
   },
   {
    "jcd": 22,
@@ -756,7 +815,11 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.237,
+   "labels": [
+    "本命・鉄板候補"
+   ]
   },
   {
    "jcd": 5,
@@ -786,7 +849,11 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.564,
+   "labels": [
+    "万舟枠"
+   ]
   },
   {
    "jcd": 8,
@@ -811,7 +878,11 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.594,
+   "labels": [
+    "万舟枠"
+   ]
   },
   {
    "jcd": 5,
@@ -840,7 +911,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.298,
+   "labels": []
   },
   {
    "jcd": 22,
@@ -865,7 +938,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.27,
+   "labels": []
   },
   {
    "jcd": 3,
@@ -894,7 +969,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.356,
+   "labels": []
   },
   {
    "jcd": 5,
@@ -923,7 +1000,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.29,
+   "labels": []
   },
   {
    "jcd": 22,
@@ -948,7 +1027,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.279,
+   "labels": []
   },
   {
    "jcd": 3,
@@ -978,7 +1059,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.37,
+   "labels": []
   },
   {
    "jcd": 12,
@@ -1003,7 +1086,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.3,
+   "labels": []
   },
   {
    "jcd": 15,
@@ -1028,7 +1113,12 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.651,
+   "labels": [
+    "荒れる候補",
+    "万舟枠"
+   ]
   },
   {
    "jcd": 12,
@@ -1053,7 +1143,11 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.219,
+   "labels": [
+    "本命・鉄板候補"
+   ]
   },
   {
    "jcd": 15,
@@ -1078,7 +1172,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.285,
+   "labels": []
   },
   {
    "jcd": 12,
@@ -1103,7 +1199,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.255,
+   "labels": []
   },
   {
    "jcd": 15,
@@ -1128,7 +1226,11 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.581,
+   "labels": [
+    "万舟枠"
+   ]
   },
   {
    "jcd": 12,
@@ -1153,7 +1255,12 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.775,
+   "labels": [
+    "荒れる候補",
+    "万舟枠"
+   ]
   },
   {
    "jcd": 15,
@@ -1178,7 +1285,11 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.15,
+   "labels": [
+    "本命・鉄板候補"
+   ]
   },
   {
    "jcd": 12,
@@ -1203,7 +1314,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.327,
+   "labels": []
   },
   {
    "jcd": 15,
@@ -1230,7 +1343,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.426,
+   "labels": []
   },
   {
    "jcd": 15,
@@ -1255,7 +1370,9 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "in_lose": 0.314,
+   "labels": []
   }
  ],
  "performance": {
@@ -1272,9 +1389,11 @@
   "oana_payout": 25630
  },
  "perf_counted_date": "2026-12-15",
- "updated_at": "2026-12-16 07:32",
+ "updated_at": "2026-12-16 08:14",
  "log": [
-  "水面は40分以内の取得値を使用（更新時刻は進めない）",
+  "水面診断 試行25回 所要238.7秒 失敗[なし]",
+  "水面取得 14/14場",
+  "穴・大穴後付け 42/42レース",
   "払戻取得 0レース",
   "払戻診断 試行0回 所要0.0秒 失敗[なし]"
  ],
@@ -5912,7 +6031,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.276,
+     "labels": []
     },
     {
      "jcd": 14,
@@ -5942,7 +6063,12 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.8,
+     "labels": [
+      "荒れる候補",
+      "万舟枠"
+     ]
     },
     {
      "jcd": 18,
@@ -5967,7 +6093,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.285,
+     "labels": []
     },
     {
      "jcd": 14,
@@ -5996,7 +6124,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.341,
+     "labels": []
     },
     {
      "jcd": 10,
@@ -6025,7 +6155,11 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.184,
+     "labels": [
+      "本命・鉄板候補"
+     ]
     },
     {
      "jcd": 14,
@@ -6054,7 +6188,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.294,
+     "labels": []
     },
     {
      "jcd": 18,
@@ -6081,7 +6217,11 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.21,
+     "labels": [
+      "本命・鉄板候補"
+     ]
     },
     {
      "jcd": 17,
@@ -6106,7 +6246,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.33,
+     "labels": []
     },
     {
      "jcd": 10,
@@ -6135,7 +6277,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.258,
+     "labels": []
     },
     {
      "jcd": 14,
@@ -6164,7 +6308,12 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.8,
+     "labels": [
+      "荒れる候補",
+      "万舟枠"
+     ]
     },
     {
      "jcd": 11,
@@ -6194,7 +6343,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.262,
+     "labels": []
     },
     {
      "jcd": 18,
@@ -6219,7 +6370,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.426,
+     "labels": []
     },
     {
      "jcd": 6,
@@ -6244,7 +6397,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.521,
+     "labels": []
     },
     {
      "jcd": 18,
@@ -6269,7 +6424,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.453,
+     "labels": []
     },
     {
      "jcd": 6,
@@ -6294,7 +6451,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.29,
+     "labels": []
     },
     {
      "jcd": 13,
@@ -6319,7 +6478,11 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.214,
+     "labels": [
+      "本命・鉄板候補"
+     ]
     },
     {
      "jcd": 11,
@@ -6348,7 +6511,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.348,
+     "labels": []
     },
     {
      "jcd": 17,
@@ -6373,7 +6538,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.473,
+     "labels": []
     },
     {
      "jcd": 6,
@@ -6398,7 +6565,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.374,
+     "labels": []
     },
     {
      "jcd": 14,
@@ -6427,7 +6596,12 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.706,
+     "labels": [
+      "荒れる候補",
+      "万舟枠"
+     ]
     },
     {
      "jcd": 11,
@@ -6456,7 +6630,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.318,
+     "labels": []
     },
     {
      "jcd": 3,
@@ -6485,7 +6661,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.387,
+     "labels": []
     },
     {
      "jcd": 22,
@@ -6510,7 +6688,11 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.237,
+     "labels": [
+      "本命・鉄板候補"
+     ]
     },
     {
      "jcd": 5,
@@ -6540,7 +6722,11 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.564,
+     "labels": [
+      "万舟枠"
+     ]
     },
     {
      "jcd": 8,
@@ -6565,7 +6751,11 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.594,
+     "labels": [
+      "万舟枠"
+     ]
     },
     {
      "jcd": 5,
@@ -6594,7 +6784,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.298,
+     "labels": []
     },
     {
      "jcd": 22,
@@ -6619,7 +6811,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.27,
+     "labels": []
     },
     {
      "jcd": 3,
@@ -6648,7 +6842,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.356,
+     "labels": []
     },
     {
      "jcd": 5,
@@ -6677,7 +6873,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.29,
+     "labels": []
     },
     {
      "jcd": 22,
@@ -6702,7 +6900,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.279,
+     "labels": []
     },
     {
      "jcd": 3,
@@ -6732,7 +6932,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.37,
+     "labels": []
     },
     {
      "jcd": 12,
@@ -6757,7 +6959,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.3,
+     "labels": []
     },
     {
      "jcd": 15,
@@ -6782,7 +6986,12 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.651,
+     "labels": [
+      "荒れる候補",
+      "万舟枠"
+     ]
     },
     {
      "jcd": 12,
@@ -6807,7 +7016,11 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.219,
+     "labels": [
+      "本命・鉄板候補"
+     ]
     },
     {
      "jcd": 15,
@@ -6832,7 +7045,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.285,
+     "labels": []
     },
     {
      "jcd": 12,
@@ -6857,7 +7072,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.255,
+     "labels": []
     },
     {
      "jcd": 15,
@@ -6882,7 +7099,11 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.581,
+     "labels": [
+      "万舟枠"
+     ]
     },
     {
      "jcd": 12,
@@ -6907,7 +7128,12 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.775,
+     "labels": [
+      "荒れる候補",
+      "万舟枠"
+     ]
     },
     {
      "jcd": 15,
@@ -6932,7 +7158,11 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.15,
+     "labels": [
+      "本命・鉄板候補"
+     ]
     },
     {
      "jcd": 12,
@@ -6957,7 +7187,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.327,
+     "labels": []
     },
     {
      "jcd": 15,
@@ -6984,7 +7216,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.426,
+     "labels": []
     },
     {
      "jcd": 15,
@@ -7009,7 +7243,9 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "in_lose": 0.314,
+     "labels": []
     }
    ],
    "venues": [
@@ -7070,12 +7306,12 @@
      "wind_dir": null
     },
     "10": {
-     "weather": null,
-     "wind_speed": null,
-     "wave_cm": null,
-     "temp": null,
-     "water_temp": null,
-     "wind_dir": null
+     "weather": "晴",
+     "wind_speed": 3.0,
+     "wave_cm": 3.0,
+     "temp": 4.0,
+     "water_temp": 9.0,
+     "wind_dir": "南東"
     },
     "12": {
      "weather": null,
@@ -7095,11 +7331,11 @@
     },
     "14": {
      "weather": "晴",
-     "wind_speed": null,
-     "wave_cm": null,
-     "temp": null,
-     "water_temp": null,
-     "wind_dir": null
+     "wind_speed": 1.0,
+     "wave_cm": 1.0,
+     "temp": 11.0,
+     "water_temp": 16.0,
+     "wind_dir": "北"
     },
     "15": {
      "weather": null,
@@ -7118,12 +7354,12 @@
      "wind_dir": null
     },
     "18": {
-     "weather": null,
-     "wind_speed": null,
-     "wave_cm": null,
-     "temp": null,
-     "water_temp": null,
-     "wind_dir": null
+     "weather": "曇り",
+     "wind_speed": 2.0,
+     "wave_cm": 2.0,
+     "temp": 8.0,
+     "water_temp": 16.0,
+     "wind_dir": "東"
     },
     "22": {
      "weather": "晴",
@@ -7142,7 +7378,7 @@
      "wind_dir": null
     }
    },
-   "updated_at": "2026-12-16 07:32",
+   "updated_at": "2026-12-16 08:14",
    "finalize_tries": 0
   }
  },
@@ -9418,11 +9654,12 @@
    "oana_payout": 0
   }
  },
- "generated_at": "2026-12-16 08:10",
+ "generated_at": "2026-12-16 08:14",
  "result_cursor": 0,
  "next_try_at": "2026-12-15 22:07",
  "mbrace_backoff_min": 60,
  "provisional": false,
  "entries_complete": true,
- "water_updated_at": "2026-12-16 07:32"
+ "water_updated_at": "2026-12-16 08:14",
+ "ana_backfill_try_at": "2026-12-16 08:14"
 }

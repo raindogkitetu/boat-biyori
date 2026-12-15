@@ -1389,9 +1389,9 @@
   "oana_payout": 25630
  },
  "perf_counted_date": "2026-12-15",
- "updated_at": "2026-12-16 08:14",
+ "updated_at": "2026-12-16 08:16",
  "log": [
-  "水面診断 試行25回 所要238.7秒 失敗[なし]",
+  "水面診断 試行25回 所要241.1秒 失敗[なし]",
   "水面取得 14/14場",
   "穴・大穴後付け 42/42レース",
   "払戻取得 0レース",
@@ -7378,7 +7378,7 @@
      "wind_dir": null
     }
    },
-   "updated_at": "2026-12-16 08:14",
+   "updated_at": "2026-12-16 08:16",
    "finalize_tries": 0
   }
  },
@@ -9654,12 +9654,12 @@
    "oana_payout": 0
   }
  },
- "generated_at": "2026-12-16 08:14",
+ "generated_at": "2026-12-16 08:16",
  "result_cursor": 0,
  "next_try_at": "2026-12-15 22:07",
  "mbrace_backoff_min": 60,
  "provisional": false,
  "entries_complete": true,
- "water_updated_at": "2026-12-16 08:14",
- "ana_backfill_try_at": "2026-12-16 08:14"
+ "water_updated_at": "2026-12-16 08:16",
+ "ana_backfill_try_at": "2026-12-16 08:16"
 }

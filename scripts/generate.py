@@ -1114,6 +1114,10 @@ def main():
             and not any(r.get("result") for r in state["races"])):
         state["provisional"]=True
         log.append("水面未取得のため暫定表示に戻す")
+    # 再採点期限(09:30)を過ぎたら暫定表示は終了する（これ以上買い目は変わらない）
+    if state.get("provisional") and now.hour*60+now.minute>570:
+        state["provisional"]=False
+        log.append("再採点期限を過ぎたため暫定表示を終了")
     water_ok=0
     if state.get("venues"):
         # 負荷軽減: 水面は40分以内の取得値があれば再取得しない

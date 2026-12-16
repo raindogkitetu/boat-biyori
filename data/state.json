@@ -1791,11 +1791,11 @@
    "oana": "6-1-3",
    "ana_tags": [],
    "oana_tags": [],
-   "result": null,
-   "payout": null,
-   "hit": null,
-   "ana_hit": null,
-   "oana_hit": null,
+   "result": "6-1-2",
+   "payout": 1900,
+   "hit": false,
+   "ana_hit": false,
+   "oana_hit": false,
    "in_lose": 0.775,
    "labels": [
     "荒れる候補",
@@ -1835,8 +1835,8 @@
     "1-4-5",
     "1-4-3"
    ],
-   "ana": "2-1-4",
-   "oana": "5-1-2",
+   "ana": null,
+   "oana": null,
    "ana_tags": [],
    "oana_tags": [],
    "result": null,
@@ -1865,6 +1865,18 @@
     12.0,
     19.1,
     13.9
+   ],
+   "ana_cands": [
+    {
+     "t": "2-1-4",
+     "tags": []
+    }
+   ],
+   "oana_cands": [
+    {
+     "t": "5-1-2",
+     "tags": []
+    }
    ]
   },
   {
@@ -1882,8 +1894,8 @@
     "6-1-4",
     "1-6-5"
    ],
-   "ana": "6-4-1",
-   "oana": "6-1-3",
+   "ana": null,
+   "oana": null,
    "ana_tags": [],
    "oana_tags": [],
    "result": null,
@@ -1910,7 +1922,129 @@
     14.5,
     46.5,
     74.9
-   ]
+   ],
+   "ana_cands": [
+    {
+     "t": "6-4-1",
+     "tags": []
+    },
+    {
+     "t": "4-6-1",
+     "tags": []
+    },
+    {
+     "t": "6-1-2",
+     "tags": []
+    },
+    {
+     "t": "4-1-2",
+     "tags": []
+    },
+    {
+     "t": "6-1-5",
+     "tags": []
+    }
+   ],
+   "oana_cands": [
+    {
+     "t": "6-1-3",
+     "tags": []
+    },
+    {
+     "t": "6-2-1",
+     "tags": []
+    },
+    {
+     "t": "6-4-2",
+     "tags": []
+    },
+    {
+     "t": "6-5-1",
+     "tags": []
+    },
+    {
+     "t": "6-3-1",
+     "tags": []
+    },
+    {
+     "t": "6-2-4",
+     "tags": []
+    },
+    {
+     "t": "6-4-5",
+     "tags": []
+    },
+    {
+     "t": "6-4-3",
+     "tags": []
+    },
+    {
+     "t": "6-5-4",
+     "tags": []
+    },
+    {
+     "t": "6-3-4",
+     "tags": []
+    },
+    {
+     "t": "5-1-6",
+     "tags": []
+    },
+    {
+     "t": "6-2-5",
+     "tags": []
+    },
+    {
+     "t": "6-2-3",
+     "tags": []
+    },
+    {
+     "t": "5-1-4",
+     "tags": []
+    },
+    {
+     "t": "6-5-2",
+     "tags": []
+    },
+    {
+     "t": "6-3-2",
+     "tags": []
+    },
+    {
+     "t": "5-6-1",
+     "tags": []
+    },
+    {
+     "t": "5-4-1",
+     "tags": []
+    },
+    {
+     "t": "6-5-3",
+     "tags": []
+    },
+    {
+     "t": "6-3-5",
+     "tags": []
+    },
+    {
+     "t": "5-1-2",
+     "tags": []
+    },
+    {
+     "t": "5-6-4",
+     "tags": []
+    },
+    {
+     "t": "5-4-6",
+     "tags": []
+    },
+    {
+     "t": "5-1-3",
+     "tags": []
+    }
+   ],
+   "ana_odds": null,
+   "oana_odds": null
   },
   {
    "jcd": 15,
@@ -1927,11 +2061,9 @@
     "2-3-1",
     "3-1-2"
    ],
-   "ana": "3-2-1",
-   "oana": "5-1-2",
-   "ana_tags": [
-    "まくり型"
-   ],
+   "ana": null,
+   "oana": null,
+   "ana_tags": [],
    "oana_tags": [],
    "result": null,
    "payout": null,
@@ -1957,7 +2089,81 @@
     16.3,
     27.1,
     15.2
-   ]
+   ],
+   "ana_cands": [
+    {
+     "t": "3-2-1",
+     "tags": [
+      "まくり型"
+     ]
+    },
+    {
+     "t": "3-1-4",
+     "tags": [
+      "まくり型"
+     ]
+    }
+   ],
+   "oana_cands": [
+    {
+     "t": "5-1-2",
+     "tags": []
+    },
+    {
+     "t": "6-1-2",
+     "tags": []
+    },
+    {
+     "t": "5-1-3",
+     "tags": []
+    },
+    {
+     "t": "5-2-1",
+     "tags": []
+    },
+    {
+     "t": "6-1-3",
+     "tags": []
+    },
+    {
+     "t": "6-2-1",
+     "tags": []
+    },
+    {
+     "t": "5-3-1",
+     "tags": []
+    },
+    {
+     "t": "6-3-1",
+     "tags": []
+    },
+    {
+     "t": "5-1-4",
+     "tags": []
+    },
+    {
+     "t": "6-1-4",
+     "tags": []
+    },
+    {
+     "t": "5-2-3",
+     "tags": []
+    },
+    {
+     "t": "6-2-3",
+     "tags": []
+    },
+    {
+     "t": "5-3-2",
+     "tags": []
+    },
+    {
+     "t": "6-3-2",
+     "tags": []
+    }
+   ],
+   "ana_odds": null,
+   "oana_odds": null
   },
   {
    "jcd": 15,
@@ -1974,8 +2180,8 @@
     "1-5-4",
     "5-2-1"
    ],
-   "ana": "2-1-5",
-   "oana": "5-2-6",
+   "ana": null,
+   "oana": null,
    "ana_tags": [],
    "oana_tags": [],
    "result": null,
@@ -2002,29 +2208,156 @@
     33.4,
     15.6,
     35.4
-   ]
+   ],
+   "ana_cands": [
+    {
+     "t": "2-1-5",
+     "tags": []
+    },
+    {
+     "t": "2-5-1",
+     "tags": []
+    }
+   ],
+   "oana_cands": [
+    {
+     "t": "5-2-6",
+     "tags": []
+    },
+    {
+     "t": "5-2-4",
+     "tags": []
+    },
+    {
+     "t": "5-6-2",
+     "tags": []
+    },
+    {
+     "t": "5-4-2",
+     "tags": []
+    },
+    {
+     "t": "5-3-1",
+     "tags": []
+    },
+    {
+     "t": "5-2-3",
+     "tags": []
+    },
+    {
+     "t": "6-1-5",
+     "tags": []
+    },
+    {
+     "t": "5-6-4",
+     "tags": []
+    },
+    {
+     "t": "6-5-1",
+     "tags": []
+    },
+    {
+     "t": "5-4-6",
+     "tags": []
+    },
+    {
+     "t": "5-3-2",
+     "tags": []
+    },
+    {
+     "t": "6-1-2",
+     "tags": []
+    },
+    {
+     "t": "5-6-3",
+     "tags": []
+    },
+    {
+     "t": "5-4-3",
+     "tags": []
+    },
+    {
+     "t": "6-5-2",
+     "tags": []
+    },
+    {
+     "t": "6-2-1",
+     "tags": []
+    },
+    {
+     "t": "5-3-6",
+     "tags": []
+    },
+    {
+     "t": "5-3-4",
+     "tags": []
+    },
+    {
+     "t": "6-2-5",
+     "tags": []
+    },
+    {
+     "t": "6-1-4",
+     "tags": []
+    },
+    {
+     "t": "6-5-4",
+     "tags": []
+    },
+    {
+     "t": "6-1-3",
+     "tags": []
+    },
+    {
+     "t": "6-4-1",
+     "tags": []
+    },
+    {
+     "t": "6-5-3",
+     "tags": []
+    },
+    {
+     "t": "6-4-5",
+     "tags": []
+    },
+    {
+     "t": "6-2-4",
+     "tags": []
+    }
+   ],
+   "ana_odds": null,
+   "oana_odds": null
   }
  ],
  "performance": {
-  "races": 408,
-  "stake": 310100,
+  "races": 409,
+  "stake": 310700,
   "payout": 254610,
   "hits": 167,
-  "virtual": 326,
-  "ana_races": 164,
+  "virtual": 327,
+  "ana_races": 165,
   "ana_hits": 1,
   "ana_payout": 2160,
-  "oana_races": 164,
+  "oana_races": 165,
   "oana_hits": 1,
-  "oana_payout": 25630
+  "oana_payout": 25630,
+  "ana2_races": 0,
+  "ana2_hits": 0,
+  "ana2_payout": 0,
+  "oana2_races": 0,
+  "oana2_hits": 0,
+  "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-15",
- "updated_at": "2026-12-16 18:15",
+ "updated_at": "2026-12-16 18:24",
  "log": [
   "水面は40分以内の取得値を使用（更新時刻は進めない）",
+  "穴・大穴後付け 3/3レース",
   "払戻取得 1レース",
-  "払戻診断 試行2回 所要18.6秒 失敗[なし]",
-  "実績台帳更新 1レース"
+  "払戻診断 試行2回 所要18.7秒 失敗[なし]",
+  "穴・大穴オッズ確認 3レース 穴表示0 大穴表示0 大穴該当なし0 取得失敗3",
+  "穴・大穴オッズ診断 試行3回 所要29.6秒 失敗[なし]",
+  "実績台帳更新 38レース"
  ],
  "fetch_ok": true,
  "history": {
@@ -8293,11 +8626,11 @@
      "oana": "6-1-3",
      "ana_tags": [],
      "oana_tags": [],
-     "result": null,
-     "payout": null,
-     "hit": null,
-     "ana_hit": null,
-     "oana_hit": null,
+     "result": "6-1-2",
+     "payout": 1900,
+     "hit": false,
+     "ana_hit": false,
+     "oana_hit": false,
      "in_lose": 0.775,
      "labels": [
       "荒れる候補",
@@ -8337,8 +8670,8 @@
       "1-4-5",
       "1-4-3"
      ],
-     "ana": "2-1-4",
-     "oana": "5-1-2",
+     "ana": null,
+     "oana": null,
      "ana_tags": [],
      "oana_tags": [],
      "result": null,
@@ -8367,6 +8700,18 @@
       12.0,
       19.1,
       13.9
+     ],
+     "ana_cands": [
+      {
+       "t": "2-1-4",
+       "tags": []
+      }
+     ],
+     "oana_cands": [
+      {
+       "t": "5-1-2",
+       "tags": []
+      }
      ]
     },
     {
@@ -8384,8 +8729,8 @@
       "6-1-4",
       "1-6-5"
      ],
-     "ana": "6-4-1",
-     "oana": "6-1-3",
+     "ana": null,
+     "oana": null,
      "ana_tags": [],
      "oana_tags": [],
      "result": null,
@@ -8412,7 +8757,129 @@
       14.5,
       46.5,
       74.9
-     ]
+     ],
+     "ana_cands": [
+      {
+       "t": "6-4-1",
+       "tags": []
+      },
+      {
+       "t": "4-6-1",
+       "tags": []
+      },
+      {
+       "t": "6-1-2",
+       "tags": []
+      },
+      {
+       "t": "4-1-2",
+       "tags": []
+      },
+      {
+       "t": "6-1-5",
+       "tags": []
+      }
+     ],
+     "oana_cands": [
+      {
+       "t": "6-1-3",
+       "tags": []
+      },
+      {
+       "t": "6-2-1",
+       "tags": []
+      },
+      {
+       "t": "6-4-2",
+       "tags": []
+      },
+      {
+       "t": "6-5-1",
+       "tags": []
+      },
+      {
+       "t": "6-3-1",
+       "tags": []
+      },
+      {
+       "t": "6-2-4",
+       "tags": []
+      },
+      {
+       "t": "6-4-5",
+       "tags": []
+      },
+      {
+       "t": "6-4-3",
+       "tags": []
+      },
+      {
+       "t": "6-5-4",
+       "tags": []
+      },
+      {
+       "t": "6-3-4",
+       "tags": []
+      },
+      {
+       "t": "5-1-6",
+       "tags": []
+      },
+      {
+       "t": "6-2-5",
+       "tags": []
+      },
+      {
+       "t": "6-2-3",
+       "tags": []
+      },
+      {
+       "t": "5-1-4",
+       "tags": []
+      },
+      {
+       "t": "6-5-2",
+       "tags": []
+      },
+      {
+       "t": "6-3-2",
+       "tags": []
+      },
+      {
+       "t": "5-6-1",
+       "tags": []
+      },
+      {
+       "t": "5-4-1",
+       "tags": []
+      },
+      {
+       "t": "6-5-3",
+       "tags": []
+      },
+      {
+       "t": "6-3-5",
+       "tags": []
+      },
+      {
+       "t": "5-1-2",
+       "tags": []
+      },
+      {
+       "t": "5-6-4",
+       "tags": []
+      },
+      {
+       "t": "5-4-6",
+       "tags": []
+      },
+      {
+       "t": "5-1-3",
+       "tags": []
+      }
+     ],
+     "ana_odds": null,
+     "oana_odds": null
     },
     {
      "jcd": 15,
@@ -8429,11 +8896,9 @@
       "2-3-1",
       "3-1-2"
      ],
-     "ana": "3-2-1",
-     "oana": "5-1-2",
-     "ana_tags": [
-      "まくり型"
-     ],
+     "ana": null,
+     "oana": null,
+     "ana_tags": [],
      "oana_tags": [],
      "result": null,
      "payout": null,
@@ -8459,7 +8924,81 @@
       16.3,
       27.1,
       15.2
-     ]
+     ],
+     "ana_cands": [
+      {
+       "t": "3-2-1",
+       "tags": [
+        "まくり型"
+       ]
+      },
+      {
+       "t": "3-1-4",
+       "tags": [
+        "まくり型"
+       ]
+      }
+     ],
+     "oana_cands": [
+      {
+       "t": "5-1-2",
+       "tags": []
+      },
+      {
+       "t": "6-1-2",
+       "tags": []
+      },
+      {
+       "t": "5-1-3",
+       "tags": []
+      },
+      {
+       "t": "5-2-1",
+       "tags": []
+      },
+      {
+       "t": "6-1-3",
+       "tags": []
+      },
+      {
+       "t": "6-2-1",
+       "tags": []
+      },
+      {
+       "t": "5-3-1",
+       "tags": []
+      },
+      {
+       "t": "6-3-1",
+       "tags": []
+      },
+      {
+       "t": "5-1-4",
+       "tags": []
+      },
+      {
+       "t": "6-1-4",
+       "tags": []
+      },
+      {
+       "t": "5-2-3",
+       "tags": []
+      },
+      {
+       "t": "6-2-3",
+       "tags": []
+      },
+      {
+       "t": "5-3-2",
+       "tags": []
+      },
+      {
+       "t": "6-3-2",
+       "tags": []
+      }
+     ],
+     "ana_odds": null,
+     "oana_odds": null
     },
     {
      "jcd": 15,
@@ -8476,8 +9015,8 @@
       "1-5-4",
       "5-2-1"
      ],
-     "ana": "2-1-5",
-     "oana": "5-2-6",
+     "ana": null,
+     "oana": null,
      "ana_tags": [],
      "oana_tags": [],
      "result": null,
@@ -8504,7 +9043,125 @@
       33.4,
       15.6,
       35.4
-     ]
+     ],
+     "ana_cands": [
+      {
+       "t": "2-1-5",
+       "tags": []
+      },
+      {
+       "t": "2-5-1",
+       "tags": []
+      }
+     ],
+     "oana_cands": [
+      {
+       "t": "5-2-6",
+       "tags": []
+      },
+      {
+       "t": "5-2-4",
+       "tags": []
+      },
+      {
+       "t": "5-6-2",
+       "tags": []
+      },
+      {
+       "t": "5-4-2",
+       "tags": []
+      },
+      {
+       "t": "5-3-1",
+       "tags": []
+      },
+      {
+       "t": "5-2-3",
+       "tags": []
+      },
+      {
+       "t": "6-1-5",
+       "tags": []
+      },
+      {
+       "t": "5-6-4",
+       "tags": []
+      },
+      {
+       "t": "6-5-1",
+       "tags": []
+      },
+      {
+       "t": "5-4-6",
+       "tags": []
+      },
+      {
+       "t": "5-3-2",
+       "tags": []
+      },
+      {
+       "t": "6-1-2",
+       "tags": []
+      },
+      {
+       "t": "5-6-3",
+       "tags": []
+      },
+      {
+       "t": "5-4-3",
+       "tags": []
+      },
+      {
+       "t": "6-5-2",
+       "tags": []
+      },
+      {
+       "t": "6-2-1",
+       "tags": []
+      },
+      {
+       "t": "5-3-6",
+       "tags": []
+      },
+      {
+       "t": "5-3-4",
+       "tags": []
+      },
+      {
+       "t": "6-2-5",
+       "tags": []
+      },
+      {
+       "t": "6-1-4",
+       "tags": []
+      },
+      {
+       "t": "6-5-4",
+       "tags": []
+      },
+      {
+       "t": "6-1-3",
+       "tags": []
+      },
+      {
+       "t": "6-4-1",
+       "tags": []
+      },
+      {
+       "t": "6-5-3",
+       "tags": []
+      },
+      {
+       "t": "6-4-5",
+       "tags": []
+      },
+      {
+       "t": "6-2-4",
+       "tags": []
+      }
+     ],
+     "ana_odds": null,
+     "oana_odds": null
     }
    ],
    "venues": [
@@ -8637,7 +9294,7 @@
      "wind_dir": "南東"
     }
    },
-   "updated_at": "2026-12-16 18:15",
+   "updated_at": "2026-12-16 18:24",
    "finalize_tries": 0
   }
  },
@@ -8659,9 +9316,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:18:3": {
    "races": 1,
@@ -8672,9 +9335,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:18:4": {
    "races": 1,
@@ -8685,9 +9354,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:21:4": {
    "races": 1,
@@ -8698,9 +9373,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:23:5": {
    "races": 1,
@@ -8711,9 +9392,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:6:1": {
    "races": 1,
@@ -8724,9 +9411,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:17:2": {
    "races": 1,
@@ -8737,9 +9430,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:18:6": {
    "races": 1,
@@ -8750,9 +9449,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:17:3": {
    "races": 1,
@@ -8763,9 +9468,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:13:3": {
    "races": 1,
@@ -8776,9 +9487,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:2:3": {
    "races": 1,
@@ -8789,9 +9506,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:23:8": {
    "races": 1,
@@ -8802,9 +9525,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:5:4": {
    "races": 1,
@@ -8815,9 +9544,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:18:8": {
    "races": 1,
@@ -8828,9 +9563,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:13:5": {
    "races": 1,
@@ -8841,9 +9582,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:17:6": {
    "races": 1,
@@ -8854,9 +9601,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:21:9": {
    "races": 1,
@@ -8867,9 +9620,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:5:6": {
    "races": 1,
@@ -8880,9 +9639,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:13:6": {
    "races": 1,
@@ -8893,9 +9658,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:17:7": {
    "races": 1,
@@ -8906,9 +9677,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:5:7": {
    "races": 1,
@@ -8919,9 +9696,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:13:7": {
    "races": 1,
@@ -8932,9 +9715,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:2:7": {
    "races": 1,
@@ -8945,9 +9734,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:6:7": {
    "races": 1,
@@ -8958,9 +9753,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:23:11": {
    "races": 1,
@@ -8971,9 +9772,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:13:8": {
    "races": 1,
@@ -8984,9 +9791,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:16:8": {
    "races": 1,
@@ -8997,9 +9810,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:2:9": {
    "races": 1,
@@ -9010,9 +9829,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:2:10": {
    "races": 1,
@@ -9023,9 +9848,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:9:10": {
    "races": 1,
@@ -9036,9 +9867,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:6:10": {
    "races": 1,
@@ -9049,9 +9886,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:19:1": {
    "races": 1,
@@ -9062,9 +9905,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:2:11": {
    "races": 1,
@@ -9075,9 +9924,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:6:11": {
    "races": 1,
@@ -9088,9 +9943,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:19:2": {
    "races": 1,
@@ -9101,9 +9962,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:9:12": {
    "races": 1,
@@ -9114,9 +9981,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:12:3": {
    "races": 1,
@@ -9127,9 +10000,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:19:4": {
    "races": 1,
@@ -9140,9 +10019,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:12:5": {
    "races": 1,
@@ -9153,9 +10038,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:20:6": {
    "races": 1,
@@ -9166,9 +10057,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:20:8": {
    "races": 1,
@@ -9179,9 +10076,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-12:12:9": {
    "races": 1,
@@ -9192,9 +10095,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:23:1": {
    "races": 1,
@@ -9205,9 +10114,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:21:1": {
    "races": 1,
@@ -9218,9 +10133,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:23:2": {
    "races": 1,
@@ -9231,9 +10152,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:18:2": {
    "races": 1,
@@ -9244,9 +10171,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:21:2": {
    "races": 1,
@@ -9257,9 +10190,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:23:3": {
    "races": 1,
@@ -9270,9 +10209,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:21:4": {
    "races": 1,
@@ -9283,9 +10228,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:23:5": {
    "races": 1,
@@ -9296,9 +10247,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:13:1": {
    "races": 1,
@@ -9309,9 +10266,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:13:2": {
    "races": 1,
@@ -9322,9 +10285,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:11:3": {
    "races": 1,
@@ -9335,9 +10304,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:17:4": {
    "races": 1,
@@ -9348,9 +10323,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:2:3": {
    "races": 1,
@@ -9361,9 +10342,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:6:4": {
    "races": 1,
@@ -9374,9 +10361,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:17:5": {
    "races": 1,
@@ -9387,9 +10380,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:8:5": {
    "races": 1,
@@ -9400,9 +10399,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:21:8": {
    "races": 1,
@@ -9413,9 +10418,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:11:5": {
    "races": 1,
@@ -9426,9 +10437,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:6:5": {
    "races": 1,
@@ -9439,9 +10456,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:17:6": {
    "races": 1,
@@ -9452,9 +10475,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:18:9": {
    "races": 1,
@@ -9465,9 +10494,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:6:6": {
    "races": 1,
@@ -9478,9 +10513,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:13:6": {
    "races": 1,
@@ -9491,9 +10532,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:17:7": {
    "races": 1,
@@ -9504,9 +10551,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:18:10": {
    "races": 1,
@@ -9517,9 +10570,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:3:6": {
    "races": 1,
@@ -9530,9 +10589,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:13:7": {
    "races": 1,
@@ -9543,9 +10608,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:8:8": {
    "races": 1,
@@ -9556,9 +10627,15 @@
    "ana_races": 0,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 0,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:6:8": {
    "races": 1,
@@ -9569,9 +10646,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:13:8": {
    "races": 1,
@@ -9582,9 +10665,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:2:9": {
    "races": 1,
@@ -9595,9 +10684,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:8:10": {
    "races": 1,
@@ -9608,9 +10703,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:11:10": {
    "races": 1,
@@ -9621,9 +10722,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:6:10": {
    "races": 1,
@@ -9634,9 +10741,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:3:10": {
    "races": 1,
@@ -9647,9 +10760,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:13:10": {
    "races": 1,
@@ -9660,9 +10779,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:22:10": {
    "races": 1,
@@ -9673,9 +10798,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:13:11": {
    "races": 1,
@@ -9686,9 +10817,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:11:12": {
    "races": 1,
@@ -9699,9 +10836,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:12:3": {
    "races": 1,
@@ -9712,9 +10855,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:20:4": {
    "races": 1,
@@ -9725,9 +10874,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:20:5": {
    "races": 1,
@@ -9738,9 +10893,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:19:5": {
    "races": 1,
@@ -9751,9 +10912,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:12:5": {
    "races": 1,
@@ -9764,9 +10931,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:19:6": {
    "races": 1,
@@ -9777,9 +10950,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:20:8": {
    "races": 1,
@@ -9790,9 +10969,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:12:8": {
    "races": 1,
@@ -9803,9 +10988,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:15:8": {
    "races": 1,
@@ -9816,9 +11007,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:12:9": {
    "races": 1,
@@ -9829,9 +11026,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:12:10": {
    "races": 1,
@@ -9842,9 +11045,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-13:19:11": {
    "races": 1,
@@ -9855,9 +11064,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:23:1": {
    "races": 1,
@@ -9868,9 +11083,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:21:1": {
    "races": 1,
@@ -9881,9 +11102,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:23:2": {
    "races": 1,
@@ -9894,9 +11121,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:18:3": {
    "races": 1,
@@ -9907,9 +11140,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:21:4": {
    "races": 1,
@@ -9920,9 +11159,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:23:5": {
    "races": 1,
@@ -9933,9 +11178,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:6:1": {
    "races": 1,
@@ -9946,9 +11197,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:8:2": {
    "races": 1,
@@ -9959,9 +11216,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:23:6": {
    "races": 1,
@@ -9972,9 +11235,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:6:2": {
    "races": 1,
@@ -9985,9 +11254,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:18:6": {
    "races": 1,
@@ -9998,9 +11273,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:23:7": {
    "races": 1,
@@ -10011,9 +11292,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:16:3": {
    "races": 1,
@@ -10024,9 +11311,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:22:3": {
    "races": 1,
@@ -10037,9 +11330,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:6:4": {
    "races": 1,
@@ -10050,9 +11349,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:23:8": {
    "races": 1,
@@ -10063,9 +11368,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:18:8": {
    "races": 1,
@@ -10076,9 +11387,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:23:9": {
    "races": 1,
@@ -10089,9 +11406,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:6:5": {
    "races": 1,
@@ -10102,9 +11425,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:16:5": {
    "races": 1,
@@ -10115,9 +11444,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:11:7": {
    "races": 1,
@@ -10128,9 +11463,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:2:7": {
    "races": 1,
@@ -10141,9 +11482,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:3:7": {
    "races": 1,
@@ -10154,9 +11501,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:2:8": {
    "races": 1,
@@ -10167,9 +11520,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:22:8": {
    "races": 1,
@@ -10180,9 +11539,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:6:9": {
    "races": 1,
@@ -10193,9 +11558,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:11:9": {
    "races": 1,
@@ -10206,9 +11577,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:8:10": {
    "races": 1,
@@ -10219,9 +11596,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:9:10": {
    "races": 1,
@@ -10232,9 +11615,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:11:10": {
    "races": 1,
@@ -10245,9 +11634,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:8:11": {
    "races": 1,
@@ -10258,9 +11653,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:11:12": {
    "races": 1,
@@ -10271,9 +11672,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:16:12": {
    "races": 1,
@@ -10284,9 +11691,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:20:5": {
    "races": 1,
@@ -10297,9 +11710,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:12:5": {
    "races": 1,
@@ -10310,9 +11729,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:15:6": {
    "races": 1,
@@ -10323,9 +11748,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:12:7": {
    "races": 1,
@@ -10336,9 +11767,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:20:8": {
    "races": 1,
@@ -10349,9 +11786,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 1,
-   "oana_payout": 25630
+   "oana_payout": 25630,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:15:8": {
    "races": 1,
@@ -10362,9 +11805,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:12:9": {
    "races": 1,
@@ -10375,9 +11824,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:15:10": {
    "races": 1,
@@ -10388,9 +11843,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-14:15:12": {
    "races": 1,
@@ -10401,9 +11862,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:23:1": {
    "races": 1,
@@ -10414,9 +11881,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:14:2": {
    "races": 1,
@@ -10427,9 +11900,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:18:2": {
    "races": 1,
@@ -10440,9 +11919,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:18:3": {
    "races": 1,
@@ -10453,9 +11938,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:14:4": {
    "races": 1,
@@ -10466,9 +11957,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:8:1": {
    "races": 1,
@@ -10479,9 +11976,15 @@
    "ana_races": 1,
    "ana_hits": 1,
    "ana_payout": 2160,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:18:5": {
    "races": 1,
@@ -10492,9 +11995,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:22:1": {
    "races": 1,
@@ -10505,9 +12014,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:14:6": {
    "races": 1,
@@ -10518,9 +12033,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:16:2": {
    "races": 1,
@@ -10531,9 +12052,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:18:7": {
    "races": 1,
@@ -10544,9 +12071,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:11:4": {
    "races": 1,
@@ -10557,9 +12090,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:14:8": {
    "races": 1,
@@ -10570,9 +12109,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:23:8": {
    "races": 1,
@@ -10583,9 +12128,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:18:8": {
    "races": 1,
@@ -10596,9 +12147,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:8:5": {
    "races": 1,
@@ -10609,9 +12166,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:11:5": {
    "races": 1,
@@ -10622,9 +12185,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:8:6": {
    "races": 1,
@@ -10635,9 +12204,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:18:9": {
    "races": 1,
@@ -10648,9 +12223,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:22:5": {
    "races": 1,
@@ -10661,9 +12242,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:9:6": {
    "races": 1,
@@ -10674,9 +12261,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:11:6": {
    "races": 1,
@@ -10687,9 +12280,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:6:7": {
    "races": 1,
@@ -10700,9 +12299,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:8:9": {
    "races": 1,
@@ -10713,9 +12318,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:3:8": {
    "races": 1,
@@ -10726,9 +12337,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:16:8": {
    "races": 1,
@@ -10739,9 +12356,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:6:9": {
    "races": 1,
@@ -10752,9 +12375,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:18:12": {
    "races": 1,
@@ -10765,9 +12394,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:11:9": {
    "races": 1,
@@ -10778,9 +12413,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:9:10": {
    "races": 1,
@@ -10791,9 +12432,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:8:12": {
    "races": 1,
@@ -10804,9 +12451,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:12:2": {
    "races": 1,
@@ -10817,9 +12470,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:12:3": {
    "races": 1,
@@ -10830,9 +12489,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:22:12": {
    "races": 1,
@@ -10843,9 +12508,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:15:8": {
    "races": 1,
@@ -10856,9 +12527,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:15:10": {
    "races": 1,
@@ -10869,9 +12546,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:15:11": {
    "races": 1,
@@ -10882,9 +12565,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:12:12": {
    "races": 1,
@@ -10895,9 +12584,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-15:15:12": {
    "races": 1,
@@ -10908,9 +12603,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:14:1": {
    "races": 1,
@@ -10921,9 +12622,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:14:2": {
    "races": 1,
@@ -10934,9 +12641,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:18:2": {
    "races": 1,
@@ -10947,9 +12660,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:14:3": {
    "races": 1,
@@ -10960,9 +12679,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:10:3": {
    "races": 1,
@@ -10973,9 +12698,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:14:4": {
    "races": 1,
@@ -10986,9 +12717,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:18:4": {
    "races": 1,
@@ -10999,9 +12736,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:17:1": {
    "races": 1,
@@ -11012,9 +12755,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:10:5": {
    "races": 1,
@@ -11025,9 +12774,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:14:6": {
    "races": 1,
@@ -11038,9 +12793,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:11:2": {
    "races": 1,
@@ -11051,9 +12812,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:18:6": {
    "races": 1,
@@ -11064,9 +12831,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:6:3": {
    "races": 1,
@@ -11077,9 +12850,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:18:8": {
    "races": 1,
@@ -11090,9 +12869,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:6:5": {
    "races": 1,
@@ -11103,9 +12888,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:13:5": {
    "races": 1,
@@ -11116,9 +12907,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:11:5": {
    "races": 1,
@@ -11129,9 +12926,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:17:6": {
    "races": 1,
@@ -11142,9 +12945,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:6:6": {
    "races": 1,
@@ -11155,9 +12964,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:14:10": {
    "races": 1,
@@ -11168,9 +12983,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:11:6": {
    "races": 1,
@@ -11181,9 +13002,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:3:7": {
    "races": 1,
@@ -11194,9 +13021,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:22:7": {
    "races": 1,
@@ -11207,9 +13040,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:5:8": {
    "races": 1,
@@ -11220,9 +13059,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:8:9": {
    "races": 1,
@@ -11233,9 +13078,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:5:9": {
    "races": 1,
@@ -11246,9 +13097,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:22:9": {
    "races": 1,
@@ -11259,9 +13116,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:3:10": {
    "races": 1,
@@ -11272,9 +13135,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:5:11": {
    "races": 1,
@@ -11285,9 +13154,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:22:11": {
    "races": 1,
@@ -11298,9 +13173,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:3:12": {
    "races": 1,
@@ -11311,9 +13192,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:12:5": {
    "races": 1,
@@ -11324,9 +13211,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:15:5": {
    "races": 1,
@@ -11337,9 +13230,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:12:6": {
    "races": 1,
@@ -11350,9 +13249,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:15:6": {
    "races": 1,
@@ -11363,9 +13268,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:12:7": {
    "races": 1,
@@ -11376,9 +13287,15 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   },
   "2026-12-16:15:7": {
    "races": 1,
@@ -11389,19 +13306,44 @@
    "ana_races": 1,
    "ana_hits": 0,
    "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
    "oana_races": 1,
    "oana_hits": 0,
-   "oana_payout": 0
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
+  },
+  "2026-12-16:12:8": {
+   "races": 1,
+   "stake": 600,
+   "payout": 0,
+   "hits": 0,
+   "virtual": 1,
+   "ana_races": 1,
+   "ana_hits": 0,
+   "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
+   "oana_races": 1,
+   "oana_hits": 0,
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-16 18:15",
+ "generated_at": "2026-12-16 18:24",
  "result_cursor": 0,
  "next_try_at": "2026-12-16 18:00",
  "mbrace_backoff_min": 60,
  "provisional": false,
  "entries_complete": true,
  "water_updated_at": "2026-12-16 18:00",
- "ana_backfill_try_at": "2026-12-16 10:06",
+ "ana_backfill_try_at": "2026-12-16 18:24",
  "next_day": {
   "date": "2026-12-17",
   "races": [

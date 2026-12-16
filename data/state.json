@@ -1419,11 +1419,11 @@
    "oana": "5-6-1",
    "ana_tags": [],
    "oana_tags": [],
-   "result": null,
-   "payout": null,
-   "hit": null,
-   "ana_hit": null,
-   "oana_hit": null,
+   "result": "1-5-3",
+   "payout": 1190,
+   "hit": true,
+   "ana_hit": false,
+   "oana_hit": false,
    "in_lose": 0.279,
    "labels": [],
    "win_prob": [
@@ -2006,25 +2006,25 @@
   }
  ],
  "performance": {
-  "races": 400,
-  "stake": 305300,
-  "payout": 249740,
-  "hits": 163,
-  "virtual": 318,
-  "ana_races": 156,
+  "races": 401,
+  "stake": 305900,
+  "payout": 250930,
+  "hits": 164,
+  "virtual": 319,
+  "ana_races": 157,
   "ana_hits": 1,
   "ana_payout": 2160,
-  "oana_races": 156,
+  "oana_races": 157,
   "oana_hits": 1,
   "oana_payout": 25630
  },
  "perf_counted_date": "2026-12-15",
- "updated_at": "2026-12-16 15:48",
+ "updated_at": "2026-12-16 16:03",
  "log": [
-  "水面診断 試行14回 所要147.6秒 失敗[なし]",
-  "水面取得 14/14場",
-  "払戻取得 0レース",
-  "払戻診断 試行0回 所要0.0秒 失敗[なし]"
+  "水面は40分以内の取得値を使用（更新時刻は進めない）",
+  "払戻取得 1レース",
+  "払戻診断 試行2回 所要18.6秒 失敗[なし]",
+  "実績台帳更新 1レース"
  ],
  "fetch_ok": true,
  "history": {
@@ -7921,11 +7921,11 @@
      "oana": "5-6-1",
      "ana_tags": [],
      "oana_tags": [],
-     "result": null,
-     "payout": null,
-     "hit": null,
-     "ana_hit": null,
-     "oana_hit": null,
+     "result": "1-5-3",
+     "payout": 1190,
+     "hit": true,
+     "ana_hit": false,
+     "oana_hit": false,
      "in_lose": 0.279,
      "labels": [],
      "win_prob": [
@@ -8637,7 +8637,7 @@
      "wind_dir": "東"
     }
    },
-   "updated_at": "2026-12-16 15:48",
+   "updated_at": "2026-12-16 16:03",
    "finalize_tries": 0
   }
  },
@@ -11288,9 +11288,22 @@
    "oana_races": 1,
    "oana_hits": 0,
    "oana_payout": 0
+  },
+  "2026-12-16:22:11": {
+   "races": 1,
+   "stake": 600,
+   "payout": 1190,
+   "hits": 1,
+   "virtual": 1,
+   "ana_races": 1,
+   "ana_hits": 0,
+   "ana_payout": 0,
+   "oana_races": 1,
+   "oana_hits": 0,
+   "oana_payout": 0
   }
  },
- "generated_at": "2026-12-16 15:48",
+ "generated_at": "2026-12-16 16:03",
  "result_cursor": 0,
  "next_try_at": "2026-12-15 22:07",
  "mbrace_backoff_min": 60,

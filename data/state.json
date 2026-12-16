@@ -26,12 +26,12 @@
    "wind_dir": null
   },
   "5": {
-   "weather": null,
-   "wind_speed": null,
-   "wave_cm": null,
-   "temp": null,
-   "water_temp": null,
-   "wind_dir": null
+   "weather": "曇り",
+   "wind_speed": 1.0,
+   "wave_cm": 2.0,
+   "temp": 7.0,
+   "water_temp": 13.0,
+   "wind_dir": "北"
   },
   "6": {
    "weather": "曇り",
@@ -42,12 +42,12 @@
    "wind_dir": "北西"
   },
   "8": {
-   "weather": null,
-   "wind_speed": null,
-   "wave_cm": null,
-   "temp": null,
-   "water_temp": null,
-   "wind_dir": null
+   "weather": "曇り",
+   "wind_speed": 2.0,
+   "wave_cm": 1.0,
+   "temp": 10.0,
+   "water_temp": 14.0,
+   "wind_dir": "東"
   },
   "11": {
    "weather": null,
@@ -61,7 +61,7 @@
    "weather": "晴",
    "wind_speed": 3.0,
    "wave_cm": 3.0,
-   "temp": 4.0,
+   "temp": 5.0,
    "water_temp": 9.0,
    "wind_dir": "南東"
   },
@@ -74,12 +74,12 @@
    "wind_dir": null
   },
   "13": {
-   "weather": null,
-   "wind_speed": null,
-   "wave_cm": null,
-   "temp": null,
-   "water_temp": null,
-   "wind_dir": null
+   "weather": "晴",
+   "wind_speed": 1.0,
+   "wave_cm": 0.0,
+   "temp": 10.7,
+   "water_temp": 11.5,
+   "wind_dir": "東"
   },
   "14": {
    "weather": "晴",
@@ -87,7 +87,7 @@
    "wave_cm": 1.0,
    "temp": 11.0,
    "water_temp": 16.0,
-   "wind_dir": "東"
+   "wind_dir": "北"
   },
   "15": {
    "weather": null,
@@ -99,7 +99,7 @@
   },
   "17": {
    "weather": "曇り",
-   "wind_speed": 2.0,
+   "wind_speed": 1.0,
    "wave_cm": 2.0,
    "temp": 9.0,
    "water_temp": 15.0,
@@ -111,7 +111,7 @@
    "wave_cm": 3.0,
    "temp": 9.0,
    "water_temp": 16.0,
-   "wind_dir": "南"
+   "wind_dir": "南東"
   },
   "22": {
    "weather": "晴",
@@ -247,11 +247,11 @@
    "oana_tags": [
     "イン弱い場"
    ],
-   "result": null,
-   "payout": null,
-   "hit": null,
-   "ana_hit": null,
-   "oana_hit": null,
+   "result": "1-5-4",
+   "payout": 4060,
+   "hit": false,
+   "ana_hit": false,
+   "oana_hit": false,
    "in_lose": 0.341,
    "labels": []
   },
@@ -1376,24 +1376,25 @@
   }
  ],
  "performance": {
-  "races": 374,
-  "stake": 289700,
+  "races": 375,
+  "stake": 290300,
   "payout": 239580,
   "hits": 152,
-  "virtual": 292,
-  "ana_races": 130,
+  "virtual": 293,
+  "ana_races": 131,
   "ana_hits": 1,
   "ana_payout": 2160,
-  "oana_races": 130,
+  "oana_races": 131,
   "oana_hits": 1,
   "oana_payout": 25630
  },
  "perf_counted_date": "2026-12-15",
- "updated_at": "2026-12-16 09:31",
+ "updated_at": "2026-12-16 09:46",
  "log": [
-  "水面は40分以内の取得値を使用（更新時刻は進めない）",
+  "水面診断 試行20回 所要198.2秒 失敗[なし]",
+  "水面取得 14/14場",
   "払戻取得 1レース",
-  "払戻診断 試行2回 所要18.0秒 失敗[なし]",
+  "払戻診断 試行2回 所要19.5秒 失敗[なし]",
   "実績台帳更新 1レース"
  ],
  "fetch_ok": true,
@@ -6119,11 +6120,11 @@
      "oana_tags": [
       "イン弱い場"
      ],
-     "result": null,
-     "payout": null,
-     "hit": null,
-     "ana_hit": null,
-     "oana_hit": null,
+     "result": "1-5-4",
+     "payout": 4060,
+     "hit": false,
+     "ana_hit": false,
+     "oana_hit": false,
      "in_lose": 0.341,
      "labels": []
     },
@@ -7273,12 +7274,12 @@
      "wind_dir": null
     },
     "5": {
-     "weather": null,
-     "wind_speed": null,
-     "wave_cm": null,
-     "temp": null,
-     "water_temp": null,
-     "wind_dir": null
+     "weather": "曇り",
+     "wind_speed": 1.0,
+     "wave_cm": 2.0,
+     "temp": 7.0,
+     "water_temp": 13.0,
+     "wind_dir": "北"
     },
     "6": {
      "weather": "曇り",
@@ -7289,12 +7290,12 @@
      "wind_dir": "北西"
     },
     "8": {
-     "weather": null,
-     "wind_speed": null,
-     "wave_cm": null,
-     "temp": null,
-     "water_temp": null,
-     "wind_dir": null
+     "weather": "曇り",
+     "wind_speed": 2.0,
+     "wave_cm": 1.0,
+     "temp": 10.0,
+     "water_temp": 14.0,
+     "wind_dir": "東"
     },
     "11": {
      "weather": null,
@@ -7308,7 +7309,7 @@
      "weather": "晴",
      "wind_speed": 3.0,
      "wave_cm": 3.0,
-     "temp": 4.0,
+     "temp": 5.0,
      "water_temp": 9.0,
      "wind_dir": "南東"
     },
@@ -7321,12 +7322,12 @@
      "wind_dir": null
     },
     "13": {
-     "weather": null,
-     "wind_speed": null,
-     "wave_cm": null,
-     "temp": null,
-     "water_temp": null,
-     "wind_dir": null
+     "weather": "晴",
+     "wind_speed": 1.0,
+     "wave_cm": 0.0,
+     "temp": 10.7,
+     "water_temp": 11.5,
+     "wind_dir": "東"
     },
     "14": {
      "weather": "晴",
@@ -7334,7 +7335,7 @@
      "wave_cm": 1.0,
      "temp": 11.0,
      "water_temp": 16.0,
-     "wind_dir": "東"
+     "wind_dir": "北"
     },
     "15": {
      "weather": null,
@@ -7346,7 +7347,7 @@
     },
     "17": {
      "weather": "曇り",
-     "wind_speed": 2.0,
+     "wind_speed": 1.0,
      "wave_cm": 2.0,
      "temp": 9.0,
      "water_temp": 15.0,
@@ -7358,7 +7359,7 @@
      "wave_cm": 3.0,
      "temp": 9.0,
      "water_temp": 16.0,
-     "wind_dir": "南"
+     "wind_dir": "南東"
     },
     "22": {
      "weather": "晴",
@@ -7377,7 +7378,7 @@
      "wind_dir": null
     }
    },
-   "updated_at": "2026-12-16 09:31",
+   "updated_at": "2026-12-16 09:46",
    "finalize_tries": 0
   }
  },
@@ -9690,14 +9691,27 @@
    "oana_races": 1,
    "oana_hits": 0,
    "oana_payout": 0
+  },
+  "2026-12-16:14:3": {
+   "races": 1,
+   "stake": 600,
+   "payout": 0,
+   "hits": 0,
+   "virtual": 1,
+   "ana_races": 1,
+   "ana_hits": 0,
+   "ana_payout": 0,
+   "oana_races": 1,
+   "oana_hits": 0,
+   "oana_payout": 0
   }
  },
- "generated_at": "2026-12-16 09:31",
+ "generated_at": "2026-12-16 09:46",
  "result_cursor": 0,
  "next_try_at": "2026-12-15 22:07",
  "mbrace_backoff_min": 60,
  "provisional": false,
  "entries_complete": true,
- "water_updated_at": "2026-12-16 09:01",
+ "water_updated_at": "2026-12-16 09:46",
  "ana_backfill_try_at": "2026-12-16 08:16"
 }

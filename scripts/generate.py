@@ -573,6 +573,7 @@ def _text(h):
     t=re.sub(r"<[^>]+>"," ",h)
     return re.sub(r"\s+"," ",t.translate(FW))
 
+ODDS_DIAG={}
 def parse_odds3t(h):
     """公式3連単オッズ表を {組番:オッズ} へ。表は頭1〜6の6列群×20行で、
     各群は(2着,3着,オッズ)。2着セルはrowspanで空欄になるため繰り越す。
@@ -602,6 +603,10 @@ def parse_odds3t(h):
             if len({heads[g],second[g],int(b3)})!=3: continue
             try: out[combo]=float(od.replace(",",""))
             except ValueError: pass  # '-'等（未発売/欠場）は入れない
+    ODDS_DIAG.clear(); ODDS_DIAG.update(
+        {"len":len(h),"rows18":len(rows),"parsed":len(out),
+         "tr":len(re.findall(r"<tr",h,re.I)),
+         "sample":rows[0][:6] if rows else _text(h)[:120]})
     return out if len(out)>=100 else {}
 
 def fetch_odds(day, targets):
@@ -613,7 +618,7 @@ def fetch_odds(day, targets):
         raw=fetch(f"https://www.boatrace.jp/owpc/pc/race/odds3t?rno={race}&jcd={jcd:02d}&hd={day:%Y%m%d}",
                   timeout=15,max_attempts=1)
         odds=parse_odds3t(raw.decode("utf-8",errors="replace"))
-        if not odds: raise RuntimeError(f"odds parse0 jcd={jcd} r={race}")
+        if not odds: raise RuntimeError(f"odds parse0 jcd={jcd} r={race} diag={ODDS_DIAG}")
         return item,odds
     ex=ThreadPoolExecutor(max_workers=2)
     try:
@@ -625,7 +630,7 @@ def fetch_odds(day, targets):
             except BlockedError as e:
                 blocked.append(e); failed.add(item)
             except Exception as e:
-                failed.add(item)
+                failed.add(item); ODDS_DIAG["err"]=str(e)[:300]
                 print(f"odds jcd={item[0]} r={item[1]} failed: {e}",file=sys.stderr)
     finally:
         ex.shutdown(wait=True,cancel_futures=True)
@@ -1249,6 +1254,8 @@ def main():
                 r["labels"]=labels
             log.append(f"穴・大穴オッズ確認 {len(odds_targets)}レース 穴表示{ana_shown} 大穴表示{shown} 大穴該当なし{none_qual} 取得失敗{failed_n}")
             log.append(diag_line("穴・大穴オッズ",_d0))
+            if failed_n and ODDS_DIAG.get("err"):
+                log.append("オッズ取得失敗詳細 "+str(ODDS_DIAG["err"])[:300])
     # 実績はレース単位台帳で確定分から加算（全確定待ちで永久欠落させない）
     races=state.get("races",[])
     if state.get("date")==str(day) and races:

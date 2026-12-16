@@ -7301,7 +7301,7 @@
  "perf_counted_date": "2026-12-16",
  "updated_at": "2026-12-17 06:04",
  "log": [
-  "水面診断 試行4回 所要43.2秒 失敗[water_batch_abortx1]",
+  "水面診断 試行4回 所要37.5秒 失敗[water_batch_abortx1]",
   "水面取得 0/13場",
   "払戻取得 0レース",
   "払戻診断 試行0回 所要0.0秒 失敗[なし]"
@@ -25651,7 +25651,7 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-17 06:33",
+ "generated_at": "2026-12-17 06:37",
  "result_cursor": 0,
  "next_try_at": "2026-12-16 22:07",
  "mbrace_backoff_min": 60,

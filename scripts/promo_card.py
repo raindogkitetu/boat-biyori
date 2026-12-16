@@ -4,7 +4,7 @@ state.jsonの1レースから、艇スコア順（=1着確率順）の並びと�
 展開の正確さを装うものではなく、モデルの評価順を示す模式図。
 使い方: python3 scripts/promo_card.py [venue race_no] [out.png]
 """
-import json, sys
+import json, re, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -32,7 +32,7 @@ def main():
     img = Image.new("RGB",(W,H),(250,246,235)); d = ImageDraw.Draw(img)
     d.rectangle([0,0,W,150], fill=(20,90,110))
     d.text((50,35), f"{race['venue']} {race['race_no']}R  展開イメージ", font=font(56), fill=(255,255,255))
-    sub = f"締切{race.get('deadline','')}  {race.get('are_band') or ''}"
+    sub = f"締切{race.get('deadline','')}  {re.sub(r'^[^\u3040-\u30ff\u4e00-\u9fff]+','',race.get('are_band') or '')}"
     if race.get("in_lose") is not None:
         sub += f"  1号艇が敗れる確率 約{race['in_lose']*100:.0f}%"
     d.text((50,105), sub, font=font(32), fill=(255,230,160))

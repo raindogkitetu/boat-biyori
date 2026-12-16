@@ -588,7 +588,12 @@ def parse_odds3t(h):
             cand=[cells[g*3] for g in range(6)]
             if sorted(cand)==[str(i) for i in range(1,7)]:
                 heads=[int(x) for x in cand]; second=[None]*6; continue
-            continue
+            # 実ページの見出し行はcolspanで18セルにならない。データ行
+            # （オッズ列が数値）から始まったら頭は1〜6号艇順とみなす。
+            if all(re.fullmatch(r"[\d,]+(\.\d+)?|-",cells[g*3+2]) for g in range(6)):
+                heads=[1,2,3,4,5,6]; second=[None]*6
+            else:
+                continue
         for g in range(6):
             b2,b3,od=cells[g*3],cells[g*3+1],cells[g*3+2]
             if b2 in "123456" and len(b2)==1: second[g]=int(b2)

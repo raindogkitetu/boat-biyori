@@ -211,12 +211,14 @@ class Model:
         wc = wind_class(venue, wind_dir); wind = wind_speed or 0; wave = wave_cm or 0
         rough = wind>=5 or wave>=5
         in_adj = (self.vir.get(venue,0.53)-0.53)*2.0
+        # 係数A段階(2026-12-16): 全国勝率0.2/当地0.1/1号艇1.5/3号艇0.35/まくり率1.0。
+        # 公式B/K検証(9月選択→10/1-12/14評価)で頭49.8→56.4%・6点内28.3→34.9%。
         bs = []
         for r in sorted(racers, key=lambda x:x["boat"]):
-            b=r["boat"]; s=(r.get("win") or 0)+0.30*(r.get("local_win") or 0)+(r.get("motor2") or 0)/100.0+CLASS_BONUS.get(r.get("cls"),0.0)
-            if b==1: s+=1.8+in_adj
+            b=r["boat"]; s=0.2*(r.get("win") or 0)+0.1*(r.get("local_win") or 0)+(r.get("motor2") or 0)/100.0+CLASS_BONUS.get(r.get("cls"),0.0)
+            if b==1: s+=1.5+in_adj
             elif b==2: s+=0.6
-            elif b==3: s+=0.05
+            elif b==3: s+=0.35
             if rough:
                 if b==1: s-=0.10
                 elif b>=4: s+=0.08
@@ -226,7 +228,7 @@ class Model:
             if wc=="head" and wind>=3:
                 if b==1: s-=0.05
                 elif b in (3,4): s+=0.12
-            if b>=3: s+=(self.ms.get(r.get("racer_no"),0.30)-0.30)*0.5
+            if b>=3: s+=(self.ms.get(r.get("racer_no"),0.30)-0.30)*1.0
             bs.append(s)
         ranked = sorted(itertools.permutations(range(6),3),
                         key=lambda p:-(bs[p[0]]+0.55*bs[p[1]]+0.35*bs[p[2]]))
@@ -271,8 +273,7 @@ class Model:
             if self.ms.get(by_boat[head].get("racer_no"),0.30)>=0.39:
                 out.append("まくり型")
             return out
-        # 1号艇が敗れる確率: 前半28,241レースで学習したロジスティック回帰。
-        # 後半27,794レース較正: 予測帯と実頻度差は概ね±2pt（0.8超は過大のため表示80%上限）。
+        # 1号艇が敗れる確率: A係数・公式B/K 2026-08-01〜12-14で再較正（帯別加重MAE 1.16pt、表示80%上限）。
         in_lose=None; labels=[]
         if self.il_w and self.il_mu and self.il_sd:
             b1=by_boat[1]
@@ -288,8 +289,8 @@ class Model:
             if in_lose>=0.65: labels.append("荒れる候補")
             if in_lose<=0.25: labels.append("本命・鉄板候補")
             # 万舟枠ラベルはオッズ100倍以上の大穴が確定してから付ける
-        # 6艇1着確率: 艇スコアsoftmax（前半28,241R最尤、後半較正±1pt、0.8帯は過大のため表示80%上限）。
-        # 損益分岐オッズ: Plackett-Luce(γ=0.7)×本体補正1.252。後半検証で帯別誤差±0.3pt程度。
+        # 6艇1着確率: 艇スコアsoftmax（A係数で再較正、帯別加重MAE 0.45pt、表示80%上限）。
+        # 損益分岐オッズ: Plackett-Luce γ・本体補正も再較正（帯別加重MAE 0.30pt）。
         # 穴・大穴は較正誤差が大きいため損益分岐を表示しない。
         extras={"win_prob":None,"are_band":None,"danger":False,"breakeven":None,
                 "ana_cands":[{"t":fmt_t(t),"tags":tags(t)} for t in ana_cand_t],
@@ -1409,11 +1410,11 @@ def render(state,now,archive_date=None):
     def _conf(r):
         v=r.get("confidence")
         return float(v) if isinstance(v,(int,float)) and math.isfinite(v) else 0.0
-    # 自信度%表示: 過去検証の後半27,794レース（2026-05-31〜2026-11-27）で
+    # 自信度%表示: A係数で公式B/K 2026-08-01〜12-14（20,797R）再較正。
     # 自信度帯ごとの実的中率（6点）へ換算したもの。帯中心点の線形補間。
-    # 最上位帯は標本が小さい（1.4以上 n=60）ため55%で頭打ちにし、誇張しない。
-    _CAL=[(0.15,21.7),(0.375,25.6),(0.50,28.3),(0.60,32.1),(0.70,33.3),
-          (0.80,37.1),(0.90,38.2),(1.00,41.3),(1.125,46.5),(1.30,52.5)]
+    # 55%で頭打ちにし、誇張しない。
+    _CAL=[(0.075,26.7),(0.127,27.5),(0.177,30.3),(0.225,33.9),(0.273,37.0),
+          (0.323,40.9),(0.372,42.3),(0.422,45.8),(0.473,46.4),(0.532,53.7)]
     def _conf_pct(c):
         if c<=_CAL[0][0]: return _CAL[0][1]
         for (x0,y0),(x1,y1) in zip(_CAL,_CAL[1:]):

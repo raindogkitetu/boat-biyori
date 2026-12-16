@@ -494,6 +494,8 @@ def fetch_entries(day):
 class WaterNotPublished(Exception):
     pass
 
+WATER_STATS={"notpub":0,"failed":0}
+
 def fetch_water(day, jcds):
     """beforeinfoから場の水面を取得（P0: 公式応答遅延対策）。
     初回はwww・1Rのみ。200だがマーカー不足の時だけ2R/3R・host切替。
@@ -534,6 +536,7 @@ def fetch_water(day, jcds):
             got=parse(raw.decode("utf-8",errors="replace"))
             if best is None or got[0]>best[0]: best=got
             if best[0]>=4: break  # 風+波が取れたら終了
+            if best[0]==0: break  # 値が全て空＝公式未公開。2R目も空なので叩かない
             # 200だがマーカー不足の時だけ次のrno/hostへ進む
         if best is None or best[0]<2:
             # 200でも風速・波高が無い＝水面未公開。取得成功と数えると
@@ -549,6 +552,7 @@ def fetch_water(day, jcds):
         return jcd,{"weather":weather,"wind_speed":wind,"wave_cm":wave,"temp":temp,
                     "water_temp":wtemp,"wind_dir":wind_dir}
     water={}
+    WATER_STATS["notpub"]=0; WATER_STATS["failed"]=0
     jcds=list(jcds)
     _deadline=time.time()+150  # 水面全体で150秒上限、部分取得で返す
     for bi in range(0,len(jcds),2):  # 403対策: 並列2
@@ -563,10 +567,11 @@ def fetch_water(day, jcds):
                 try:
                     k,v=fut.result(); water[k]=v; got+=1
                 except WaterNotPublished:
-                    notpub+=1  # 未公開は場ごとに違う。他場の取得を止めない
+                    notpub+=1; WATER_STATS["notpub"]+=1  # 未公開は場ごとに違う。他場の取得を止めない
                 except BlockedError:
                     raise
                 except Exception as e:
+                    WATER_STATS["failed"]+=1
                     print(f"water jcd={jcd} failed: {e}",file=sys.stderr)
         finally:
             ex.shutdown(wait=True,cancel_futures=True)
@@ -930,6 +935,18 @@ def main():
     def note_success():
         state.pop("blocked_until",None); state["block_backoff_min"]=30
     attempted=False; actual_fetch=False; water_attempted=False
+    def water_confirmed(water):
+        """水面取得結果の扱い。未公開(200・値なし)は公式確認できた扱いにし、
+        fetch_ok=false・警告・updated_at凍結を起こさない。暫定表示は残す。
+        ネットワーク失敗が混ざる回は従来どおり失敗として扱う。"""
+        nonlocal actual_fetch
+        if water:
+            actual_fetch=True; note_success(); state.pop("water_next_try_at",None)
+        elif WATER_STATS["notpub"]>0 and WATER_STATS["failed"]==0:
+            actual_fetch=True; note_success()
+            mins=15 if now.hour*60+now.minute<510 else 10
+            state["water_next_try_at"]=(now+timedelta(minutes=mins)).strftime("%Y-%m-%d %H:%M")
+            log.append(f"水面は公式未公開（{WATER_STATS['notpub']}場）次回確認{mins}分後")
     def any_deadline_passed(races):
         # 締切を過ぎたレースがある状態で再採点すると後出しになるため禁止する
         for r in races or []:
@@ -1023,7 +1040,7 @@ def main():
             if not circuit_open(): attempted=True
             try:
                 water={} if circuit_open() else fetch_water(day,state["venues"])
-                if water: actual_fetch=True; note_success()
+                if not circuit_open(): water_confirmed(water)
             except BlockedError as _be:
                 water={}; note_blocked("水面",_be)
             log.append(diag_line("水面",_d0))
@@ -1105,12 +1122,16 @@ def main():
             log.append("水面は40分以内の取得値を使用（更新時刻は進めない）")
         elif water_attempted:
             log.append("水面は同一実行内で取得済みのため再取得しない")
+        elif (state.get("provisional") and not state.get("water")
+              and state.get("water_next_try_at")
+              and _until("water_next_try_at") and now<_until("water_next_try_at")):
+            log.append(f"水面未公開のため次回確認({state['water_next_try_at']})まで待機")
         else:
             _d0=diag_snapshot(); water_attempted=True
             if not circuit_open(): attempted=True
             try:
                 water={} if circuit_open() else fetch_water(day,state["venues"])
-                if water: actual_fetch=True; note_success()
+                if not circuit_open(): water_confirmed(water)
             except BlockedError as _be:
                 water={}; note_blocked("水面",_be)
             log.append(diag_line("水面",_d0))

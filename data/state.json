@@ -440,7 +440,8 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "odds_try_at": "2026-12-17 06:44"
   },
   {
    "jcd": 18,
@@ -7301,10 +7302,13 @@
  "perf_counted_date": "2026-12-16",
  "updated_at": "2026-12-17 06:04",
  "log": [
-  "水面診断 試行26回 所要254.8秒 失敗[なし]",
+  "水面診断 試行26回 所要248.6秒 失敗[なし]",
   "水面取得 0/13場",
   "払戻取得 0レース",
-  "払戻診断 試行0回 所要0.0秒 失敗[なし]"
+  "払戻診断 試行0回 所要0.0秒 失敗[なし]",
+  "穴・大穴オッズ確認 1レース 穴表示0 大穴表示0 大穴該当なし0 取得失敗1",
+  "穴・大穴オッズ診断 試行1回 所要9.3秒 失敗[なし]",
+  "オッズ取得失敗詳細 odds parse0 jcd=10 r=3 diag={'len': 28174, 'rows18': 0, 'parsed': 0, 'tr': 2, 'sample': ' オッズ（3連単）｜BOAT RACE オフィシャルウェブサイト (window.BOOMR_mq=window.BOOMR_mq||[]).push([\"addVar\",{\"rua.upush\":\"false\",\"rua.cpush\":\"'}"
  ],
  "fetch_ok": false,
  "history": {
@@ -14675,7 +14679,8 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "odds_try_at": "2026-12-17 06:44"
     },
     {
      "jcd": 18,
@@ -25651,7 +25656,7 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-17 06:41",
+ "generated_at": "2026-12-17 06:44",
  "result_cursor": 0,
  "next_try_at": "2026-12-16 22:07",
  "mbrace_backoff_min": 60,

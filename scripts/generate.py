@@ -34,6 +34,9 @@ VENUES = {1:"桐生",2:"戸田",3:"江戸川",4:"平和島",5:"多摩川",6:"浜
 9:"津",10:"三国",11:"びわこ",12:"住之江",13:"尼崎",14:"鳴門",15:"丸亀",16:"児島",
 17:"宮島",18:"徳山",19:"下関",20:"若松",21:"芦屋",22:"福岡",23:"唐津",24:"大村"}
 CLASS_BONUS = {"A1":0.5,"A2":0.25,"B1":0.0,"B2":-0.3}
+# 採点モデルの版。係数を変えたら必ず上げる。前夜プリ生成分が旧版のまま昇格すると
+# conf尺度と自信度%換算表が食い違う（2026-12-17 全部55%事故）ため、版で判定する。
+MODEL_VERSION = "A-20261217"
 TAILWIND_DIR = {"びわこ":"北","江戸川":"南","平和島":"南","浜名湖":"北西","多摩川":"東",
 "芦屋":"北西","鳴門":"北西","津":"南東","三国":"北西","桐生":"南","丸亀":"南西"}
 DIRS = ["北","北東","東","南東","南","南西","西","北西"]
@@ -731,6 +734,7 @@ def snapshot(state):
                          "venues":list(state.get("venues",[])),
                          "water":copy.deepcopy(state.get("water",{})),
                          "updated_at":state.get("updated_at",""),
+                         "model_version":state.get("model_version"),
                          "finalize_tries":prev.get("finalize_tries",0)}
 
 def _atomic_write(path, text):
@@ -940,6 +944,7 @@ def main():
         state["venues"]=nd.get("venues",[]); state["water"]={}
         state.pop("water_updated_at",None)
         state["provisional"]=True; state["entries_cache"]=nd.get("entries",[])
+        state["model_version"]=nd.get("model_version")
         state["entries_complete"]=entries_complete(nd.get("entries",[]))
         state["fetch_ok"]=True; state["updated_at"]=now.strftime("%Y-%m-%d %H:%M")
         log.append(f"前夜プリ生成分を昇格 {len(nd['races'])}レース（水面は後付け）")
@@ -967,6 +972,7 @@ def main():
             try:
                 ent=fetch_entries(tomorrow)
                 state["next_day"]={"date":str(tomorrow),"races":score_entries(model,ent,{}),
+                    "model_version":MODEL_VERSION,
                     "venues":sorted({e['jcd'] for e in ent}),"entries":ent,
                     "complete":entries_complete(ent),
                     "prepared_at":now.strftime("%Y-%m-%d %H:%M")}
@@ -999,7 +1005,7 @@ def main():
             state["races"]=[]; state["venues"]=[]; state["water"]={}
         if entries:
             # 先に水面なしで当日ページを確定・チェックポイント（朝の公開を水面に依存させない）
-            state["date"]=str(day); state["races"]=score_entries(model,entries,{})
+            state["date"]=str(day); state["races"]=score_entries(model,entries,{}); state["model_version"]=MODEL_VERSION
             state["venues"]=sorted({e["jcd"] for e in entries})
             state["water"]={}; state["provisional"]=True; state["entries_cache"]=entries
             state["entries_complete"]=entries_complete(entries)
@@ -1018,9 +1024,22 @@ def main():
                 state["water_updated_at"]=now.strftime("%Y-%m-%d %H:%M")
                 # 水面込みで再採点（締切前のみ・結果未確定の朝想定）
                 if not any(r.get("result") for r in state["races"]):
-                    state["races"]=score_entries(model,entries,water)
+                    state["races"]=score_entries(model,entries,water); state["model_version"]=MODEL_VERSION
                     state["provisional"]=False
             write_checkpoint(state,now)
+    # モデル版不一致の当日分は再採点する（前夜プリ生成が旧係数のまま昇格した場合）。
+    # 結果確定前・締切前のみ。entries_cache が無ければ表示側の旧換算で凌ぐ。
+    if (state.get("date")==str(day) and state.get("races")
+            and state.get("model_version")!=MODEL_VERSION
+            and state.get("entries_cache")
+            and not any(r.get("result") for r in state["races"])
+            and not any_deadline_passed(state["races"])):
+        wmap={int(k):v for k,v in (state.get("water") or {}).items()}
+        state["races"]=score_entries(model,state["entries_cache"],wmap)
+        state["model_version"]=MODEL_VERSION
+        state["provisional"]=not bool(wmap)
+        log.append(f"モデル版不一致のため再採点（{MODEL_VERSION}）")
+        write_checkpoint(state,now)
     # 部分Bファイルのトップアップ: 場/レースが欠けたまま当日固定しない。
     # 結果確定前・12時まで・60分間隔でだけ再取得し、増えた場合のみ再採点する。
     if (state.get("date")==str(day) and state.get("races")
@@ -1036,7 +1055,7 @@ def main():
                     wmap={int(k):v for k,v in (state.get("water") or {}).items()}
                     state["entries_cache"]=ent
                     state["venues"]=sorted({e["jcd"] for e in ent})
-                    state["races"]=score_entries(model,ent,wmap)
+                    state["races"]=score_entries(model,ent,wmap); state["model_version"]=MODEL_VERSION
                     state["provisional"]=not bool(wmap)
                     log.append(f"Bファイルトップアップ {len(ent)}レース")
                 state["entries_complete"]=entries_complete(ent)
@@ -1082,7 +1101,7 @@ def main():
                     and not any(r.get("result") for r in state.get("races",[]))
                     and not any_deadline_passed(state.get("races",[]))):
                 wmap={int(k):v for k,v in state["water"].items()}
-                state["races"]=score_entries(model,state["entries_cache"],wmap)
+                state["races"]=score_entries(model,state["entries_cache"],wmap); state["model_version"]=MODEL_VERSION
                 state["provisional"]=False
                 log.append("水面込みで再採点完了")
     # 穴・大穴の後付け（導入日など当日カードに無い場合）。
@@ -1371,7 +1390,8 @@ def render(state,now,archive_date=None):
         hd=state.get("history",{}).get(archive_date,{})
         state={**state,"date":archive_date,"races":hd.get("races",[]),
                "venues":hd.get("venues",[]),"water":hd.get("water",{}),
-               "updated_at":hd.get("updated_at",state.get("updated_at","")),"fetch_ok":True}
+               "updated_at":hd.get("updated_at",state.get("updated_at","")),"fetch_ok":True,
+               "model_version":hd.get("model_version")}
     p={**_PERF_DEFAULT,**(state.get("performance") or {})}
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}",str(state.get("updated_at",""))):
         state={**state,"updated_at":"2000-01-01 00:00"}
@@ -1419,7 +1439,9 @@ def render(state,now,archive_date=None):
               (0.80,37.1),(0.90,38.2),(1.00,41.3),(1.125,46.5),(1.30,52.5)]
     _CAL_NEW=[(0.075,26.7),(0.127,27.5),(0.177,30.3),(0.225,33.9),(0.273,37.0),
               (0.323,40.9),(0.372,42.3),(0.422,45.8),(0.473,46.4),(0.532,53.7)]
-    _CAL=_CAL_OLD if str(state.get("date",""))<"2026-12-17" else _CAL_NEW
+    # 換算表は採点モデルの版で選ぶ。版刻印が無い旧データは日付で判定する。
+    _mv=state.get("model_version")
+    _CAL=_CAL_NEW if _mv==MODEL_VERSION else _CAL_OLD
     def _conf_pct(c):
         if c<=_CAL[0][0]: return _CAL[0][1]
         for (x0,y0),(x1,y1) in zip(_CAL,_CAL[1:]):

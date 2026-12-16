@@ -2361,7 +2361,7 @@
   "払戻取得 0レース",
   "払戻診断 試行0回 所要0.0秒 失敗[なし]"
  ],
- "fetch_ok": false,
+ "fetch_ok": true,
  "history": {
   "2026-12-12": {
    "races": [
@@ -13382,7 +13382,7 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-16 19:50",
+ "generated_at": "2026-12-16 19:53",
  "result_cursor": 0,
  "next_try_at": "2026-12-16 18:00",
  "mbrace_backoff_min": 60,

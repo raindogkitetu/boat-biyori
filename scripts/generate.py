@@ -257,12 +257,11 @@ class Model:
             ana=next((t for t in ranked[20:40]
                       if t[0]+1 not in base_heads and t not in excl),None)
         if ana is not None: excl=excl|{ana}
-        # 大穴B: 21〜60位で頭5/6号艇の最上位（的中率約0.5%のおまけ提示）
-        oana=next((t for t in ranked[20:60]
-                   if t[0]+1 in (5,6) and t not in excl),None)
-        if oana is None:
-            oana=next((t for t in ranked[60:90]
-                       if t[0]+1 in (5,6) and t not in excl),None)
+        # 大穴: 21〜90位で頭5/6号艇の候補を順位順に保持し、公式3連単オッズ
+        # 100倍以上（万舟級）の最上位だけを表示する（2026-12-16ボス決定）。
+        # オッズ未確認の候補は表示しない（40倍の大穴を出した反省）。
+        oana_cand_t=[t for t in ranked[20:90] if t[0]+1 in (5,6) and t not in excl]
+        oana=oana_cand_t[0] if oana_cand_t else None
         def tags(t):
             if t is None: return []
             out=[]
@@ -289,11 +288,13 @@ class Model:
             in_lose=round(min(0.80,max(0.15,1/(1+math.exp(-z)))),3)
             if in_lose>=0.65: labels.append("荒れる候補")
             if in_lose<=0.25: labels.append("本命・鉄板候補")
-            if oana and in_lose>=0.55: labels.append("万舟枠")
+            # 万舟枠ラベルはオッズ100倍以上の大穴が確定してから付ける
         # 6艇1着確率: 艇スコアsoftmax（前半28,241R最尤、後半較正±1pt、0.8帯は過大のため表示80%上限）。
         # 損益分岐オッズ: Plackett-Luce(γ=0.7)×本体補正1.252。後半検証で帯別誤差±0.3pt程度。
         # 穴・大穴は較正誤差が大きいため損益分岐を表示しない。
-        extras={"win_prob":None,"are_band":None,"danger":False,"breakeven":None}
+        extras={"win_prob":None,"are_band":None,"danger":False,"breakeven":None,
+                "oana_cands":[{"t":fmt_t(t),"tags":tags(t)} for t in oana_cand_t],
+                "oana_odds":None,"oana_odds_at":None}
         if self.wp_a is not None and self.wp_bias:
             zz=[self.wp_a*bs[i]+self.wp_bias[i] for i in range(6)]
             mx=max(zz); ex=[math.exp(v-mx) for v in zz]; tot=sum(ex)
@@ -571,6 +572,60 @@ def _text(h):
     t=re.sub(r"<[^>]+>"," ",h)
     return re.sub(r"\s+"," ",t.translate(FW))
 
+def parse_odds3t(h):
+    """公式3連単オッズ表を {組番:オッズ} へ。表は頭1〜6の6列群×20行で、
+    各群は(2着,3着,オッズ)。2着セルはrowspanで空欄になるため繰り越す。
+    形式が想定と違う場合は空を返し、呼び出し側で未取得扱いにする。"""
+    rows=[]
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>",h,re.S|re.I):
+        cells=[re.sub(r"\s+"," ",_text(c)).strip()
+               for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>",tr,re.S|re.I)]
+        if len(cells)==18: rows.append(cells)
+    heads=None; out={}
+    for cells in rows:
+        if heads is None:
+            cand=[cells[g*3] for g in range(6)]
+            if sorted(cand)==[str(i) for i in range(1,7)]:
+                heads=[int(x) for x in cand]; second=[None]*6; continue
+            continue
+        for g in range(6):
+            b2,b3,od=cells[g*3],cells[g*3+1],cells[g*3+2]
+            if b2 in "123456" and len(b2)==1: second[g]=int(b2)
+            if second[g] is None or b3 not in "123456" or len(b3)!=1: continue
+            combo=f"{heads[g]}-{second[g]}-{b3}"
+            if len({heads[g],second[g],int(b3)})!=3: continue
+            try: out[combo]=float(od.replace(",",""))
+            except ValueError: pass  # '-'等（未発売/欠場）は入れない
+    return out if len(out)>=100 else {}
+
+def fetch_odds(day, targets):
+    """{(jcd,race):{組番:オッズ}} と失敗集合。既存fetch規律どおり
+    並列2・timeout15・再試行なし（403はBlockedErrorでサーキットへ）。"""
+    out={}; failed=set(); blocked=[]
+    def one(item):
+        jcd,race=item
+        raw=fetch(f"https://www.boatrace.jp/owpc/pc/race/odds3t?rno={race}&jcd={jcd:02d}&hd={day:%Y%m%d}",
+                  timeout=15,max_attempts=1)
+        odds=parse_odds3t(raw.decode("utf-8",errors="replace"))
+        if not odds: raise RuntimeError(f"odds parse0 jcd={jcd} r={race}")
+        return item,odds
+    ex=ThreadPoolExecutor(max_workers=2)
+    try:
+        futs={ex.submit(one,item):item for item in targets}
+        for fut in as_completed(futs):
+            item=futs[fut]
+            try:
+                k,v=fut.result(); out[k]=v
+            except BlockedError as e:
+                blocked.append(e); failed.add(item)
+            except Exception as e:
+                failed.add(item)
+                print(f"odds jcd={item[0]} r={item[1]} failed: {e}",file=sys.stderr)
+    finally:
+        ex.shutdown(wait=True,cancel_futures=True)
+    if blocked: raise blocked[0]
+    return out,failed
+
 def fetch_results(day, wanted=()):
     """払戻 {(jcd,race):(combo,payout)}。一覧→個別結果ページの順で堅牢に。"""
     out={}
@@ -769,8 +824,8 @@ def score_entries(model, entries, water):
             continue
         if not math.isfinite(conf): continue
         scored.append({**{k:e[k] for k in ("jcd","venue","race_no","title","deadline")},
-                       "confidence":conf,"tickets":tickets,"ana":ana,"oana":oana,
-                       "ana_tags":ana_tags,"oana_tags":oana_tags,"in_lose":in_lose,"labels":labels,**extras,
+                       "confidence":conf,"tickets":tickets,"ana":ana,"oana":None,
+                       "ana_tags":ana_tags,"oana_tags":[],"in_lose":in_lose,"labels":labels,**extras,
                        "result":None,"payout":None,"hit":None,
                        "ana_hit":None,"oana_hit":None})
     scored.sort(key=lambda x:(-x["confidence"],x["deadline"] or "99:99",x["jcd"],x["race_no"]))
@@ -1004,7 +1059,7 @@ def main():
             return False
         return now < now.replace(hour=hh,minute=mm,second=0,microsecond=0)
     missing_ana=[r for r in state.get("races",[])
-                 if state.get("date")==str(day) and (not r.get("ana") or not r.get("oana") or r.get("in_lose") is None or r.get("win_prob") is None)
+                 if state.get("date")==str(day) and (not r.get("ana") or "oana_cands" not in r or r.get("in_lose") is None or r.get("win_prob") is None)
                  and not r.get("result") and before_deadline(r)]
     _ab=_until("ana_backfill_try_at")
     if missing_ana and (_ab is None or now-_ab>=timedelta(minutes=60)):
@@ -1027,7 +1082,7 @@ def main():
                     r["venue"],w.get("wind_dir"),w.get("wind_speed"),
                     w.get("wave_cm"),e["racers"],exclude=r.get("tickets",[]))
                 if not r.get("ana"): r["ana"],r["ana_tags"]=ana,ana_tags
-                if not r.get("oana"): r["oana"],r["oana_tags"]=oana,oana_tags
+                if "oana_cands" not in r: r["oana_cands"]=extras.get("oana_cands") or []
                 r["in_lose"],r["labels"]=in_lose,labels
                 for _k in ("win_prob","are_band","danger","breakeven"): r[_k]=extras.get(_k)
                 filled+=1
@@ -1079,6 +1134,80 @@ def main():
                 n+=1
         return n
     apply_results(state.get("races",[]),results)
+    # 大穴オッズ確認: 締切3時間前〜締切前の未確定レースだけ公式オッズを見て、
+    # 候補（21〜90位・頭5/6）から100倍以上の最上位を表示する。候補が無い/
+    # 取得失敗のレースは大穴なし（未取得）で正直に出す。確認済み（100倍以上）
+    # の大穴は再取得失敗でも保持する。1回最大12レース・45分間隔で再確認。
+    if state.get("date")==str(day):
+        def _mins_to(r):
+            try:
+                hh,mm=map(int,str(r.get("deadline")).split(":"))
+            except Exception:
+                return None
+            return (now.replace(hour=hh,minute=mm,second=0,microsecond=0)-now).total_seconds()/60
+        def _checked_at(r):
+            try:
+                return datetime.strptime(str(r.get("oana_odds_at")),"%Y-%m-%d %H:%M").replace(tzinfo=JST)
+            except Exception:
+                return None
+        def _verified(r):
+            return bool(r.get("oana")) and isinstance(r.get("oana_odds"),(int,float)) and r["oana_odds"]>=100
+        odds_targets=[]
+        for r in state.get("races",[]):
+            if r.get("result") or not before_deadline(r): continue
+            mt=_mins_to(r)
+            if mt is None or mt>180:
+                if not _verified(r):  # 窓外の未確認大穴（旧基準）は表示しない
+                    r["oana"]=None; r["oana_tags"]=[]
+                    r["labels"]=[x for x in r.get("labels") or [] if x!="万舟枠"]
+                continue
+            ca=_checked_at(r)
+            if ca and now-ca<timedelta(minutes=45): continue
+            odds_targets.append(r)
+        odds_targets.sort(key=lambda r:r.get("deadline") or "99:99")
+        odds_targets=odds_targets[:12]
+        if odds_targets and not circuit_open() and not (_until('odds_blocked_until') and now<_until('odds_blocked_until')):
+            attempted=True; _d0=diag_snapshot()
+            try:
+                odds_map,odds_failed=fetch_odds(
+                    day,[(r["jcd"],r["race_no"]) for r in odds_targets])
+                if odds_map: actual_fetch=True; note_success()
+            except BlockedError as _be:
+                odds_map={}; odds_failed={(r["jcd"],r["race_no"]) for r in odds_targets}
+                # オッズ専用遮断: 水面・払戻の取得まで止めない
+                state["odds_blocked_until"]=(now+timedelta(minutes=60)).strftime("%Y-%m-%d %H:%M")
+                log.append("403/429遮断(大穴オッズ) 60分間オッズ取得を停止し大穴は未取得扱い")
+            shown=none_qual=failed_n=0
+            for r in odds_targets:
+                odds=odds_map.get((r["jcd"],r["race_no"]))
+                if odds is None:
+                    failed_n+=1
+                    if not _verified(r):
+                        r["oana"]=None; r["oana_tags"]=[]; r["oana_odds"]=None
+                        r["labels"]=[x for x in r.get("labels") or [] if x!="万舟枠"]
+                    continue
+                pick=None
+                for c in r.get("oana_cands") or []:
+                    od=odds.get(c.get("t"))
+                    if isinstance(od,(int,float)) and od>=100:
+                        pick=(c,od); break
+                if pick is None and not (r.get("oana_cands")) and r.get("oana"):
+                    od=odds.get(r["oana"])  # 候補欠落の旧レースは現行大穴だけ判定
+                    if isinstance(od,(int,float)) and od>=100:
+                        pick=({"t":r["oana"],"tags":r.get("oana_tags") or []},od)
+                r["oana_odds_at"]=now.strftime("%Y-%m-%d %H:%M")
+                if pick:
+                    r["oana"],r["oana_tags"]=pick[0]["t"],pick[0].get("tags") or []
+                    r["oana_odds"]=pick[1]; shown+=1
+                    labels=[x for x in r.get("labels") or [] if x!="万舟枠"]
+                    if isinstance(r.get("in_lose"),(int,float)) and r["in_lose"]>=0.55:
+                        labels.append("万舟枠")
+                    r["labels"]=labels
+                else:
+                    r["oana"]=None; r["oana_tags"]=[]; r["oana_odds"]=None; none_qual+=1
+                    r["labels"]=[x for x in r.get("labels") or [] if x!="万舟枠"]
+            log.append(f"大穴オッズ確認 {len(odds_targets)}レース 表示{shown} 該当なし{none_qual} 取得失敗{failed_n}")
+            log.append(diag_line("大穴オッズ",_d0))
     # 実績はレース単位台帳で確定分から加算（全確定待ちで永久欠落させない）
     races=state.get("races",[])
     if state.get("date")==str(day) and races:
@@ -1172,7 +1301,8 @@ def render(state,now,archive_date=None):
         return (f"{label} 仮想記録{n}レース 的中{h}（{100*h/n:.1f}%）"
                 f"払戻¥{p.get(key+'_payout',0):,}（1点×100円換算）")
     ana_note=(f"🎯穴・💥大穴は買い目6点とは別のおまけ提示です。"
-              f"過去検証の的中率は穴約2.5%・大穴約0.5%で、回収率は100%未満です。"
+              f"大穴は公式オッズ100倍以上（万舟級）のものだけ表示します（締切3時間前から確認、該当なし・未取得のレースは表示しません）。"
+              f"過去検証の的中率は穴約2.5%・大穴（旧基準）約0.5%で、回収率は100%未満です。"
               f"{ana_stat('ana','穴')}／{ana_stat('oana','大穴')}。")
     water=state.get("water",{})
     venue_rows=""
@@ -1255,7 +1385,9 @@ def render(state,now,archive_date=None):
             if r.get("ana"):
                 ana_row+=f"<span class='ana'>🎯 穴 {html.escape(str(r['ana']))}</span>{tag_spans(r.get('ana_tags'))}"
             if r.get("oana"):
-                ana_row+=f"<span class='oana'>💥 大穴 {html.escape(str(r['oana']))}</span>{tag_spans(r.get('oana_tags'))}"
+                _od=r.get("oana_odds")
+                _od_txt=f" ×{_od:.0f}倍" if isinstance(_od,(int,float)) else ""
+                ana_row+=f"<span class='oana'>💥 大穴 {html.escape(str(r['oana']))}{_od_txt}</span>{tag_spans(r.get('oana_tags'))}"
             ana_row+="</div>"
         ana_banner=""
         if r.get("ana_hit"):
@@ -1384,8 +1516,10 @@ body{{font-size:14px}} .hero h1{{font-size:23px}} .stat b{{font-size:19px}}
 標本の小さい最上位帯は55%で頭打ちにしています。あくまで過去の割合で、
 個々のレースの的中を保証するものではありません。過去約5.6万レースの後半検証で自信度上位25%は
 的中率約37.9%・回収率約75.8%（100%未満）。🎯穴は順位7〜20位で頭が土台と違う最上位1点
-（過去検証 的中率約2.5%・平均払戻約2,610円）、💥大穴は21〜60位で頭5/6号艇の最上位1点
-（的中率約0.5%・平均払戻約21,981円）。どちらも回収率は100%未満のおまけ提示で、
+（過去検証 的中率約2.5%・平均払戻約2,610円）、💥大穴は21〜90位で頭5/6号艇の候補から、公式3連単オッズ100倍以上（万舟級）の
+最上位1点だけを表示します（2026-12-16から。締切3時間前〜締切前に確認し、該当なし・
+オッズ未取得のレースでは表示しません。旧基準21〜60位の過去検証は的中率約0.5%・
+平均払戻約21,981円）。どちらも回収率は100%未満のおまけ提示で、
 実績は本体6点と混ぜず別枠の仮想記録にしています。
 取得できない項目は「未取得」と表示し推測しません。</p></details>
 <p><small>免責: 無料・個人利用のお試し公開です。ノンクレームでお願いします。的中・利益は保証しません。

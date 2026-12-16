@@ -1077,9 +1077,15 @@ def main():
         state["water"]=_valid
         if not _valid:
             state.pop("water_updated_at",None)
-            if state.get("date")==str(day) and state.get("entries_cache"):
+            if state.get("date")==str(day):
                 state["provisional"]=True
         log.append(f"空の水面データを除去 {len(_w)-len(_valid)}場")
+    if (state.get("date")==str(day) and state.get("venues") and state.get("races")
+            and not state.get("water") and not state.get("provisional")
+            and now.hour*60+now.minute<=570
+            and not any(r.get("result") for r in state["races"])):
+        state["provisional"]=True
+        log.append("水面未取得のため暫定表示に戻す")
     water_ok=0
     if state.get("venues"):
         # 負荷軽減: 水面は40分以内の取得値があれば再取得しない
@@ -1111,14 +1117,25 @@ def main():
             log.append(f"水面取得 {len(water)}/{len(state['venues'])}場")
             # 昇格直後（水面なし採点）は、水面が取れた最初の回に再採点する。
             # ただし結果確定後・昼以降の再採点は買い目が変わるためしない（09:30まで）。
-            if (water and state.get("provisional") and state.get("entries_cache")
+            if (water and state.get("provisional")
                     and now.hour*60+now.minute<=570
                     and not any(r.get("result") for r in state.get("races",[]))
                     and not any_deadline_passed(state.get("races",[]))):
-                wmap={int(k):v for k,v in state["water"].items()}
-                state["races"]=score_entries(model,state["entries_cache"],wmap); state["model_version"]=MODEL_VERSION
-                state["provisional"]=False
-                log.append("水面込みで再採点完了")
+                # entries_cacheが消えていてもBファイルを取り直して再採点する
+                _ent=state.get("entries_cache") or []
+                if not _ent and not mbrace_open():
+                    try:
+                        _ent=fetch_entries(day); actual_fetch=True
+                        state["entries_cache"]=_ent
+                    except BlockedError:
+                        note_mbrace_blocked("水面再採点")
+                    except Exception as e:
+                        log.append(f"水面再採点用Bファイル取得失敗: {type(e).__name__}")
+                if _ent:
+                    wmap={int(k):v for k,v in state["water"].items()}
+                    state["races"]=score_entries(model,_ent,wmap); state["model_version"]=MODEL_VERSION
+                    state["provisional"]=False
+                    log.append("水面込みで再採点完了")
     # 穴・大穴の後付け（導入日など当日カードに無い場合）。
     # 結果確定後・締切後のレースには付けない（後出しで仮想記録を盛らないため）。
     def before_deadline(r):

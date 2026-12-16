@@ -491,6 +491,9 @@ def fetch_entries(day):
         raise RuntimeError(f"Bファイル解析0件 {diag} 先頭20行: {head}")
     return entries
 
+class WaterNotPublished(Exception):
+    pass
+
 def fetch_water(day, jcds):
     """beforeinfoから場の水面を取得（P0: 公式応答遅延対策）。
     初回はwww・1Rのみ。200だがマーカー不足の時だけ2R/3R・host切替。
@@ -535,7 +538,7 @@ def fetch_water(day, jcds):
         if best is None or best[0]<2:
             # 200でも風速・波高が無い＝水面未公開。取得成功と数えると
             # provisionalが誤って解除され再取得も止まる（2026-12-17朝に実測）。
-            raise RuntimeError(f"water not published jcd={jcd} score={best[0] if best else None}")
+            raise WaterNotPublished(f"jcd={jcd} score={best[0] if best else None}")
         _,h,wind,wave,temp,wtemp,wind_dir=best
         m=re.search(r"天候\s*[:：]?\s*(晴|曇り|曇|雨|雪)",h) or re.search(r"(晴|曇り|曇|雨|雪)",h)
         weather=m.group(1) if m else None
@@ -551,7 +554,7 @@ def fetch_water(day, jcds):
     for bi in range(0,len(jcds),2):  # 403対策: 並列2
         if bi>0 and time.time()>_deadline:
             _diag_fail("water_deadline_abort"); break
-        batch=jcds[bi:bi+2]; got=0
+        batch=jcds[bi:bi+2]; got=0; notpub=0
         ex=ThreadPoolExecutor(max_workers=2)
         try:
             futs={ex.submit(one,jcd):jcd for jcd in batch}
@@ -559,13 +562,15 @@ def fetch_water(day, jcds):
                 jcd=futs[fut]
                 try:
                     k,v=fut.result(); water[k]=v; got+=1
+                except WaterNotPublished:
+                    notpub+=1  # 未公開は場ごとに違う。他場の取得を止めない
                 except BlockedError:
                     raise
                 except Exception as e:
                     print(f"water jcd={jcd} failed: {e}",file=sys.stderr)
         finally:
             ex.shutdown(wait=True,cancel_futures=True)
-        if bi==0 and got==0 and len(jcds)>len(batch):
+        if bi==0 and got==0 and notpub==0 and len(jcds)>len(batch):
             _diag_fail("water_batch_abort")
             print("water first batch all failed; abort remaining",file=sys.stderr)
             break

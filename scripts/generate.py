@@ -1513,6 +1513,17 @@ def render(state,now,archive_date=None):
         "if(daytime&&age>30){var d=document.createElement('p');d.className='warn';"
         "d.textContent='⚠️ 自動更新が止まっている可能性があります（最終更新 '+Math.floor(age)+'分前）。表示は古い場合があります。';"
         "document.querySelector('.wrap').prepend(d);}})();</script>")
+    # 時刻表示の分離: 水面40分再利用の回はupdated_at（実取得時刻）が凍結し、
+    # 生成自体は15分ごとに進んでいても古く見える。生成時刻と水面取得時刻を
+    # 分けて出し、どちらが古いか閲覧者に分かるようにする。
+    if archive_date:
+        _time_pills=f"<span class=\"pill\">更新: {state['updated_at']} JST</span>"
+    else:
+        _gen=state.get("generated_at") or state["updated_at"]
+        _time_pills=f"<span class=\"pill\">生成: {_gen} JST</span>"
+        _wu=state.get("water_updated_at")
+        if _wu:
+            _time_pills+=f"<span class=\"pill\">水面取得: {_wu} JST</span>"
     return f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ボート日和（お試し公開中）</title>
@@ -1585,7 +1596,7 @@ body{{font-size:14px}} .hero h1{{font-size:23px}} .stat b{{font-size:19px}}
 <div class="hero"><div class="inner">
 <h1>ボート日和 <span class="badge">お試し公開中</span></h1>
 <p>全国の開催場の水面コンディションと、その日の自信度上位レースをまとめた個人用の道具です。自分用に作ったものを、無料でお試し公開しています。</p>
-<span class="pill">{'アーカイブ '+archive_date if archive_date else '本日の開催 '+str(len(state.get('venues',[])))+'場'}</span><span class="pill">更新: {state['updated_at']} JST</span><span class="pill">6時〜22時に15分ごとに自動更新</span>
+<span class="pill">{'アーカイブ '+archive_date if archive_date else '本日の開催 '+str(len(state.get('venues',[])))+'場'}</span>{_time_pills}<span class="pill">6時〜22時に15分ごとに自動更新</span>
 </div></div>
 <div class="wrap">
 {'' if state.get('fetch_ok',True) else '<p class="warn">⚠️ 公式データを取得できていないため、表示は前回取得時点のものです。</p>'}

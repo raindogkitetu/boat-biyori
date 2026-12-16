@@ -1208,11 +1208,12 @@ def main():
         odds_targets.sort(key=lambda r:r.get("deadline") or "99:99")
         odds_targets=odds_targets[:12]
         if odds_targets and not circuit_open() and not (_until('odds_blocked_until') and now<_until('odds_blocked_until')):
-            attempted=True; _d0=diag_snapshot()
+            # オッズは補助表示。attempted/actual_fetch/note_successに触らず、
+            # 失敗してもfetch_ok・updated_at・水面/払戻の遮断に波及させない。
+            _d0=diag_snapshot()
             try:
                 odds_map,odds_failed=fetch_odds(
                     day,[(r["jcd"],r["race_no"]) for r in odds_targets])
-                if odds_map: actual_fetch=True; note_success()
             except BlockedError as _be:
                 odds_map={}; odds_failed={(r["jcd"],r["race_no"]) for r in odds_targets}
                 # オッズ専用遮断: 水面・払戻の取得まで止めない
@@ -1259,6 +1260,8 @@ def main():
             log.append(diag_line("穴・大穴オッズ",_d0))
             if failed_n and ODDS_DIAG.get("err"):
                 log.append("オッズ取得失敗詳細 "+str(ODDS_DIAG["err"])[:300])
+            with _BLOCKED_LOCK:
+                _BLOCKED_HOSTS.discard("www.boatrace.jp")
     # 実績はレース単位台帳で確定分から加算（全確定待ちで永久欠落させない）
     races=state.get("races",[])
     if state.get("date")==str(day) and races:

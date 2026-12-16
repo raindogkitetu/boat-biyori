@@ -29,15 +29,15 @@
    "weather": "曇り",
    "wind_speed": 1.0,
    "wave_cm": 2.0,
-   "temp": 7.0,
+   "temp": 8.0,
    "water_temp": 13.0,
    "wind_dir": "北東"
   },
   "6": {
    "weather": "晴",
-   "wind_speed": 3.0,
-   "wave_cm": 2.0,
-   "temp": 12.0,
+   "wind_speed": 1.0,
+   "wave_cm": 1.0,
+   "temp": 13.0,
    "water_temp": 18.0,
    "wind_dir": "北"
   },
@@ -52,7 +52,7 @@
   "11": {
    "weather": "曇り",
    "wind_speed": 0.0,
-   "wave_cm": 3.0,
+   "wave_cm": 1.0,
    "temp": 9.0,
    "water_temp": 12.0,
    "wind_dir": null
@@ -66,18 +66,18 @@
    "wind_dir": "北東"
   },
   "12": {
-   "weather": "曇り",
-   "wind_speed": 0.0,
+   "weather": "晴",
+   "wind_speed": 2.0,
    "wave_cm": 1.0,
    "temp": 12.0,
    "water_temp": 12.0,
-   "wind_dir": null
+   "wind_dir": "北"
   },
   "13": {
-   "weather": "曇り",
-   "wind_speed": 3.0,
+   "weather": "晴",
+   "wind_speed": 2.0,
    "wave_cm": 0.0,
-   "temp": 13.3,
+   "temp": 14.0,
    "water_temp": 11.7,
    "wind_dir": "北東"
   },
@@ -91,19 +91,19 @@
   },
   "15": {
    "weather": "曇り",
-   "wind_speed": 2.0,
-   "wave_cm": 2.0,
+   "wind_speed": 1.0,
+   "wave_cm": 1.0,
    "temp": 12.0,
    "water_temp": 16.0,
-   "wind_dir": "北"
+   "wind_dir": "北東"
   },
   "17": {
    "weather": "曇り",
-   "wind_speed": 3.0,
-   "wave_cm": 3.0,
+   "wind_speed": 2.0,
+   "wave_cm": 2.0,
    "temp": 11.0,
    "water_temp": 15.0,
-   "wind_dir": "北東"
+   "wind_dir": "北"
   },
   "18": {
    "weather": "曇り",
@@ -122,12 +122,12 @@
    "wind_dir": "東"
   },
   "24": {
-   "weather": "曇り",
+   "weather": "雨",
    "wind_speed": 2.0,
    "wave_cm": 1.0,
-   "temp": 14.0,
+   "temp": 13.0,
    "water_temp": 17.0,
-   "wind_dir": "北"
+   "wind_dir": "東"
   }
  },
  "races": [
@@ -2019,12 +2019,12 @@
   "oana_payout": 25630
  },
  "perf_counted_date": "2026-12-15",
- "updated_at": "2026-12-16 15:33",
+ "updated_at": "2026-12-16 15:48",
  "log": [
-  "水面は40分以内の取得値を使用（更新時刻は進めない）",
-  "払戻取得 1レース",
-  "払戻診断 試行2回 所要16.8秒 失敗[なし]",
-  "実績台帳更新 1レース"
+  "水面診断 試行14回 所要147.6秒 失敗[なし]",
+  "水面取得 14/14場",
+  "払戻取得 0レース",
+  "払戻診断 試行0回 所要0.0秒 失敗[なし]"
  ],
  "fetch_ok": true,
  "history": {
@@ -8536,15 +8536,15 @@
      "weather": "曇り",
      "wind_speed": 1.0,
      "wave_cm": 2.0,
-     "temp": 7.0,
+     "temp": 8.0,
      "water_temp": 13.0,
      "wind_dir": "北東"
     },
     "6": {
      "weather": "晴",
-     "wind_speed": 3.0,
-     "wave_cm": 2.0,
-     "temp": 12.0,
+     "wind_speed": 1.0,
+     "wave_cm": 1.0,
+     "temp": 13.0,
      "water_temp": 18.0,
      "wind_dir": "北"
     },
@@ -8559,7 +8559,7 @@
     "11": {
      "weather": "曇り",
      "wind_speed": 0.0,
-     "wave_cm": 3.0,
+     "wave_cm": 1.0,
      "temp": 9.0,
      "water_temp": 12.0,
      "wind_dir": null
@@ -8573,18 +8573,18 @@
      "wind_dir": "北東"
     },
     "12": {
-     "weather": "曇り",
-     "wind_speed": 0.0,
+     "weather": "晴",
+     "wind_speed": 2.0,
      "wave_cm": 1.0,
      "temp": 12.0,
      "water_temp": 12.0,
-     "wind_dir": null
+     "wind_dir": "北"
     },
     "13": {
-     "weather": "曇り",
-     "wind_speed": 3.0,
+     "weather": "晴",
+     "wind_speed": 2.0,
      "wave_cm": 0.0,
-     "temp": 13.3,
+     "temp": 14.0,
      "water_temp": 11.7,
      "wind_dir": "北東"
     },
@@ -8598,19 +8598,19 @@
     },
     "15": {
      "weather": "曇り",
-     "wind_speed": 2.0,
-     "wave_cm": 2.0,
+     "wind_speed": 1.0,
+     "wave_cm": 1.0,
      "temp": 12.0,
      "water_temp": 16.0,
-     "wind_dir": "北"
+     "wind_dir": "北東"
     },
     "17": {
      "weather": "曇り",
-     "wind_speed": 3.0,
-     "wave_cm": 3.0,
+     "wind_speed": 2.0,
+     "wave_cm": 2.0,
      "temp": 11.0,
      "water_temp": 15.0,
-     "wind_dir": "北東"
+     "wind_dir": "北"
     },
     "18": {
      "weather": "曇り",
@@ -8629,15 +8629,15 @@
      "wind_dir": "東"
     },
     "24": {
-     "weather": "曇り",
+     "weather": "雨",
      "wind_speed": 2.0,
      "wave_cm": 1.0,
-     "temp": 14.0,
+     "temp": 13.0,
      "water_temp": 17.0,
-     "wind_dir": "北"
+     "wind_dir": "東"
     }
    },
-   "updated_at": "2026-12-16 15:33",
+   "updated_at": "2026-12-16 15:48",
    "finalize_tries": 0
   }
  },
@@ -11290,12 +11290,12 @@
    "oana_payout": 0
   }
  },
- "generated_at": "2026-12-16 15:33",
+ "generated_at": "2026-12-16 15:48",
  "result_cursor": 0,
  "next_try_at": "2026-12-15 22:07",
  "mbrace_backoff_min": 60,
  "provisional": false,
  "entries_complete": true,
- "water_updated_at": "2026-12-16 15:03",
+ "water_updated_at": "2026-12-16 15:48",
  "ana_backfill_try_at": "2026-12-16 10:06"
 }

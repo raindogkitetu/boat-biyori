@@ -1302,6 +1302,10 @@ def main():
     fetched=bool(promoted or actual_fetch)
     if attempted or promoted:
         state["fetch_ok"]=fetched
+    elif not circuit_open():
+        # 取得不要な回（水面キャッシュ有効・払戻対象なし）は正常。
+        # 補助表示（オッズ）起因のfetch_ok=falseを張り付かせない。
+        state["fetch_ok"]=True
     if fetched:
         state["updated_at"]=now.strftime("%Y-%m-%d %H:%M")
     # entries_cacheは不完全な間トップアップ/後付けに要るので残す

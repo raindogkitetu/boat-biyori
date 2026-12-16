@@ -599,7 +599,7 @@
    "hit": null,
    "ana_hit": null,
    "oana_hit": null,
-   "odds_try_at": "2026-12-17 07:03"
+   "odds_try_at": "2026-12-17 07:06"
   },
   {
    "jcd": 10,
@@ -7301,9 +7301,10 @@
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-16",
- "updated_at": "2026-12-17 06:04",
+ "updated_at": "2026-12-17 07:06",
  "log": [
-  "水面診断 試行26回 所要252.7秒 失敗[なし]",
+  "水面は公式未公開（13場）次回確認15分後",
+  "水面診断 試行13回 所要131.3秒 失敗[なし]",
   "水面取得 0/13場",
   "払戻取得 0レース",
   "払戻診断 試行0回 所要0.0秒 失敗[なし]",
@@ -7311,7 +7312,7 @@
   "穴・大穴オッズ診断 試行1回 所要10.3秒 失敗[なし]",
   "オッズ取得失敗詳細 odds parse0 jcd=18 r=4 diag={'len': 44439, 'rows18': 21, 'parsed': 13, 'tr': 23, 'sample': ['1', '岡崎 恭裕', '2', '上平 真二', '3', '内田 壮']}"
  ],
- "fetch_ok": false,
+ "fetch_ok": true,
  "history": {
   "2026-12-12": {
    "races": [
@@ -14839,7 +14840,7 @@
      "hit": null,
      "ana_hit": null,
      "oana_hit": null,
-     "odds_try_at": "2026-12-17 07:03"
+     "odds_try_at": "2026-12-17 07:06"
     },
     {
      "jcd": 10,
@@ -21537,7 +21538,7 @@
     24
    ],
    "water": {},
-   "updated_at": "2026-12-17 06:04",
+   "updated_at": "2026-12-17 07:06",
    "model_version": "A-20261217",
    "provisional": true,
    "finalize_tries": 0
@@ -25658,12 +25659,13 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-17 07:03",
+ "generated_at": "2026-12-17 07:06",
  "result_cursor": 0,
  "next_try_at": "2026-12-16 22:07",
  "mbrace_backoff_min": 60,
  "provisional": true,
  "entries_complete": true,
  "ana_backfill_try_at": "2026-12-16 18:24",
- "model_version": "A-20261217"
+ "model_version": "A-20261217",
+ "water_next_try_at": "2026-12-17 07:21"
 }

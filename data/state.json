@@ -15,112 +15,7 @@
   22,
   24
  ],
- "water": {
-  "5": {
-   "weather": null,
-   "wind_speed": null,
-   "wave_cm": null,
-   "temp": null,
-   "water_temp": null,
-   "wind_dir": null
-  },
-  "3": {
-   "weather": null,
-   "wind_speed": null,
-   "wave_cm": null,
-   "temp": null,
-   "water_temp": null,
-   "wind_dir": null
-  },
-  "6": {
-   "weather": null,
-   "wind_speed": null,
-   "wave_cm": null,
-   "temp": null,
-   "water_temp": null,
-   "wind_dir": null
-  },
-  "7": {
-   "weather": null,
-   "wind_speed": null,
-   "wave_cm": null,
-   "temp": null,
-   "water_temp": null,
-   "wind_dir": null
-  },
-  "8": {
-   "weather": null,
-   "wind_speed": null,
-   "wave_cm": null,
-   "temp": null,
-   "water_temp": null,
-   "wind_dir": null
-  },
-  "10": {
-   "weather": "晴",
-   "wind_speed": null,
-   "wave_cm": null,
-   "temp": null,
-   "water_temp": null,
-   "wind_dir": null
-  },
-  "14": {
-   "weather": null,
-   "wind_speed": null,
-   "wave_cm": null,
-   "temp": null,
-   "water_temp": null,
-   "wind_dir": null
-  },
-  "13": {
-   "weather": null,
-   "wind_speed": null,
-   "wave_cm": null,
-   "temp": null,
-   "water_temp": null,
-   "wind_dir": null
-  },
-  "15": {
-   "weather": null,
-   "wind_speed": null,
-   "wave_cm": null,
-   "temp": null,
-   "water_temp": null,
-   "wind_dir": null
-  },
-  "17": {
-   "weather": null,
-   "wind_speed": null,
-   "wave_cm": null,
-   "temp": null,
-   "water_temp": null,
-   "wind_dir": null
-  },
-  "18": {
-   "weather": null,
-   "wind_speed": null,
-   "wave_cm": null,
-   "temp": null,
-   "water_temp": null,
-   "wind_dir": null
-  },
-  "22": {
-   "weather": null,
-   "wind_speed": null,
-   "wave_cm": null,
-   "temp": null,
-   "water_temp": null,
-   "wind_dir": null
-  },
-  "24": {
-   "weather": null,
-   "wind_speed": null,
-   "wave_cm": null,
-   "temp": null,
-   "water_temp": null,
-   "wind_dir": null
-  }
- },
+ "water": {},
  "races": [
   {
    "jcd": 10,
@@ -7405,13 +7300,13 @@
  "perf_counted_date": "2026-12-16",
  "updated_at": "2026-12-17 06:04",
  "log": [
-  "水面診断 試行26回 所要250.0秒 失敗[なし]",
-  "水面取得 13/13場",
-  "水面込みで再採点完了",
+  "空の水面データを除去 13場",
+  "水面診断 試行4回 所要40.4秒 失敗[water_batch_abortx1]",
+  "水面取得 0/13場",
   "払戻取得 0レース",
   "払戻診断 試行0回 所要0.0秒 失敗[なし]"
  ],
- "fetch_ok": true,
+ "fetch_ok": false,
  "history": {
   "2026-12-12": {
    "races": [
@@ -21633,114 +21528,10 @@
     22,
     24
    ],
-   "water": {
-    "5": {
-     "weather": null,
-     "wind_speed": null,
-     "wave_cm": null,
-     "temp": null,
-     "water_temp": null,
-     "wind_dir": null
-    },
-    "3": {
-     "weather": null,
-     "wind_speed": null,
-     "wave_cm": null,
-     "temp": null,
-     "water_temp": null,
-     "wind_dir": null
-    },
-    "6": {
-     "weather": null,
-     "wind_speed": null,
-     "wave_cm": null,
-     "temp": null,
-     "water_temp": null,
-     "wind_dir": null
-    },
-    "7": {
-     "weather": null,
-     "wind_speed": null,
-     "wave_cm": null,
-     "temp": null,
-     "water_temp": null,
-     "wind_dir": null
-    },
-    "8": {
-     "weather": null,
-     "wind_speed": null,
-     "wave_cm": null,
-     "temp": null,
-     "water_temp": null,
-     "wind_dir": null
-    },
-    "10": {
-     "weather": "晴",
-     "wind_speed": null,
-     "wave_cm": null,
-     "temp": null,
-     "water_temp": null,
-     "wind_dir": null
-    },
-    "14": {
-     "weather": null,
-     "wind_speed": null,
-     "wave_cm": null,
-     "temp": null,
-     "water_temp": null,
-     "wind_dir": null
-    },
-    "13": {
-     "weather": null,
-     "wind_speed": null,
-     "wave_cm": null,
-     "temp": null,
-     "water_temp": null,
-     "wind_dir": null
-    },
-    "15": {
-     "weather": null,
-     "wind_speed": null,
-     "wave_cm": null,
-     "temp": null,
-     "water_temp": null,
-     "wind_dir": null
-    },
-    "17": {
-     "weather": null,
-     "wind_speed": null,
-     "wave_cm": null,
-     "temp": null,
-     "water_temp": null,
-     "wind_dir": null
-    },
-    "18": {
-     "weather": null,
-     "wind_speed": null,
-     "wave_cm": null,
-     "temp": null,
-     "water_temp": null,
-     "wind_dir": null
-    },
-    "22": {
-     "weather": null,
-     "wind_speed": null,
-     "wave_cm": null,
-     "temp": null,
-     "water_temp": null,
-     "wind_dir": null
-    },
-    "24": {
-     "weather": null,
-     "wind_speed": null,
-     "wave_cm": null,
-     "temp": null,
-     "water_temp": null,
-     "wind_dir": null
-    }
-   },
+   "water": {},
    "updated_at": "2026-12-17 06:04",
    "model_version": "A-20261217",
+   "provisional": false,
    "finalize_tries": 0
   }
  },
@@ -25859,13 +25650,12 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-17 06:04",
+ "generated_at": "2026-12-17 06:09",
  "result_cursor": 0,
  "next_try_at": "2026-12-16 22:07",
  "mbrace_backoff_min": 60,
  "provisional": false,
  "entries_complete": true,
  "ana_backfill_try_at": "2026-12-16 18:24",
- "model_version": "A-20261217",
- "water_updated_at": "2026-12-17 06:04"
+ "model_version": "A-20261217"
 }

@@ -196,6 +196,12 @@ class Model:
                 return [float(x) for x in v]
             return None
         self.il_w=_nums("weights",9); self.il_mu=_nums("mu",8); self.il_sd=_nums("sd",8)
+        wp=params.get("win_prob") or {}
+        self.wp_a=wp.get("a") if isinstance(wp,dict) and isinstance(wp.get("a"),(int,float)) else None
+        _b=wp.get("bias") if isinstance(wp,dict) else None
+        self.wp_bias=[float(x) for x in _b] if isinstance(_b,list) and len(_b)==6 and all(isinstance(x,(int,float)) for x in _b) else None
+        self.wp_gamma=float(wp.get("gamma") or 0.7) if isinstance(wp,dict) else 0.7
+        self.wp_scale=float(wp.get("main_scale") or 1.0) if isinstance(wp,dict) else 1.0
         rates = sorted(self.vir.items(), key=lambda kv: kv[1])
         self.in_weak = {v for v,_ in rates[:8]}
         self.in_strong = {v for v,_ in rates[-8:]}
@@ -284,9 +290,28 @@ class Model:
             if in_lose>=0.65: labels.append("荒れる候補")
             if in_lose<=0.25: labels.append("本命・鉄板候補")
             if oana and in_lose>=0.55: labels.append("万舟枠")
+        # 6艇1着確率: 艇スコアsoftmax（前半28,241R最尤、後半較正±1pt、0.8帯は過大のため表示80%上限）。
+        # 損益分岐オッズ: Plackett-Luce(γ=0.7)×本体補正1.252。後半検証で帯別誤差±0.3pt程度。
+        # 穴・大穴は較正誤差が大きいため損益分岐を表示しない。
+        extras={"win_prob":None,"are_band":None,"danger":False,"breakeven":None}
+        if self.wp_a is not None and self.wp_bias:
+            zz=[self.wp_a*bs[i]+self.wp_bias[i] for i in range(6)]
+            mx=max(zz); ex=[math.exp(v-mx) for v in zz]; tot=sum(ex)
+            wp=[v/tot for v in ex]
+            extras["win_prob"]=[round(min(0.80,v),3) for v in wp]
+            if in_lose is not None:
+                extras["are_band"]=("☀️イン鉄板" if in_lose<0.25 else "🌤イン有利" if in_lose<0.40
+                    else "🌦イン不安" if in_lose<0.55 else "🌧イン飛び警戒" if in_lose<0.65 else "⛈イン総崩れ級")
+            # 危険な本命: A1級1号艇なのに1着確率45%未満（後半n=262、勝率57.6% vs A1全体70.5%、万舟22.1%）
+            extras["danger"]=bool(by_boat[1].get("cls")=="A1" and wp[0]<0.45)
+            q=[v**self.wp_gamma for v in wp]; qs=sum(q); be=[]
+            for t in six:
+                pr=q[t[0]]/qs*q[t[1]]/(qs-q[t[0]])*q[t[2]]/(qs-q[t[0]]-q[t[1]])*self.wp_scale
+                be.append(round(1.0/pr,1) if pr>0 else None)
+            extras["breakeven"]=be
         return ([fmt_t(t) for t in six], round(conf,3),
                 fmt_t(ana) if ana else None, fmt_t(oana) if oana else None,
-                tags(ana), tags(oana), in_lose, labels)
+                tags(ana), tags(oana), in_lose, labels, extras)
 
 FW = str.maketrans("０１２３４５６７８９Ｒ：","0123456789R:")
 def _norm(line):
@@ -737,7 +762,7 @@ def score_entries(model, entries, water):
     for e in entries:
         w=water.get(e["jcd"],{}) if water else {}
         try:
-            tickets,conf,ana,oana,ana_tags,oana_tags,in_lose,labels=model.tickets(
+            tickets,conf,ana,oana,ana_tags,oana_tags,in_lose,labels,extras=model.tickets(
                 e["venue"],w.get("wind_dir"),w.get("wind_speed"),w.get("wave_cm"),e["racers"])
         except Exception as ex:
             print(f"score skip jcd={e.get('jcd')} r={e.get('race_no')}: {ex!r}",file=sys.stderr)
@@ -745,7 +770,7 @@ def score_entries(model, entries, water):
         if not math.isfinite(conf): continue
         scored.append({**{k:e[k] for k in ("jcd","venue","race_no","title","deadline")},
                        "confidence":conf,"tickets":tickets,"ana":ana,"oana":oana,
-                       "ana_tags":ana_tags,"oana_tags":oana_tags,"in_lose":in_lose,"labels":labels,
+                       "ana_tags":ana_tags,"oana_tags":oana_tags,"in_lose":in_lose,"labels":labels,**extras,
                        "result":None,"payout":None,"hit":None,
                        "ana_hit":None,"oana_hit":None})
     scored.sort(key=lambda x:(-x["confidence"],x["deadline"] or "99:99",x["jcd"],x["race_no"]))
@@ -979,7 +1004,7 @@ def main():
             return False
         return now < now.replace(hour=hh,minute=mm,second=0,microsecond=0)
     missing_ana=[r for r in state.get("races",[])
-                 if state.get("date")==str(day) and (not r.get("ana") or not r.get("oana") or r.get("in_lose") is None)
+                 if state.get("date")==str(day) and (not r.get("ana") or not r.get("oana") or r.get("in_lose") is None or r.get("win_prob") is None)
                  and not r.get("result") and before_deadline(r)]
     _ab=_until("ana_backfill_try_at")
     if missing_ana and (_ab is None or now-_ab>=timedelta(minutes=60)):
@@ -998,12 +1023,13 @@ def main():
                 e=by_key.get((r["jcd"],r["race_no"]))
                 if not e: continue
                 w=(state.get("water") or {}).get(str(r["jcd"]),{})
-                _,_,ana,oana,ana_tags,oana_tags,in_lose,labels=model.tickets(
+                _,_,ana,oana,ana_tags,oana_tags,in_lose,labels,extras=model.tickets(
                     r["venue"],w.get("wind_dir"),w.get("wind_speed"),
                     w.get("wave_cm"),e["racers"],exclude=r.get("tickets",[]))
                 if not r.get("ana"): r["ana"],r["ana_tags"]=ana,ana_tags
                 if not r.get("oana"): r["oana"],r["oana_tags"]=oana,oana_tags
                 r["in_lose"],r["labels"]=in_lose,labels
+                for _k in ("win_prob","are_band","danger","breakeven"): r[_k]=extras.get(_k)
                 filled+=1
             log.append(f"穴・大穴後付け {filled}/{len(missing_ana)}レース")
         except BlockedError:
@@ -1200,15 +1226,25 @@ def render(state,now,archive_date=None):
             res="結果待ち"
         img=(f"<div class='stampwrap'><img class='stamp' src='data:image/png;base64,{stamp}' alt='的中'>"
              f"<div class='stampamt'>¥{payout:,}</div></div>") if r.get("hit") and stamp else ""
-        chips="".join(f"<span class='chip'>{html.escape(str(t))}</span>" for t in r.get("tickets",[]))
+        _be=r.get("breakeven") or []
+        chips="".join(f"<span class='chip'>{html.escape(str(t))}"
+                      +(f"<small class='be'>分岐×{_be[i]:.0f}</small>" if i<len(_be) and isinstance(_be[i],(int,float)) else "")
+                      +"</span>" for i,t in enumerate(r.get("tickets",[])))
         gold=" gold" if id(r) in top10 else ""
         topbadge="<span class='topbadge'>自信度 上位10</span>" if gold else ""
         if id(r)==are_id: topbadge+="<span class='arebadge'>💥 一番荒れる</span>"
         if id(r)==tep_id: topbadge+="<span class='tepbadge'>🎯 本命・鉄板</span>"
         il=_il(r)
         il_row=(f"<div class='inlose'>1号艇が敗れる確率 <b>約{il*100:.0f}%</b>"
+                +(f"<span class='atag'>{html.escape(str(r['are_band']))}</span>" if r.get('are_band') else "")
                 +("".join(f"<span class='atag'>{html.escape(str(x))}</span>" for x in r.get('labels') or []))
+                +("<span class='danger'>⚠️危険な本命（A1イン評価低）</span>" if r.get('danger') else "")
                 +"</div>") if il is not None else ""
+        _wp=r.get("win_prob") or []
+        wp_row=("<div class='winprob'><small>1着確率</small>"
+                +"".join(f"<span class='wpb'>{i+1}号<b>{v*100:.0f}%</b><i style='width:{max(3,round(v*100))}%'></i></span>"
+                         for i,v in enumerate(_wp) if isinstance(v,(int,float)))
+                +"</div>") if len(_wp)==6 else ""
         bar=min(100,max(4,round(100*_conf(r)/maxconf)))
         # 穴・大穴チップ（おまけ提示）と的中強調
         def tag_spans(tags):
@@ -1234,7 +1270,7 @@ def render(state,now,archive_date=None):
                 f"<span class='conf'><small>自信度</small><b>約{_conf_pct(_conf(r)):.0f}%</b></span></div>"
                 f"<div class='bar'><span style='width:{bar}%'></span></div>"
                 f"<div class='title'>{html.escape(r.get('title') or '')}</div>"
-                f"<div class='chips'>{chips}</div>{il_row}{ana_row}{ana_banner}"
+                f"<div class='chips'>{chips}</div>{il_row}{wp_row}{ana_row}{ana_banner}"
                 f"<div class='res'>{res}</div></div>{img}</div>")
     if not cards: cards="<p>当日の自信度レースは未取得です。</p>"
     # 障害対策: 更新が止まったら閲覧者にも分かるよう、表示時刻との差で警告を出す
@@ -1285,6 +1321,11 @@ border-radius:14px;padding:10px 12px;margin:8px 0;gap:8px}}
 .bar span{{display:block;height:100%;background:linear-gradient(90deg,#0a6ea8,#0aa08c);border-radius:99px}}
 .title{{color:#42586a;font-size:14px}}
 .chips{{margin:6px 0}}
+.be{{display:block;font-size:10px;color:#7a8a94;font-weight:400}}
+.danger{{display:inline-block;background:#fdecea;border:1px solid #c0392b;color:#c0392b;border-radius:9px;padding:1px 8px;margin-left:4px;font-weight:700;font-size:12px}}
+.winprob{{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end;margin:2px 0 6px;font-size:12px;color:#5a6b74}}
+.wpb{{position:relative;display:inline-block;min-width:52px;padding-bottom:5px}}
+.wpb i{{position:absolute;left:0;bottom:0;height:4px;background:#1a7f8c;border-radius:2px}}
 .chip{{display:inline-block;background:#f2f7fa;border:1px solid #c9d8e2;border-radius:9px;padding:3px 12px;margin:2px 4px 2px 0;font-weight:700}}
 .res{{font-size:14px;color:#42586a}}
 .anachips{{margin:2px 0 6px}}

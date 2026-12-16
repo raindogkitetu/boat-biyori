@@ -90,7 +90,7 @@
    "wind_dir": "北西"
   },
   "15": {
-   "weather": "曇り",
+   "weather": "雨",
    "wind_speed": 3.0,
    "wave_cm": 3.0,
    "temp": 12.0,
@@ -2355,12 +2355,12 @@
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-15",
- "updated_at": "2026-12-16 20:45",
+ "updated_at": "2026-12-16 21:00",
  "log": [
-  "水面は40分以内の取得値を使用（更新時刻は進めない）",
-  "払戻取得 1レース",
-  "払戻診断 試行2回 所要21.0秒 失敗[なし]",
-  "実績台帳更新 1レース"
+  "水面診断 試行14回 所要139.6秒 失敗[なし]",
+  "水面取得 14/14場",
+  "払戻取得 0レース",
+  "払戻診断 試行0回 所要0.0秒 失敗[なし]"
  ],
  "fetch_ok": true,
  "history": {
@@ -9263,7 +9263,7 @@
      "wind_dir": "北西"
     },
     "15": {
-     "weather": "曇り",
+     "weather": "雨",
      "wind_speed": 3.0,
      "wave_cm": 3.0,
      "temp": 12.0,
@@ -9303,7 +9303,7 @@
      "wind_dir": "東"
     }
    },
-   "updated_at": "2026-12-16 20:45",
+   "updated_at": "2026-12-16 21:00",
    "finalize_tries": 0
   }
  },
@@ -13422,13 +13422,13 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-16 20:45",
+ "generated_at": "2026-12-16 21:00",
  "result_cursor": 0,
  "next_try_at": "2026-12-16 18:00",
  "mbrace_backoff_min": 60,
  "provisional": false,
  "entries_complete": true,
- "water_updated_at": "2026-12-16 20:09",
+ "water_updated_at": "2026-12-16 21:00",
  "ana_backfill_try_at": "2026-12-16 18:24",
  "next_day": {
   "date": "2026-12-17",

@@ -186,11 +186,11 @@
     "イン弱い場",
     "まくり型"
    ],
-   "result": null,
-   "payout": null,
-   "hit": null,
-   "ana_hit": null,
-   "oana_hit": null,
+   "result": "3-4-5",
+   "payout": 1410,
+   "hit": true,
+   "ana_hit": false,
+   "oana_hit": false,
    "in_lose": 0.8,
    "labels": [
     "荒れる候補",
@@ -1376,25 +1376,25 @@
   }
  ],
  "performance": {
-  "races": 372,
-  "stake": 288500,
-  "payout": 236640,
-  "hits": 150,
-  "virtual": 290,
-  "ana_races": 128,
+  "races": 373,
+  "stake": 289100,
+  "payout": 238050,
+  "hits": 151,
+  "virtual": 291,
+  "ana_races": 129,
   "ana_hits": 1,
   "ana_payout": 2160,
-  "oana_races": 128,
+  "oana_races": 129,
   "oana_hits": 1,
   "oana_payout": 25630
  },
  "perf_counted_date": "2026-12-15",
- "updated_at": "2026-12-16 09:01",
+ "updated_at": "2026-12-16 09:16",
  "log": [
-  "水面診断 試行23回 所要225.5秒 失敗[なし]",
-  "水面取得 14/14場",
-  "払戻取得 0レース",
-  "払戻診断 試行0回 所要0.0秒 失敗[なし]"
+  "水面は40分以内の取得値を使用（更新時刻は進めない）",
+  "払戻取得 1レース",
+  "払戻診断 試行2回 所要18.6秒 失敗[なし]",
+  "実績台帳更新 1レース"
  ],
  "fetch_ok": true,
  "history": {
@@ -6058,11 +6058,11 @@
       "イン弱い場",
       "まくり型"
      ],
-     "result": null,
-     "payout": null,
-     "hit": null,
-     "ana_hit": null,
-     "oana_hit": null,
+     "result": "3-4-5",
+     "payout": 1410,
+     "hit": true,
+     "ana_hit": false,
+     "oana_hit": false,
      "in_lose": 0.8,
      "labels": [
       "荒れる候補",
@@ -7377,7 +7377,7 @@
      "wind_dir": null
     }
    },
-   "updated_at": "2026-12-16 09:01",
+   "updated_at": "2026-12-16 09:16",
    "finalize_tries": 0
   }
  },
@@ -9664,9 +9664,22 @@
    "oana_races": 1,
    "oana_hits": 0,
    "oana_payout": 0
+  },
+  "2026-12-16:14:2": {
+   "races": 1,
+   "stake": 600,
+   "payout": 1410,
+   "hits": 1,
+   "virtual": 1,
+   "ana_races": 1,
+   "ana_hits": 0,
+   "ana_payout": 0,
+   "oana_races": 1,
+   "oana_hits": 0,
+   "oana_payout": 0
   }
  },
- "generated_at": "2026-12-16 09:01",
+ "generated_at": "2026-12-16 09:16",
  "result_cursor": 0,
  "next_try_at": "2026-12-15 22:07",
  "mbrace_backoff_min": 60,

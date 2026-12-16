@@ -532,8 +532,10 @@ def fetch_water(day, jcds):
             if best is None or got[0]>best[0]: best=got
             if best[0]>=4: break  # 風+波が取れたら終了
             # 200だがマーカー不足の時だけ次のrno/hostへ進む
-        if best is None:
-            raise RuntimeError(f"water all routes failed jcd={jcd}")
+        if best is None or best[0]<2:
+            # 200でも風速・波高が無い＝水面未公開。取得成功と数えると
+            # provisionalが誤って解除され再取得も止まる（2026-12-17朝に実測）。
+            raise RuntimeError(f"water not published jcd={jcd} score={best[0] if best else None}")
         _,h,wind,wave,temp,wtemp,wind_dir=best
         m=re.search(r"天候\s*[:：]?\s*(晴|曇り|曇|雨|雪)",h) or re.search(r"(晴|曇り|曇|雨|雪)",h)
         weather=m.group(1) if m else None
@@ -735,6 +737,7 @@ def snapshot(state):
                          "water":copy.deepcopy(state.get("water",{})),
                          "updated_at":state.get("updated_at",""),
                          "model_version":state.get("model_version"),
+                         "provisional":bool(state.get("provisional")),
                          "finalize_tries":prev.get("finalize_tries",0)}
 
 def _atomic_write(path, text):
@@ -1065,6 +1068,18 @@ def main():
                 log.append(f"トップアップ失敗: {type(e).__name__}")
     # 水面更新（当日分がある場合も毎回）。部分取得で取れた場だけ差し替え、
     # 取れなかった場の前回値を消さない。
+    # 空の水面（全項目None）が残っていたら除去し、暫定表示に戻す。
+    # 残すと40分鮮度キャッシュで再取得が止まり、水面込み再採点もされない。
+    _w=state.get("water") or {}
+    _valid={k:v for k,v in _w.items() if isinstance(v,dict)
+            and (v.get("wind_speed") is not None or v.get("wave_cm") is not None)}
+    if len(_valid)!=len(_w):
+        state["water"]=_valid
+        if not _valid:
+            state.pop("water_updated_at",None)
+            if state.get("date")==str(day) and state.get("entries_cache"):
+                state["provisional"]=True
+        log.append(f"空の水面データを除去 {len(_w)-len(_valid)}場")
     water_ok=0
     if state.get("venues"):
         # 負荷軽減: 水面は40分以内の取得値があれば再取得しない
@@ -1391,6 +1406,7 @@ def render(state,now,archive_date=None):
         state={**state,"date":archive_date,"races":hd.get("races",[]),
                "venues":hd.get("venues",[]),"water":hd.get("water",{}),
                "updated_at":hd.get("updated_at",state.get("updated_at","")),"fetch_ok":True,
+               "provisional":bool(hd.get("provisional")),
                "model_version":hd.get("model_version")}
     p={**_PERF_DEFAULT,**(state.get("performance") or {})}
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}",str(state.get("updated_at",""))):
@@ -1629,7 +1645,7 @@ body{{font-size:14px}} .hero h1{{font-size:23px}} .stat b{{font-size:19px}}
 <div class="wrap">
 {'' if state.get('fetch_ok',True) else '<p class="warn">⚠️ 公式データを取得できていないため、表示は前回取得時点のものです。</p>'}
 { '<p class="warn">水面データ取得前の暫定表示です。水面が取れ次第、自信度・買い目を再計算します。</p>' if state.get('provisional') else ''}
-<h2>これまでの実績</h2>
+<h2>これまでの実績{'（現在までの累計）' if archive_date else ''}</h2>
 <p class="sub">正直に、盛らずに公開しています</p>
 <div class="stats">
 <div class="stat"><b>{p['races']}</b><span>対象レース</span></div>
@@ -1639,7 +1655,7 @@ body{{font-size:14px}} .hero h1{{font-size:23px}} .stat b{{font-size:19px}}
 <div class="note">※ この{p['races']}レースには<b>仮想記録{p.get('virtual',0)}レース</b>が含まれます。投資¥{p['stake']:,} 払戻¥{p['payout']:,}（6点×100円換算）。回収率は<b>100%を超えていません</b>。2026-12-12までは実購入＋仮想65レース、2026-12-13以降は自信度上位レースの仮想記録（6点×100円換算）を加算します。</div>
 <div class="note">{ana_note}</div>
 <h2>自信度上位レース（{state.get('date','')}）</h2>
-<p class="sub">買い目は選別6点。金色の枠は本日とくに自信度が高い上位10レースです。🎯穴・💥大穴はおまけ提示です。自信度の%は、過去検証で同じ自信度帯だったレースの実的中率への換算です（的中の保証ではありません）。「1号艇が敗れる確率」は公式成績2026年8〜12月（約2万レース）で較正した推定で、表示は80%上限です。💥一番荒れる／🎯本命・鉄板は表示レース内での相対ラベルです。</p>
+<p class="sub">買い目は選別6点。金色の枠は{'その日' if archive_date else '本日'}とくに自信度が高い上位10レースです。🎯穴・💥大穴はおまけ提示です。自信度の%は、過去検証で同じ自信度帯だったレースの実的中率への換算です（的中の保証ではありません）。「1号艇が敗れる確率」は公式成績2026年8〜12月（約2万レース）で較正した推定で、表示は80%上限です。💥一番荒れる／🎯本命・鉄板は表示レース内での相対ラベルです。</p>
 {cards}
 <h2>全24場 水面</h2>{venue_rows}
 {archive_section(state,archive_date)}

@@ -604,13 +604,20 @@ def parse_odds3t(h):
             if second[g] is None or b3 not in "123456" or len(b3)!=1: continue
             combo=f"{heads[g]}-{second[g]}-{b3}"
             if len({heads[g],second[g],int(b3)})!=3: continue
-            try: out[combo]=float(od.replace(",",""))
+            try:
+                v=float(od.replace(",",""))
+                # 先勝ち: ページ内の別表（人気順等）で上書きしない。異常値も弾く
+                if 1<=v<=100000: out.setdefault(combo,v)
             except ValueError: pass  # '-'等（未発売/欠場）は入れない
     ODDS_DIAG.clear(); ODDS_DIAG.update(
         {"len":len(h),"rows18":len(rows),"parsed":len(out),
          "tr":len(re.findall(r"<tr",h,re.I)),
          "sample":rows[0][:6] if rows else _text(h)[:120]})
-    return out if len(out)>=100 else {}
+    # 本表は見出し+20行前後。欠場1艇で有効60通り・2艇で24通りまで減るため
+    # 100通り閾値だと欠場レースで常に未取得になる。行数で本表らしさを担保し、
+    # 通り数は2艇欠場（24通り）まで許容する。未発売（全'-'）は0通りで弾く。
+    if not (18<=len(rows)<=25): return {}
+    return out if len(out)>=24 else {}
 
 def fetch_odds(day, targets):
     """{(jcd,race):{組番:オッズ}} と失敗集合。既存fetch規律どおり
@@ -637,8 +644,9 @@ def fetch_odds(day, targets):
                 print(f"odds jcd={item[0]} r={item[1]} failed: {e}",file=sys.stderr)
     finally:
         ex.shutdown(wait=True,cancel_futures=True)
-    if blocked: raise blocked[0]
-    return out,failed
+    # 403でも成功済みレースのオッズは捨てない。遮断は呼び出し側で
+    # オッズ専用に処理する（例外で全滅させない）。
+    return out,failed,bool(blocked)
 
 def fetch_results(day, wanted=()):
     """払戻 {(jcd,race):(combo,payout)}。一覧→個別結果ページの順で堅牢に。"""
@@ -797,14 +805,16 @@ def _race_contrib(r):
        "hits":1 if r.get("hit") else 0,"virtual":1}
     for key in ("ana","oana"):
         shown=1 if r.get(key) else 0
-        c[key+"_races"]=shown
-        c[key+"_hits"]=1 if shown and r.get(key+"_hit") else 0
-        c[key+"_payout"]=payout if shown and r.get(key+"_hit") else 0
         # 新基準（案A 2026-12-16〜）はオッズ確認済みの表示だけを別集計。
-        # 旧基準分は上の ana/oana に残し、過去分は書き換えない。
+        # 旧基準カウンタには新基準分を入れない（二重計上で「旧基準
+        # （変更日前）」表示と食い違うため）。過去確定分は書き換えない。
         od=r.get(key+"_odds")
         new=1 if shown and isinstance(od,(int,float)) and \
             (20<=od<100 if key=="ana" else od>=100) else 0
+        old_shown=shown and not new
+        c[key+"_races"]=1 if old_shown else 0
+        c[key+"_hits"]=1 if old_shown and r.get(key+"_hit") else 0
+        c[key+"_payout"]=payout if old_shown and r.get(key+"_hit") else 0
         c[key+"2_races"]=new
         c[key+"2_hits"]=1 if new and r.get(key+"_hit") else 0
         c[key+"2_payout"]=payout if new and r.get(key+"_hit") else 0
@@ -1165,6 +1175,7 @@ def main():
     # 候補から100倍以上の最上位を表示する。候補が無い/取得失敗は表示なし
     # （未取得）で正直に出す。確認済みは再取得失敗でも保持する。
     # 1回最大12レース・45分間隔で再確認。
+    odds_blocked_this_run=False
     if state.get("date")==str(day):
         def _mins_to(r):
             try:
@@ -1182,6 +1193,7 @@ def main():
             return bool(r.get(key)) and isinstance(od,(int,float)) and \
                 (20<=od<100 if key=="ana" else od>=100)
         # 未確定レースの未確認穴・大穴は、取得遮断中でも表示しない（案A）。
+        # 万舟枠は毎回再判定する（in_lose更新や確認失効で陳腐化させない）。
         for r in state.get("races",[]):
             if r.get("result"): continue
             for _k in ("ana","oana"):
@@ -1189,8 +1201,10 @@ def main():
                     r[_k+"_cands"]=[{"t":r[_k],"tags":r.get(_k+"_tags") or []}]
                 if not _verified(r,_k):
                     r[_k]=None; r[_k+"_tags"]=[]
-            if not _verified(r):
-                r["labels"]=[x for x in r.get("labels") or [] if x!="万舟枠"]
+            _labels=[x for x in r.get("labels") or [] if x!="万舟枠"]
+            if _verified(r) and isinstance(r.get("in_lose"),(int,float)) and r["in_lose"]>=0.55:
+                _labels.append("万舟枠")
+            r["labels"]=_labels
         odds_targets=[]
         for r in state.get("races",[]):
             if r.get("result") or not before_deadline(r): continue
@@ -1204,6 +1218,13 @@ def main():
                 continue
             ca=_checked_at(r)
             if ca and now-ca<timedelta(minutes=45): continue
+            # 取得失敗（未発売・欠場parse0等）は30分空けて再試行する。
+            # 毎15分叩き続けると負荷増幅＋後続レースが窓を逃すため。
+            try:
+                ta=datetime.strptime(str(r.get("odds_try_at")),"%Y-%m-%d %H:%M").replace(tzinfo=JST)
+            except Exception:
+                ta=None
+            if ta and now-ta<timedelta(minutes=30): continue
             odds_targets.append(r)
         odds_targets.sort(key=lambda r:r.get("deadline") or "99:99")
         odds_targets=odds_targets[:12]
@@ -1211,12 +1232,10 @@ def main():
             # オッズは補助表示。attempted/actual_fetch/note_successに触らず、
             # 失敗してもfetch_ok・updated_at・水面/払戻の遮断に波及させない。
             _d0=diag_snapshot()
-            try:
-                odds_map,odds_failed=fetch_odds(
-                    day,[(r["jcd"],r["race_no"]) for r in odds_targets])
-            except BlockedError as _be:
-                odds_map={}; odds_failed={(r["jcd"],r["race_no"]) for r in odds_targets}
-                # オッズ専用遮断: 水面・払戻の取得まで止めない
+            odds_map,odds_failed,odds_blocked_this_run=fetch_odds(
+                day,[(r["jcd"],r["race_no"]) for r in odds_targets])
+            if odds_blocked_this_run:
+                # オッズ専用遮断: 水面・払戻の取得まで止めない。成功分は使う。
                 state["odds_blocked_until"]=(now+timedelta(minutes=60)).strftime("%Y-%m-%d %H:%M")
                 log.append("403/429遮断(穴・大穴オッズ) 60分間オッズ取得を停止し穴・大穴は未取得扱い")
             shown=none_qual=failed_n=ana_shown=0
@@ -1235,12 +1254,14 @@ def main():
                 odds=odds_map.get((r["jcd"],r["race_no"]))
                 if odds is None:
                     failed_n+=1
+                    r["odds_try_at"]=now.strftime("%Y-%m-%d %H:%M")
                     for _k in ("ana","oana"):
                         if not _verified(r,_k):
                             r[_k]=None; r[_k+"_tags"]=[]; r[_k+"_odds"]=None
                     if not _verified(r):
                         r["labels"]=[x for x in r.get("labels") or [] if x!="万舟枠"]
                     continue
+                r.pop("odds_try_at",None)
                 for _k in ("ana","oana"):
                     pick=_pick(r,odds,_k)
                     r[_k+"_odds_at"]=now.strftime("%Y-%m-%d %H:%M")
@@ -1275,7 +1296,9 @@ def main():
         if not hraces: continue
         count_perf(state,hdate,hraces)
         unresolved=[(r["jcd"],r["race_no"]) for r in hraces if not r.get("result")]
-        if not unresolved or circuit_open(): continue
+        # オッズで403を受けた直後に同ホストを履歴払戻で再び叩かない
+        # （遮断悪化防止。履歴回収は次回実行へ回す）。
+        if not unresolved or circuit_open() or odds_blocked_this_run: continue
         if int(hd.get("finalize_tries") or 0)>=8:
             # 8回試して取れない分は対象外として確定し、無限取得を止める
             for r in hraces:
@@ -1440,18 +1463,27 @@ def render(state,now,archive_date=None):
         def tag_spans(tags):
             return "".join(f"<span class='atag'>{html.escape(t)}</span>" for t in tags or [])
         ana_row=""
-        if r.get("ana") or r.get("oana"):
+        # 表示側でも帯を守る: 未確定レースはオッズ確認済み・帯内のものだけ
+        # チップを出す（state不整合や旧基準残存で小穴を大穴と名乗らない）。
+        # 確定済みは当時の表示をそのまま残す（過去分は書き換えない）。
+        def _shown(key):
+            if not r.get(key): return False
+            if r.get("result"): return True
+            _od=r.get(key+"_odds")
+            return isinstance(_od,(int,float)) and \
+                (20<=_od<100 if key=="ana" else _od>=100)
+        if _shown("ana") or _shown("oana"):
             ana_row="<div class='anachips'>"
             def _od_txt(key):
                 _od=r.get(key+"_odds")
                 if not isinstance(_od,(int,float)): return ""
                 return f" ×{_od:.1f}倍".replace(".0倍","倍")
-            if r.get("ana"):
+            if _shown("ana"):
                 ana_row+=f"<span class='ana'>🎯 穴 {html.escape(str(r['ana']))}{_od_txt('ana')}</span>{tag_spans(r.get('ana_tags'))}"
-            if r.get("oana"):
+            if _shown("oana"):
                 ana_row+=f"<span class='oana'>💥 大穴 {html.escape(str(r['oana']))}{_od_txt('oana')}</span>{tag_spans(r.get('oana_tags'))}"
             _at=r.get("oana_odds_at") or r.get("ana_odds_at")
-            if _at and (r.get("ana_odds") or r.get("oana_odds")):
+            if _at and (_shown("ana") or _shown("oana")) and (r.get("ana_odds") or r.get("oana_odds")):
                 ana_row+=f"<span class='atag'>オッズ{html.escape(str(_at)[11:16])}時点</span>"
             ana_row+="</div>"
         ana_banner=""

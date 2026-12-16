@@ -2355,9 +2355,10 @@
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-15",
- "updated_at": "2026-12-16 21:00",
+ "updated_at": "2026-12-16 21:40",
  "log": [
-  "水面は40分以内の取得値を使用（更新時刻は進めない）",
+  "水面診断 試行14回 所要140.6秒 失敗[なし]",
+  "水面取得 14/14場",
   "払戻取得 0レース",
   "払戻診断 試行0回 所要0.0秒 失敗[なし]"
  ],
@@ -9302,7 +9303,7 @@
      "wind_dir": "東"
     }
    },
-   "updated_at": "2026-12-16 21:00",
+   "updated_at": "2026-12-16 21:40",
    "finalize_tries": 0
   }
  },
@@ -13421,13 +13422,13 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-16 21:36",
+ "generated_at": "2026-12-16 21:40",
  "result_cursor": 0,
  "next_try_at": "2026-12-16 18:00",
  "mbrace_backoff_min": 60,
  "provisional": false,
  "entries_complete": true,
- "water_updated_at": "2026-12-16 21:00",
+ "water_updated_at": "2026-12-16 21:40",
  "ana_backfill_try_at": "2026-12-16 18:24",
  "next_day": {
   "date": "2026-12-17",

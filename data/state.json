@@ -231,7 +231,7 @@
    "hit": null,
    "ana_hit": null,
    "oana_hit": null,
-   "odds_try_at": "2026-12-17 06:49"
+   "odds_try_at": "2026-12-17 07:21"
   },
   {
    "jcd": 10,
@@ -441,7 +441,7 @@
    "hit": null,
    "ana_hit": null,
    "oana_hit": null,
-   "odds_try_at": "2026-12-17 06:44"
+   "odds_try_at": "2026-12-17 07:21"
   },
   {
    "jcd": 18,
@@ -802,7 +802,8 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "odds_try_at": "2026-12-17 07:21"
   },
   {
    "jcd": 14,
@@ -1038,7 +1039,8 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "odds_try_at": "2026-12-17 07:21"
   },
   {
    "jcd": 18,
@@ -7301,16 +7303,16 @@
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-16",
- "updated_at": "2026-12-17 07:06",
+ "updated_at": "2026-12-17 07:21",
  "log": [
   "水面は公式未公開（13場）次回確認15分後",
-  "水面診断 試行13回 所要131.3秒 失敗[なし]",
+  "水面診断 試行13回 所要136.1秒 失敗[なし]",
   "水面取得 0/13場",
   "払戻取得 0レース",
   "払戻診断 試行0回 所要0.0秒 失敗[なし]",
-  "穴・大穴オッズ確認 1レース 穴表示0 大穴表示0 大穴該当なし0 取得失敗1",
-  "穴・大穴オッズ診断 試行1回 所要10.3秒 失敗[なし]",
-  "オッズ取得失敗詳細 odds parse0 jcd=18 r=4 diag={'len': 44439, 'rows18': 21, 'parsed': 13, 'tr': 23, 'sample': ['1', '岡崎 恭裕', '2', '上平 真二', '3', '内田 壮']}"
+  "穴・大穴オッズ確認 4レース 穴表示0 大穴表示0 大穴該当なし0 取得失敗4",
+  "穴・大穴オッズ診断 試行4回 所要36.9秒 失敗[なし]",
+  "オッズ取得失敗詳細 odds parse0 jcd=14 r=5 diag={'len': 44244, 'rows18': 21, 'parsed': 7, 'tr': 23, 'sample': ['1', '三苫 晃幸', '2', '高村 諒', '3', '小宮 涼雅']}"
  ],
  "fetch_ok": true,
  "history": {
@@ -14472,7 +14474,7 @@
      "hit": null,
      "ana_hit": null,
      "oana_hit": null,
-     "odds_try_at": "2026-12-17 06:49"
+     "odds_try_at": "2026-12-17 07:21"
     },
     {
      "jcd": 10,
@@ -14682,7 +14684,7 @@
      "hit": null,
      "ana_hit": null,
      "oana_hit": null,
-     "odds_try_at": "2026-12-17 06:44"
+     "odds_try_at": "2026-12-17 07:21"
     },
     {
      "jcd": 18,
@@ -15043,7 +15045,8 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "odds_try_at": "2026-12-17 07:21"
     },
     {
      "jcd": 14,
@@ -15279,7 +15282,8 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "odds_try_at": "2026-12-17 07:21"
     },
     {
      "jcd": 18,
@@ -21538,7 +21542,7 @@
     24
    ],
    "water": {},
-   "updated_at": "2026-12-17 07:06",
+   "updated_at": "2026-12-17 07:21",
    "model_version": "A-20261217",
    "provisional": true,
    "finalize_tries": 0
@@ -25659,7 +25663,7 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-17 07:06",
+ "generated_at": "2026-12-17 07:21",
  "result_cursor": 0,
  "next_try_at": "2026-12-16 22:07",
  "mbrace_backoff_min": 60,
@@ -25667,5 +25671,5 @@
  "entries_complete": true,
  "ana_backfill_try_at": "2026-12-16 18:24",
  "model_version": "A-20261217",
- "water_next_try_at": "2026-12-17 07:21"
+ "water_next_try_at": "2026-12-17 07:36"
 }

@@ -941,7 +941,12 @@ def main():
         ネットワーク失敗が混ざる回は従来どおり失敗として扱う。"""
         nonlocal actual_fetch
         if water:
-            actual_fetch=True; note_success(); state.pop("water_next_try_at",None)
+            actual_fetch=True; note_success()
+            if WATER_STATS["notpub"]>0:
+                state["water_next_try_at"]=(now+timedelta(minutes=10)).strftime("%Y-%m-%d %H:%M")
+                log.append(f"水面一部未公開（{WATER_STATS['notpub']}場）次回確認10分後")
+            else:
+                state.pop("water_next_try_at",None)
         elif WATER_STATS["notpub"]>0 and WATER_STATS["failed"]==0:
             actual_fetch=True; note_success()
             mins=15 if now.hour*60+now.minute<510 else 10
@@ -1103,7 +1108,8 @@ def main():
                 state["provisional"]=True
         log.append(f"空の水面データを除去 {len(_w)-len(_valid)}場")
     if (state.get("date")==str(day) and state.get("venues") and state.get("races")
-            and not state.get("water") and not state.get("provisional")
+            and len(state.get("water") or {})<len(state.get("venues") or [])
+            and not state.get("provisional")
             and now.hour*60+now.minute<=570
             and not any(r.get("result") for r in state["races"])):
         state["provisional"]=True
@@ -1114,7 +1120,7 @@ def main():
         wu=state.get("water_updated_at")
         fresh_water=False
         try:
-            fresh_water=(now-datetime.strptime(wu,"%Y-%m-%d %H:%M").replace(tzinfo=JST))<timedelta(minutes=40) and bool(state.get("water"))
+            fresh_water=(now-datetime.strptime(wu,"%Y-%m-%d %H:%M").replace(tzinfo=JST))<timedelta(minutes=40) and len(state.get("water") or {})>=len(state.get("venues") or [])
         except Exception:
             fresh_water=False
         if fresh_water:
@@ -1122,7 +1128,7 @@ def main():
             log.append("水面は40分以内の取得値を使用（更新時刻は進めない）")
         elif water_attempted:
             log.append("水面は同一実行内で取得済みのため再取得しない")
-        elif (state.get("provisional") and not state.get("water")
+        elif (state.get("provisional") and len(state.get("water") or {})<len(state.get("venues") or [])
               and state.get("water_next_try_at")
               and _until("water_next_try_at") and now<_until("water_next_try_at")):
             log.append(f"水面未公開のため次回確認({state['water_next_try_at']})まで待機")
@@ -1160,8 +1166,9 @@ def main():
                 if _ent:
                     wmap={int(k):v for k,v in state["water"].items()}
                     state["races"]=score_entries(model,_ent,wmap); state["model_version"]=MODEL_VERSION
-                    state["provisional"]=False
-                    log.append("水面込みで再採点完了")
+                    # 全場そろうまでは暫定のまま。水面が増えた回に再採点し直す。
+                    state["provisional"]=len(state["water"])<len(state.get("venues") or [])
+                    log.append(f"水面込みで再採点完了（{len(state['water'])}/{len(state.get('venues') or [])}場）")
     # 穴・大穴の後付け（導入日など当日カードに無い場合）。
     # 結果確定後・締切後のレースには付けない（後出しで仮想記録を盛らないため）。
     def before_deadline(r):

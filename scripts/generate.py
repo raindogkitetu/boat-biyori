@@ -582,21 +582,24 @@ def parse_odds3t(h):
     for tr in re.findall(r"<tr[^>]*>(.*?)</tr>",h,re.S|re.I):
         cells=[re.sub(r"\s+"," ",_text(c)).strip()
                for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>",tr,re.S|re.I)]
-        if len(cells)==18: rows.append(cells)
+        if len(cells) in (12,18): rows.append(cells)
     heads=None; out={}
     for cells in rows:
         if heads is None:
-            cand=[cells[g*3] for g in range(6)]
+            cand=[cells[g*3] for g in range(6)] if len(cells)==18 else []
             if sorted(cand)==[str(i) for i in range(1,7)]:
                 heads=[int(x) for x in cand]; second=[None]*6; continue
             # 実ページの見出し行はcolspanで18セルにならない。データ行
             # （オッズ列が数値）から始まったら頭は1〜6号艇順とみなす。
-            if all(re.fullmatch(r"[\d,]+(\.\d+)?|-",cells[g*3+2]) for g in range(6)):
+            if len(cells)==18 and all(re.fullmatch(r"[\d,]+(\.\d+)?|-",cells[g*3+2]) for g in range(6)):
                 heads=[1,2,3,4,5,6]; second=[None]*6
             else:
                 continue
         for g in range(6):
-            b2,b3,od=cells[g*3],cells[g*3+1],cells[g*3+2]
+            if len(cells)==18:
+                b2,b3,od=cells[g*3],cells[g*3+1],cells[g*3+2]
+            else:  # 2着セルはrowspanで省略される行（3着・オッズのみ）
+                b2,b3,od="",cells[g*2],cells[g*2+1]
             if b2 in "123456" and len(b2)==1: second[g]=int(b2)
             if second[g] is None or b3 not in "123456" or len(b3)!=1: continue
             combo=f"{heads[g]}-{second[g]}-{b3}"
@@ -1205,11 +1208,12 @@ def main():
         odds_targets.sort(key=lambda r:r.get("deadline") or "99:99")
         odds_targets=odds_targets[:12]
         if odds_targets and not circuit_open() and not (_until('odds_blocked_until') and now<_until('odds_blocked_until')):
-            attempted=True; _d0=diag_snapshot()
+            # オッズは補助表示。attempted/actual_fetch/note_successに触らず、
+            # 失敗してもfetch_ok・updated_at・水面/払戻の遮断に波及させない。
+            _d0=diag_snapshot()
             try:
                 odds_map,odds_failed=fetch_odds(
                     day,[(r["jcd"],r["race_no"]) for r in odds_targets])
-                if odds_map: actual_fetch=True; note_success()
             except BlockedError as _be:
                 odds_map={}; odds_failed={(r["jcd"],r["race_no"]) for r in odds_targets}
                 # オッズ専用遮断: 水面・払戻の取得まで止めない
@@ -1256,6 +1260,8 @@ def main():
             log.append(diag_line("穴・大穴オッズ",_d0))
             if failed_n and ODDS_DIAG.get("err"):
                 log.append("オッズ取得失敗詳細 "+str(ODDS_DIAG["err"])[:300])
+            with _BLOCKED_LOCK:
+                _BLOCKED_HOSTS.discard("www.boatrace.jp")
     # 実績はレース単位台帳で確定分から加算（全確定待ちで永久欠落させない）
     races=state.get("races",[])
     if state.get("date")==str(day) and races:

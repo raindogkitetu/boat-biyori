@@ -26481,8 +26481,8 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-17 14:54",
- "result_cursor": 1,
+ "generated_at": "2026-12-17 14:55",
+ "result_cursor": 0,
  "next_try_at": "2026-12-16 22:07",
  "mbrace_backoff_min": 60,
  "provisional": false,
@@ -26490,6 +26490,6 @@
  "ana_backfill_try_at": "2026-12-16 18:24",
  "model_version": "A-20261217",
  "water_updated_at": "2026-12-17 14:27",
- "water_next_try_at": "2026-12-17 14:37",
+ "water_next_try_at": "2026-12-17 15:25",
  "blocked_until": "2026-12-17 15:12"
 }

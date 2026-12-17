@@ -966,7 +966,7 @@ def main():
             actual_fetch=True; note_success()
             mins=15 if now.hour*60+now.minute<510 else 10
             state["water_next_try_at"]=(now+timedelta(minutes=mins)).strftime("%Y-%m-%d %H:%M")
-            log.append(f"水面は公式未公開（{WATER_STATS['notpub']}場）次回確認{mins}分後")
+            log.append(f"水面プローブ未公開（{WATER_STATS['notpub']}場分）次回確認{mins}分後")
     def any_deadline_passed(races):
         # 締切を過ぎたレースがある状態で再採点すると後出しになるため禁止する
         for r in races or []:
@@ -980,6 +980,15 @@ def main():
     # 日付が変わる前に前日分を履歴へ退避
     if state.get("date") and state.get("date")!=str(day):
         snapshot(state); state["block_backoff_min"]=60
+    # 2026-12-18修正の初回だけ遮断を解除して小さいプローブで回復確認する。
+    # 遮断の原因は水面未公開時に13場全取得を繰り返したこと（下の3場上限で解消）。
+    # 解除後の初回取得は最大3場・403なら1件目で止まるため、再遮断しても負荷は小さい。
+    if state.get("water_probe_fix")!="2026-12-18a":
+        state["water_probe_fix"]="2026-12-18a"
+        if state.pop("blocked_until",None):
+            state["block_backoff_min"]=60
+            state.pop("water_next_try_at",None)
+            log.append("水面プローブ修正に伴い遮断を解除し3場プローブで回復確認")
     # 【v6層1】前夜プリ生成分の昇格: ネットワーク無しで当日ページを即成立させる。
     # 水面・払戻の取得が朝に失敗/遅延しても、当日分表示だけは既に公開済みになる。
     promoted=False
@@ -1059,7 +1068,7 @@ def main():
             _d0=diag_snapshot(); water_attempted=True
             if not circuit_open(): attempted=True
             try:
-                water={} if circuit_open() else fetch_water(day,state["venues"])
+                water={} if circuit_open() else fetch_water(day,state["venues"][:3])
                 if not circuit_open(): water_confirmed(water)
             except BlockedError as _be:
                 water={}; note_blocked("水面",_be)
@@ -1147,28 +1156,37 @@ def main():
         except Exception:
             _wage=None
         fresh_water=(not _missing and _have and (_wage is not None and _wage<180 or now.hour*60+now.minute>570))  # 09:30以降は全場揃っていれば再取得しない
-        _targets=_missing if (_have and _missing) else state["venues"]  # 欠けがある間は全場再取得しない
+        # 2026-12-18遮断対策: 水面取得は1生成あたり最大3場を巡回する。
+        # 旧仕様は水面0場（全場未公開）の間だけ13場全取得になり、15分ごとに
+        # 13リクエストを繰り返して06:30に403遮断を招いた。欠け場のみ・巡回で
+        # 全場を数生成かけて確認し、公開済みの場から順に取り込む。
+        _pool=_missing if _missing else list(state["venues"])
+        _cur=int(state.get("water_probe_cursor") or 0)%len(_pool) if _pool else 0
+        _rot=_pool[_cur:]+_pool[:_cur]
+        _targets=_rot[:3]
         if fresh_water:
             water_ok=len(state["venues"])
             log.append("水面は180分以内の取得値を使用（公式取得は不要）")
         elif water_attempted:
             log.append("水面は同一実行内で取得済みのため再取得しない")
         elif (_missing and state.get("water_next_try_at")
-              and _until("water_next_try_at") and now<_until("water_next_try_at")
-              and _have):
+              and _until("water_next_try_at") and now<_until("water_next_try_at")):
             log.append(f"水面欠け{len(_missing)}場は次回確認({state['water_next_try_at']})まで待機")
         else:
             _d0=diag_snapshot(); water_attempted=True
+            state["water_probe_cursor"]=_cur+len(_targets)
             if not circuit_open(): attempted=True
             try:
                 water={} if circuit_open() else fetch_water(day,_targets)
                 if not circuit_open(): water_confirmed(water)
             except BlockedError as _be:
                 water={}; note_blocked("水面",_be)
-            if _targets is _missing or len(_targets)<len(state["venues"]):
-                # 欠け場の再試行は60分空ける（未公開場を毎回叩かない）
-                if len(state.get("water") or {})+len(water)<len(state["venues"]):
-                    state["water_next_try_at"]=(now+timedelta(minutes=60)).strftime("%Y-%m-%d %H:%M")
+            if len(state.get("water") or {})+len(water)<len(state["venues"]):
+                # 欠け場の巡回プローブは10分空ける（3場/回なので負荷は小さい。
+                # water_confirmedが未公開確認時に設定した時刻を上書きしない）
+                _nt=_until("water_next_try_at")
+                if _nt is None or _nt<now:
+                    state["water_next_try_at"]=(now+timedelta(minutes=10)).strftime("%Y-%m-%d %H:%M")
             log.append(diag_line("水面",_d0))
             water_ok=len(water)
             merged=dict(state.get("water") or {})

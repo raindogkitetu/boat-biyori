@@ -6436,11 +6436,11 @@
    ],
    "oana_odds": 178.4,
    "oana_odds_at": "2026-12-17 15:16",
-   "result": null,
-   "payout": null,
-   "hit": null,
-   "ana_hit": null,
-   "oana_hit": null
+   "result": "1-2-6",
+   "payout": 1560,
+   "hit": true,
+   "ana_hit": false,
+   "oana_hit": false
   },
   {
    "jcd": 3,
@@ -6667,11 +6667,11 @@
    ],
    "oana_odds": 148.8,
    "oana_odds_at": "2026-12-17 15:16",
-   "result": null,
-   "payout": null,
-   "hit": null,
-   "ana_hit": null,
-   "oana_hit": null
+   "result": "1-2-4",
+   "payout": 1670,
+   "hit": false,
+   "ana_hit": false,
+   "oana_hit": false
   },
   {
    "jcd": 8,
@@ -7456,34 +7456,31 @@
   }
  ],
  "performance": {
-  "races": 445,
-  "stake": 332300,
-  "payout": 267560,
-  "hits": 180,
-  "virtual": 363,
+  "races": 447,
+  "stake": 333500,
+  "payout": 269120,
+  "hits": 181,
+  "virtual": 365,
   "ana_races": 165,
   "ana_hits": 1,
   "ana_payout": 2160,
   "oana_races": 165,
   "oana_hits": 1,
   "oana_payout": 25630,
-  "ana2_races": 33,
+  "ana2_races": 35,
   "ana2_hits": 1,
   "ana2_payout": 1960,
-  "oana2_races": 34,
+  "oana2_races": 36,
   "oana2_hits": 0,
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-16",
- "updated_at": "2026-12-17 15:31",
+ "updated_at": "2026-12-17 15:46",
  "log": [
-  "水面診断 試行1回 所要10.3秒 失敗[なし]",
-  "水面取得 1/13場",
-  "払戻取得 3レース",
-  "払戻診断 試行4回 所要37.4秒 失敗[なし]",
-  "穴・大穴オッズ確認 2レース 穴表示2 大穴表示2 大穴該当なし0 取得失敗0",
-  "穴・大穴オッズ診断 試行2回 所要18.5秒 失敗[なし]",
-  "実績台帳更新 3レース"
+  "水面は60分以内の取得値を使用（更新時刻は進めない）",
+  "払戻取得 2レース",
+  "払戻診断 試行3回 所要28.7秒 失敗[なし]",
+  "実績台帳更新 2レース"
  ],
  "fetch_ok": true,
  "history": {
@@ -20745,11 +20742,11 @@
      ],
      "oana_odds": 178.4,
      "oana_odds_at": "2026-12-17 15:16",
-     "result": null,
-     "payout": null,
-     "hit": null,
-     "ana_hit": null,
-     "oana_hit": null
+     "result": "1-2-6",
+     "payout": 1560,
+     "hit": true,
+     "ana_hit": false,
+     "oana_hit": false
     },
     {
      "jcd": 3,
@@ -20976,11 +20973,11 @@
      ],
      "oana_odds": 148.8,
      "oana_odds_at": "2026-12-17 15:16",
-     "result": null,
-     "payout": null,
-     "hit": null,
-     "ana_hit": null,
-     "oana_hit": null
+     "result": "1-2-4",
+     "payout": 1670,
+     "hit": false,
+     "ana_hit": false,
+     "oana_hit": false
     },
     {
      "jcd": 8,
@@ -21885,7 +21882,7 @@
      "wind_dir": "西"
     }
    },
-   "updated_at": "2026-12-17 15:31",
+   "updated_at": "2026-12-17 15:46",
    "model_version": "A-20261217",
    "provisional": false,
    "finalize_tries": 0
@@ -26612,10 +26609,48 @@
    "oana2_races": 1,
    "oana2_hits": 0,
    "oana2_payout": 0
+  },
+  "2026-12-17:22:10": {
+   "races": 1,
+   "stake": 600,
+   "payout": 1560,
+   "hits": 1,
+   "virtual": 1,
+   "ana_races": 0,
+   "ana_hits": 0,
+   "ana_payout": 0,
+   "ana2_races": 1,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
+   "oana_races": 0,
+   "oana_hits": 0,
+   "oana_payout": 0,
+   "oana2_races": 1,
+   "oana2_hits": 0,
+   "oana2_payout": 0
+  },
+  "2026-12-17:3:11": {
+   "races": 1,
+   "stake": 600,
+   "payout": 0,
+   "hits": 0,
+   "virtual": 1,
+   "ana_races": 0,
+   "ana_hits": 0,
+   "ana_payout": 0,
+   "ana2_races": 1,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
+   "oana_races": 0,
+   "oana_hits": 0,
+   "oana_payout": 0,
+   "oana2_races": 1,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-17 15:31",
- "result_cursor": 3,
+ "generated_at": "2026-12-17 15:46",
+ "result_cursor": 0,
  "next_try_at": "2026-12-16 22:07",
  "mbrace_backoff_min": 60,
  "provisional": false,

@@ -1409,6 +1409,27 @@ def main():
                 if _verified(r) and isinstance(r.get("in_lose"),(int,float)) and r["in_lose"]>=0.55:
                     labels.append("万舟枠")
                 r["labels"]=labels
+                # EVフィルタ検証基盤(2026-12-18): 取得済みオッズ表を再利用し
+                # 追加取得なしで本線6点+穴・大穴のオッズとモデル確率を記録する。
+                # 本線確率は損益分岐オッズの逆数(較正済みPL)、穴・大穴は
+                # win_probのPL近似(未較正)。失敗しても表示・取得に波及させない。
+                try:
+                    _wp=r.get("win_prob") or []
+                    def _pl(_t):
+                        if len(_wp)!=6: return None
+                        _q=[max(float(_v),1e-6)**model.wp_gamma for _v in _wp]
+                        _qs=sum(_q); _a,_b,_c=(int(_x)-1 for _x in _t.split("-"))
+                        return round(_q[_a]/_qs*_q[_b]/(_qs-_q[_a])*_q[_c]/(_qs-_q[_a]-_q[_b]),5)
+                    _rows=[]; _be=r.get("breakeven") or []
+                    for _i,_t in enumerate(r.get("tickets") or []):
+                        _pr=(round(1.0/_be[_i],5) if _i<len(_be) and _be[_i] else _pl(_t))
+                        _rows.append(["main",_t,odds.get(_t),_pr])
+                    for _k in ("ana","oana"):
+                        if r.get(_k):
+                            _rows.append([_k,r[_k],odds.get(r[_k]),_pl(r[_k])])
+                    r["ev"]={"at":now.strftime("%Y-%m-%d %H:%M"),"rows":_rows}
+                except Exception as _e:
+                    log.append(f"EV記録失敗 jcd={r.get('jcd')} r={r.get('race_no')}: {type(_e).__name__}")
             log.append(f"穴・大穴オッズ確認 {len(odds_targets)}レース 穴表示{ana_shown} 大穴表示{shown} 大穴該当なし{none_qual} 取得失敗{failed_n}")
             log.append(diag_line("穴・大穴オッズ",_d0))
             if failed_n and ODDS_DIAG.get("err"):

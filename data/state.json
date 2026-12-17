@@ -7133,10 +7133,10 @@
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-17",
- "updated_at": "2026-12-18 07:05",
+ "updated_at": "2026-12-18 07:20",
  "log": [
   "水面プローブ未公開（3場分）次回確認15分後",
-  "水面診断 試行3回 所要30.1秒 失敗[なし]",
+  "水面診断 試行3回 所要29.5秒 失敗[なし]",
   "水面取得 0/13場",
   "払戻取得 0レース",
   "払戻診断 試行0回 所要0.0秒 失敗[なし]"
@@ -28662,7 +28662,7 @@
     24
    ],
    "water": {},
-   "updated_at": "2026-12-18 07:05",
+   "updated_at": "2026-12-18 07:20",
    "model_version": "A-20261217",
    "provisional": true,
    "finalize_tries": 0
@@ -33525,7 +33525,7 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-18 07:05",
+ "generated_at": "2026-12-18 07:20",
  "result_cursor": 0,
  "next_try_at": "2026-12-17 22:07",
  "mbrace_backoff_min": 60,
@@ -42428,6 +42428,6 @@
   }
  ],
  "water_probe_fix": "2026-12-18a",
- "water_probe_cursor": 6,
- "water_next_try_at": "2026-12-18 07:20"
+ "water_probe_cursor": 9,
+ "water_next_try_at": "2026-12-18 07:35"
 }

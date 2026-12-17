@@ -60,12 +60,12 @@ def _mark_blocked(url):
 def _is_blocked(url):
     with _BLOCKED_LOCK: return _host_of(url) in _BLOCKED_HOSTS
 
-# 全リクエスト共通レート制限: 開始間隔2.5秒+ジッタ（2026-12-17遮断対策で1.2→2.5）。
+# 全リクエスト共通レート制限: 開始間隔5秒+ジッタ（2026-12-17遮断再発で2.5→5）。
 _RATE_LOCK=threading.Lock(); _RATE_LAST=[0.0]
 def _rate_wait():
     # 予約時刻だけロック内で決め、sleepはロック外（並列スレッドを直列化し過ぎない）
     with _RATE_LOCK:
-        slot=max(time.time(),_RATE_LAST[0]+2.5+random.uniform(0,1.0))
+        slot=max(time.time(),_RATE_LAST[0]+5.0+random.uniform(0,2.0))
         _RATE_LAST[0]=slot
     wait=slot-time.time()
     if wait>0: time.sleep(wait)
@@ -100,6 +100,16 @@ def _retryable(e):
     return _err_kind(e)=="timeout"
 
 MAX_BYTES=8*1024*1024
+# 1生成あたり払戻/オッズ/履歴の総リクエスト上限（2026-12-17遮断再発対策）。
+# 水面は朝の初回13場が必須のため予算外（欠け場のみ・180分キャッシュで別途抑制）。
+# 払戻一覧→オッズの順に使うため、予算切れは補助表示（オッズ）から落ちる。
+BOATRACE_BUDGET=5; _BUDGET_USED=[0]; _BUDGET_LOCK=threading.Lock()
+def _budget_take(url):
+    if "boatrace.jp" not in _host_of(url) or "/beforeinfo" in url: return
+    with _BUDGET_LOCK:
+        if _BUDGET_USED[0]>=BOATRACE_BUDGET:
+            raise RuntimeError(f"boatrace request budget {BOATRACE_BUDGET}/run exhausted")
+        _BUDGET_USED[0]+=1
 def fetch(url, timeout=30, max_attempts=3):
     # timeoutは総予算（ソケット単位ではない）。遅延ドリップ/巨大応答で実行枠を潰さない。
     if _is_blocked(url):
@@ -107,6 +117,7 @@ def fetch(url, timeout=30, max_attempts=3):
     last=None; deadline=time.time()+timeout*max_attempts+30
     for i in range(max_attempts):
         t0=time.time()
+        _budget_take(url)
         with _DIAG_LOCK: DIAG["attempts"]+=1
         try:
             _rate_wait()
@@ -694,7 +705,8 @@ def fetch_results(day, wanted=()):
         print(f"pay parse 0 sample: {text[:1000]}",file=sys.stderr)
     # 個別結果ページ（raceresult）で未取得分を補完: 「3連単 3 - 1 - 4 ¥14,150」形式。
     # 直列だと未確定レースが多い朝に数分〜十数分かかるため並列化する。
-    missing=[(jcd,race) for jcd,race in wanted if (jcd,race) not in out][:3]  # 403対策: 1回3件まで
+    # 一覧で取れた回は個別を叩かない（未掲載分は次回一覧で拾う）。一覧parse0の時だけ1件探針。
+    missing=[] if out else [(jcd,race) for jcd,race in wanted if (jcd,race) not in out][:1]
     def one(item):
         jcd,race=item
         text=_text(fetch(f"https://www.boatrace.jp/owpc/pc/race/raceresult?rno={race}&jcd={jcd:02d}&hd={day:%Y%m%d}",timeout=15,max_attempts=1).decode("utf-8",errors="replace"))
@@ -911,7 +923,7 @@ def main():
     model=Model(params)
     log=[]
     # 403サーキットブレーカー: 遮断中はboatrace.jpへ一切投げず、ペナルティ満了を待つ。
-    # 遮断のたびに待機を30→60→120分へ倍化(state保持)、成功でリセット。
+    # 遮断のたびに待機を60→120→240分へ倍化(state保持)。成功では戻さず日付変更でリセット。
     def _until(key):
         try: return datetime.strptime(state[key],"%Y-%m-%d %H:%M").replace(tzinfo=JST)
         except Exception: return None
@@ -921,11 +933,11 @@ def main():
     def mbrace_open():
         u=_until("mbrace_blocked_until"); return bool(u and now<u)
     def note_blocked(where,exc=None):
-        mins=min(120,int(state.get("block_backoff_min") or 30))
+        mins=min(240,max(60,int(state.get("block_backoff_min") or 60)))
         ra=getattr(exc,"retry_after",None)
-        if ra: mins=max(mins,min(120,int(ra/60)+1))
+        if ra: mins=max(mins,min(240,int(ra/60)+1))
         state["blocked_until"]=(now+timedelta(minutes=mins)).strftime("%Y-%m-%d %H:%M")
-        state["block_backoff_min"]=min(120,mins*2)
+        state["block_backoff_min"]=min(240,mins*2)
         log.append(f"403/429遮断({where}) {mins}分間boatrace.jp取得を停止し前回値保持")
     def note_mbrace_blocked(where):
         mins=min(360,int(state.get("mbrace_backoff_min") or 60))
@@ -933,7 +945,9 @@ def main():
         state["mbrace_backoff_min"]=min(360,mins*2)
         log.append(f"mbrace遮断({where}) {mins}分間Bファイル取得を停止")
     def note_success():
-        state.pop("blocked_until",None); state["block_backoff_min"]=30
+        # 成功で待機を即リセットしない（同日内の再遮断は60→120→240分へ倍化）。
+        # リセットは日付変更時のみ（下のsnapshot箇所）。
+        state.pop("blocked_until",None)
     attempted=False; actual_fetch=False; water_attempted=False
     def water_confirmed(water):
         """水面取得結果の扱い。未公開(200・値なし)は公式確認できた扱いにし、
@@ -965,7 +979,7 @@ def main():
         return False
     # 日付が変わる前に前日分を履歴へ退避
     if state.get("date") and state.get("date")!=str(day):
-        snapshot(state)
+        snapshot(state); state["block_backoff_min"]=60
     # 【v6層1】前夜プリ生成分の昇格: ネットワーク無しで当日ページを即成立させる。
     # 水面・払戻の取得が朝に失敗/遅延しても、当日分表示だけは既に公開済みになる。
     promoted=False
@@ -1121,7 +1135,7 @@ def main():
         log.append("再採点期限を過ぎたため暫定表示を終了")
     water_ok=0
     if state.get("venues"):
-        # 負荷軽減（2026-12-17遮断対策）: 水面は60分以内の取得値を使い、
+        # 負荷軽減（2026-12-17遮断対策）: 水面は180分以内の取得値を使い、
         # 一部未取得でも全場を取り直さず欠けた場だけ取得する。
         # 旧仕様は12/13場のまま毎15分13場全取得となり遮断を招いた。
         wu=state.get("water_updated_at")
@@ -1132,16 +1146,16 @@ def main():
             _wage=(now-datetime.strptime(wu,"%Y-%m-%d %H:%M").replace(tzinfo=JST)).total_seconds()/60
         except Exception:
             _wage=None
-        fresh_water=(_wage is not None and _wage<60 and not _missing)
+        fresh_water=(not _missing and _have and (_wage is not None and _wage<180 or now.hour*60+now.minute>570))  # 09:30以降は全場揃っていれば再取得しない
         _targets=_missing if (_have and _missing) else state["venues"]  # 欠けがある間は全場再取得しない
         if fresh_water:
             water_ok=len(state["venues"])
-            log.append("水面は60分以内の取得値を使用（更新時刻は進めない）")
+            log.append("水面は180分以内の取得値を使用（更新時刻は進めない）")
         elif water_attempted:
             log.append("水面は同一実行内で取得済みのため再取得しない")
         elif (_missing and state.get("water_next_try_at")
               and _until("water_next_try_at") and now<_until("water_next_try_at")
-              and _wage is not None and _wage<60):
+              and _have):
             log.append(f"水面欠け{len(_missing)}場は次回確認({state['water_next_try_at']})まで待機")
         else:
             _d0=diag_snapshot(); water_attempted=True
@@ -1152,9 +1166,9 @@ def main():
             except BlockedError as _be:
                 water={}; note_blocked("水面",_be)
             if _targets is _missing or len(_targets)<len(state["venues"]):
-                # 欠け場の再試行は30分空ける（未公開場を毎回叩かない）
+                # 欠け場の再試行は60分空ける（未公開場を毎回叩かない）
                 if len(state.get("water") or {})+len(water)<len(state["venues"]):
-                    state["water_next_try_at"]=(now+timedelta(minutes=30)).strftime("%Y-%m-%d %H:%M")
+                    state["water_next_try_at"]=(now+timedelta(minutes=60)).strftime("%Y-%m-%d %H:%M")
             log.append(diag_line("水面",_d0))
             water_ok=len(water)
             merged=dict(state.get("water") or {})
@@ -1244,7 +1258,7 @@ def main():
     if wanted:
         off=int(state.get("result_cursor") or 0)%len(wanted)
         wanted=wanted[off:]+wanted[:off]
-        state["result_cursor"]=(off+3)%len(wanted)
+        state["result_cursor"]=(off+1)%len(wanted)
     _d0=diag_snapshot()
     if wanted and state.get("date")==str(day) and not circuit_open(): attempted=True
     try:
@@ -1274,7 +1288,7 @@ def main():
     # オッズを見て、穴は7〜20位候補から20〜99.9倍、大穴は21〜90位・頭5/6
     # 候補から100倍以上の最上位を表示する。候補が無い/取得失敗は表示なし
     # （未取得）で正直に出す。確認済みは再取得失敗でも保持する。
-    # 1回最大6レース・60分間隔で再確認（2026-12-17遮断対策）。
+    # 1回最大3レース・90分間隔で再確認、窓は締切90分前から（2026-12-17遮断再発対策）。
     odds_blocked_this_run=False
     if state.get("date")==str(day):
         def _mins_to(r):
@@ -1309,7 +1323,7 @@ def main():
         for r in state.get("races",[]):
             if r.get("result") or not before_deadline(r): continue
             mt=_mins_to(r)
-            if mt is None or mt>120:
+            if mt is None or mt>90:
                 for _k in ("ana","oana"):
                     if not _verified(r,_k):  # 窓外の未確認（旧基準）は表示しない
                         r[_k]=None; r[_k+"_tags"]=[]
@@ -1317,17 +1331,17 @@ def main():
                     if not _verified(r) else r.get("labels") or []
                 continue
             ca=_checked_at(r)
-            if ca and now-ca<timedelta(minutes=60): continue
+            if ca and now-ca<timedelta(minutes=90): continue
             # 取得失敗（未発売・欠場parse0等）は30分空けて再試行する。
             # 毎15分叩き続けると負荷増幅＋後続レースが窓を逃すため。
             try:
                 ta=datetime.strptime(str(r.get("odds_try_at")),"%Y-%m-%d %H:%M").replace(tzinfo=JST)
             except Exception:
                 ta=None
-            if ta and now-ta<timedelta(minutes=30): continue
+            if ta and now-ta<timedelta(minutes=60): continue
             odds_targets.append(r)
         odds_targets.sort(key=lambda r:r.get("deadline") or "99:99")
-        odds_targets=odds_targets[:6]  # 403対策: 1回6レースまで
+        odds_targets=odds_targets[:3]  # 403対策: 1回3レースまで
         if odds_targets and not circuit_open() and not (_until('odds_blocked_until') and now<_until('odds_blocked_until')):
             # オッズは補助表示。attempted/actual_fetch/note_successに触らず、
             # 失敗してもfetch_ok・updated_at・水面/払戻の遮断に波及させない。
@@ -1336,8 +1350,8 @@ def main():
                 day,[(r["jcd"],r["race_no"]) for r in odds_targets])
             if odds_blocked_this_run:
                 # オッズ専用遮断: 水面・払戻の取得まで止めない。成功分は使う。
-                state["odds_blocked_until"]=(now+timedelta(minutes=60)).strftime("%Y-%m-%d %H:%M")
-                log.append("403/429遮断(穴・大穴オッズ) 60分間オッズ取得を停止し穴・大穴は未取得扱い")
+                state["odds_blocked_until"]=(now+timedelta(minutes=120)).strftime("%Y-%m-%d %H:%M")
+                log.append("403/429遮断(穴・大穴オッズ) 120分間オッズ取得を停止し穴・大穴は未取得扱い")
             shown=none_qual=failed_n=ana_shown=0
             def _pick(r,odds,key):
                 lo,hi=(20,100) if key=="ana" else (100,float("inf"))
@@ -1398,7 +1412,7 @@ def main():
         unresolved=[(r["jcd"],r["race_no"]) for r in hraces if not r.get("result")]
         # オッズで403を受けた直後に同ホストを履歴払戻で再び叩かない
         # （遮断悪化防止。履歴回収は次回実行へ回す）。
-        if not unresolved or circuit_open() or odds_blocked_this_run: continue
+        if not unresolved or circuit_open() or odds_blocked_this_run or now.minute>=15: continue  # 履歴回収は毎時1回まで
         if int(hd.get("finalize_tries") or 0)>=8:
             # 8回試して取れない分は対象外として確定し、無限取得を止める
             for r in hraces:

@@ -7308,10 +7308,12 @@
     "1-2-6",
     "1-2-4"
    ],
-   "ana": null,
-   "oana": null,
+   "ana": "3-1-2",
+   "oana": "6-1-2",
    "ana_tags": [],
-   "oana_tags": [],
+   "oana_tags": [
+    "まくり型"
+   ],
    "in_lose": 0.549,
    "labels": [],
    "win_prob": [
@@ -7342,8 +7344,8 @@
      "tags": []
     }
    ],
-   "ana_odds": null,
-   "ana_odds_at": null,
+   "ana_odds": 41.6,
+   "ana_odds_at": "2026-12-17 18:34",
    "oana_cands": [
     {
      "t": "6-1-2",
@@ -7446,8 +7448,8 @@
      "tags": []
     }
    ],
-   "oana_odds": null,
-   "oana_odds_at": null,
+   "oana_odds": 280.3,
+   "oana_odds_at": "2026-12-17 18:34",
    "result": null,
    "payout": null,
    "hit": null,
@@ -7475,11 +7477,13 @@
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-16",
- "updated_at": "2026-12-17 18:19",
+ "updated_at": "2026-12-17 18:34",
  "log": [
   "水面は180分以内の取得値を使用（公式取得は不要）",
   "払戻取得 0レース",
-  "払戻診断 試行0回 所要0.0秒 失敗[なし]"
+  "払戻診断 試行0回 所要0.0秒 失敗[なし]",
+  "穴・大穴オッズ確認 1レース 穴表示1 大穴表示1 大穴該当なし0 取得失敗0",
+  "穴・大穴オッズ診断 試行1回 所要10.3秒 失敗[なし]"
  ],
  "fetch_ok": true,
  "history": {
@@ -21613,10 +21617,12 @@
       "1-2-6",
       "1-2-4"
      ],
-     "ana": null,
-     "oana": null,
+     "ana": "3-1-2",
+     "oana": "6-1-2",
      "ana_tags": [],
-     "oana_tags": [],
+     "oana_tags": [
+      "まくり型"
+     ],
      "in_lose": 0.549,
      "labels": [],
      "win_prob": [
@@ -21647,8 +21653,8 @@
        "tags": []
       }
      ],
-     "ana_odds": null,
-     "ana_odds_at": null,
+     "ana_odds": 41.6,
+     "ana_odds_at": "2026-12-17 18:34",
      "oana_cands": [
       {
        "t": "6-1-2",
@@ -21751,8 +21757,8 @@
        "tags": []
       }
      ],
-     "oana_odds": null,
-     "oana_odds_at": null,
+     "oana_odds": 280.3,
+     "oana_odds_at": "2026-12-17 18:34",
      "result": null,
      "payout": null,
      "hit": null,
@@ -21881,7 +21887,7 @@
      "wind_dir": "南西"
     }
    },
-   "updated_at": "2026-12-17 18:19",
+   "updated_at": "2026-12-17 18:34",
    "model_version": "A-20261217",
    "provisional": false,
    "finalize_tries": 0
@@ -26724,7 +26730,7 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-17 18:19",
+ "generated_at": "2026-12-17 18:34",
  "result_cursor": 0,
  "next_try_at": "2026-12-17 18:04",
  "mbrace_backoff_min": 60,

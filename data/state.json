@@ -17,9 +17,9 @@
  ],
  "water": {
   "14": {
-   "weather": "雨",
-   "wind_speed": 2.0,
-   "wave_cm": 2.0,
+   "weather": "曇り",
+   "wind_speed": 3.0,
+   "wave_cm": 3.0,
    "temp": 13.0,
    "water_temp": 16.0,
    "wind_dir": "北西"
@@ -50,11 +50,11 @@
   },
   "17": {
    "weather": "曇り",
-   "wind_speed": 0.0,
+   "wind_speed": 1.0,
    "wave_cm": 1.0,
    "temp": 10.0,
-   "water_temp": 14.0,
-   "wind_dir": null
+   "water_temp": 15.0,
+   "wind_dir": "西"
   },
   "5": {
    "weather": "雨",
@@ -71,6 +71,14 @@
    "temp": 11.8,
    "water_temp": 11.2,
    "wind_dir": null
+  },
+  "8": {
+   "weather": "雨",
+   "wind_speed": 1.0,
+   "wave_cm": 0.0,
+   "temp": 10.0,
+   "water_temp": 13.0,
+   "wind_dir": "東"
   }
  },
  "races": [
@@ -567,8 +575,8 @@
      "tags": []
     }
    ],
-   "ana_odds": 42.7,
-   "ana_odds_at": "2026-12-17 09:02",
+   "ana_odds": 32.4,
+   "ana_odds_at": "2026-12-17 09:47",
    "oana_cands": [
     {
      "t": "5-1-2",
@@ -655,8 +663,8 @@
      "tags": []
     }
    ],
-   "oana_odds": 241.5,
-   "oana_odds_at": "2026-12-17 09:02",
+   "oana_odds": 283.2,
+   "oana_odds_at": "2026-12-17 09:47",
    "result": null,
    "payout": null,
    "hit": null,
@@ -744,8 +752,8 @@
      ]
     }
    ],
-   "ana_odds": 59.2,
-   "ana_odds_at": "2026-12-17 09:02",
+   "ana_odds": 33.7,
+   "ana_odds_at": "2026-12-17 09:47",
    "oana_cands": [
     {
      "t": "6-1-3",
@@ -862,8 +870,8 @@
      ]
     }
    ],
-   "oana_odds": 143.2,
-   "oana_odds_at": "2026-12-17 09:02",
+   "oana_odds": 152.0,
+   "oana_odds_at": "2026-12-17 09:47",
    "result": null,
    "payout": null,
    "hit": null,
@@ -945,8 +953,8 @@
      ]
     }
    ],
-   "ana_odds": 35.4,
-   "ana_odds_at": "2026-12-17 09:02",
+   "ana_odds": 33.4,
+   "ana_odds_at": "2026-12-17 09:47",
    "oana_cands": [
     {
      "t": "6-1-2",
@@ -1104,8 +1112,8 @@
      ]
     }
    ],
-   "oana_odds": 229.3,
-   "oana_odds_at": "2026-12-17 09:02",
+   "oana_odds": 222.7,
+   "oana_odds_at": "2026-12-17 09:47",
    "result": null,
    "payout": null,
    "hit": null,
@@ -1161,8 +1169,8 @@
      "tags": []
     }
    ],
-   "ana_odds": 33.0,
-   "ana_odds_at": "2026-12-17 09:02",
+   "ana_odds": 33.9,
+   "ana_odds_at": "2026-12-17 09:47",
    "oana_cands": [
     {
      "t": "6-1-3",
@@ -1257,8 +1265,8 @@
      "tags": []
     }
    ],
-   "oana_odds": 258.6,
-   "oana_odds_at": "2026-12-17 09:02",
+   "oana_odds": 295.0,
+   "oana_odds_at": "2026-12-17 09:47",
    "result": null,
    "payout": null,
    "hit": null,
@@ -1280,7 +1288,7 @@
     "3-1-2",
     "1-5-3"
    ],
-   "ana": "3-1-4",
+   "ana": "3-2-1",
    "oana": "5-1-2",
    "ana_tags": [],
    "oana_tags": [],
@@ -1334,8 +1342,8 @@
      "tags": []
     }
    ],
-   "ana_odds": 25.0,
-   "ana_odds_at": "2026-12-17 09:02",
+   "ana_odds": 33.5,
+   "ana_odds_at": "2026-12-17 09:47",
    "oana_cands": [
     {
      "t": "5-1-3",
@@ -1410,8 +1418,8 @@
      "tags": []
     }
    ],
-   "oana_odds": 306.4,
-   "oana_odds_at": "2026-12-17 09:02",
+   "oana_odds": 252.6,
+   "oana_odds_at": "2026-12-17 09:47",
    "result": null,
    "payout": null,
    "hit": null,
@@ -1483,8 +1491,8 @@
      "tags": []
     }
    ],
-   "ana_odds": 45.6,
-   "ana_odds_at": "2026-12-17 09:02",
+   "ana_odds": 41.1,
+   "ana_odds_at": "2026-12-17 09:47",
    "oana_cands": [
     {
      "t": "6-1-5",
@@ -1615,8 +1623,8 @@
      "tags": []
     }
    ],
-   "oana_odds": 208.7,
-   "oana_odds_at": "2026-12-17 09:02",
+   "oana_odds": 217.6,
+   "oana_odds_at": "2026-12-17 09:47",
    "result": null,
    "payout": null,
    "hit": null,
@@ -1677,8 +1685,8 @@
      ]
     }
    ],
-   "ana_odds": 59.4,
-   "ana_odds_at": "2026-12-17 09:02",
+   "ana_odds": 57.5,
+   "ana_odds_at": "2026-12-17 09:47",
    "oana_cands": [
     {
      "t": "5-2-1",
@@ -1807,8 +1815,8 @@
      ]
     }
    ],
-   "oana_odds": 196.6,
-   "oana_odds_at": "2026-12-17 09:02",
+   "oana_odds": 275.3,
+   "oana_odds_at": "2026-12-17 09:47",
    "result": null,
    "payout": null,
    "hit": null,
@@ -1876,8 +1884,8 @@
      "tags": []
     }
    ],
-   "ana_odds": 64.8,
-   "ana_odds_at": "2026-12-17 09:02",
+   "ana_odds": 58.3,
+   "ana_odds_at": "2026-12-17 09:47",
    "oana_cands": [
     {
      "t": "6-1-4",
@@ -1992,8 +2000,8 @@
      "tags": []
     }
    ],
-   "oana_odds": 186.4,
-   "oana_odds_at": "2026-12-17 09:02",
+   "oana_odds": 149.4,
+   "oana_odds_at": "2026-12-17 09:47",
    "result": null,
    "payout": null,
    "hit": null,
@@ -2084,8 +2092,8 @@
      ]
     }
    ],
-   "ana_odds": 25.6,
-   "ana_odds_at": "2026-12-17 09:02",
+   "ana_odds": 30.6,
+   "ana_odds_at": "2026-12-17 09:47",
    "oana_cands": [
     {
      "t": "6-2-3",
@@ -2202,8 +2210,8 @@
      ]
     }
    ],
-   "oana_odds": 153.9,
-   "oana_odds_at": "2026-12-17 09:02",
+   "oana_odds": 239.9,
+   "oana_odds_at": "2026-12-17 09:47",
    "result": null,
    "payout": null,
    "hit": null,
@@ -2226,7 +2234,7 @@
     "2-1-5"
    ],
    "ana": "2-1-3",
-   "oana": "5-1-4",
+   "oana": "5-1-2",
    "ana_tags": [],
    "oana_tags": [],
    "in_lose": 0.494,
@@ -2271,8 +2279,8 @@
      "tags": []
     }
    ],
-   "ana_odds": 29.4,
-   "ana_odds_at": "2026-12-17 09:02",
+   "ana_odds": 20.2,
+   "ana_odds_at": "2026-12-17 09:47",
    "oana_cands": [
     {
      "t": "5-1-2",
@@ -2363,8 +2371,8 @@
      "tags": []
     }
    ],
-   "oana_odds": 186.5,
-   "oana_odds_at": "2026-12-17 09:02",
+   "oana_odds": 116.1,
+   "oana_odds_at": "2026-12-17 09:47",
    "result": null,
    "payout": null,
    "hit": null,
@@ -3339,8 +3347,8 @@
     "1-6-5",
     "1-3-2"
    ],
-   "ana": null,
-   "oana": null,
+   "ana": "6-1-3",
+   "oana": "6-1-4",
    "ana_tags": [],
    "oana_tags": [],
    "in_lose": 0.488,
@@ -3385,8 +3393,8 @@
      "tags": []
     }
    ],
-   "ana_odds": null,
-   "ana_odds_at": null,
+   "ana_odds": 37.4,
+   "ana_odds_at": "2026-12-17 09:47",
    "oana_cands": [
     {
      "t": "6-1-4",
@@ -3515,8 +3523,8 @@
      ]
     }
    ],
-   "oana_odds": null,
-   "oana_odds_at": null,
+   "oana_odds": 562.1,
+   "oana_odds_at": "2026-12-17 09:47",
    "result": null,
    "payout": null,
    "hit": null,
@@ -7391,17 +7399,15 @@
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-16",
- "updated_at": "2026-12-17 09:32",
+ "updated_at": "2026-12-17 09:47",
  "log": [
-  "再採点期限を過ぎたため暫定表示を終了",
-  "水面一部未公開（6場）次回確認10分後",
-  "水面診断 試行13回 所要129.7秒 失敗[なし]",
-  "水面取得 7/13場",
-  "払戻取得 1レース",
-  "払戻診断 試行2回 所要18.6秒 失敗[なし]",
-  "穴・大穴オッズ確認 1レース 穴表示1 大穴表示1 大穴該当なし0 取得失敗0",
-  "穴・大穴オッズ診断 試行1回 所要9.2秒 失敗[なし]",
-  "実績台帳更新 1レース"
+  "水面一部未公開（5場）次回確認10分後",
+  "水面診断 試行13回 所要133.9秒 失敗[なし]",
+  "水面取得 8/13場",
+  "払戻取得 0レース",
+  "払戻診断 試行0回 所要0.0秒 失敗[なし]",
+  "穴・大穴オッズ確認 11レース 穴表示11 大穴表示11 大穴該当なし0 取得失敗0",
+  "穴・大穴オッズ診断 試行11回 所要102.8秒 失敗[なし]"
  ],
  "fetch_ok": true,
  "history": {
@@ -14842,8 +14848,8 @@
        "tags": []
       }
      ],
-     "ana_odds": 42.7,
-     "ana_odds_at": "2026-12-17 09:02",
+     "ana_odds": 32.4,
+     "ana_odds_at": "2026-12-17 09:47",
      "oana_cands": [
       {
        "t": "5-1-2",
@@ -14930,8 +14936,8 @@
        "tags": []
       }
      ],
-     "oana_odds": 241.5,
-     "oana_odds_at": "2026-12-17 09:02",
+     "oana_odds": 283.2,
+     "oana_odds_at": "2026-12-17 09:47",
      "result": null,
      "payout": null,
      "hit": null,
@@ -15019,8 +15025,8 @@
        ]
       }
      ],
-     "ana_odds": 59.2,
-     "ana_odds_at": "2026-12-17 09:02",
+     "ana_odds": 33.7,
+     "ana_odds_at": "2026-12-17 09:47",
      "oana_cands": [
       {
        "t": "6-1-3",
@@ -15137,8 +15143,8 @@
        ]
       }
      ],
-     "oana_odds": 143.2,
-     "oana_odds_at": "2026-12-17 09:02",
+     "oana_odds": 152.0,
+     "oana_odds_at": "2026-12-17 09:47",
      "result": null,
      "payout": null,
      "hit": null,
@@ -15220,8 +15226,8 @@
        ]
       }
      ],
-     "ana_odds": 35.4,
-     "ana_odds_at": "2026-12-17 09:02",
+     "ana_odds": 33.4,
+     "ana_odds_at": "2026-12-17 09:47",
      "oana_cands": [
       {
        "t": "6-1-2",
@@ -15379,8 +15385,8 @@
        ]
       }
      ],
-     "oana_odds": 229.3,
-     "oana_odds_at": "2026-12-17 09:02",
+     "oana_odds": 222.7,
+     "oana_odds_at": "2026-12-17 09:47",
      "result": null,
      "payout": null,
      "hit": null,
@@ -15436,8 +15442,8 @@
        "tags": []
       }
      ],
-     "ana_odds": 33.0,
-     "ana_odds_at": "2026-12-17 09:02",
+     "ana_odds": 33.9,
+     "ana_odds_at": "2026-12-17 09:47",
      "oana_cands": [
       {
        "t": "6-1-3",
@@ -15532,8 +15538,8 @@
        "tags": []
       }
      ],
-     "oana_odds": 258.6,
-     "oana_odds_at": "2026-12-17 09:02",
+     "oana_odds": 295.0,
+     "oana_odds_at": "2026-12-17 09:47",
      "result": null,
      "payout": null,
      "hit": null,
@@ -15555,7 +15561,7 @@
       "3-1-2",
       "1-5-3"
      ],
-     "ana": "3-1-4",
+     "ana": "3-2-1",
      "oana": "5-1-2",
      "ana_tags": [],
      "oana_tags": [],
@@ -15609,8 +15615,8 @@
        "tags": []
       }
      ],
-     "ana_odds": 25.0,
-     "ana_odds_at": "2026-12-17 09:02",
+     "ana_odds": 33.5,
+     "ana_odds_at": "2026-12-17 09:47",
      "oana_cands": [
       {
        "t": "5-1-3",
@@ -15685,8 +15691,8 @@
        "tags": []
       }
      ],
-     "oana_odds": 306.4,
-     "oana_odds_at": "2026-12-17 09:02",
+     "oana_odds": 252.6,
+     "oana_odds_at": "2026-12-17 09:47",
      "result": null,
      "payout": null,
      "hit": null,
@@ -15758,8 +15764,8 @@
        "tags": []
       }
      ],
-     "ana_odds": 45.6,
-     "ana_odds_at": "2026-12-17 09:02",
+     "ana_odds": 41.1,
+     "ana_odds_at": "2026-12-17 09:47",
      "oana_cands": [
       {
        "t": "6-1-5",
@@ -15890,8 +15896,8 @@
        "tags": []
       }
      ],
-     "oana_odds": 208.7,
-     "oana_odds_at": "2026-12-17 09:02",
+     "oana_odds": 217.6,
+     "oana_odds_at": "2026-12-17 09:47",
      "result": null,
      "payout": null,
      "hit": null,
@@ -15952,8 +15958,8 @@
        ]
       }
      ],
-     "ana_odds": 59.4,
-     "ana_odds_at": "2026-12-17 09:02",
+     "ana_odds": 57.5,
+     "ana_odds_at": "2026-12-17 09:47",
      "oana_cands": [
       {
        "t": "5-2-1",
@@ -16082,8 +16088,8 @@
        ]
       }
      ],
-     "oana_odds": 196.6,
-     "oana_odds_at": "2026-12-17 09:02",
+     "oana_odds": 275.3,
+     "oana_odds_at": "2026-12-17 09:47",
      "result": null,
      "payout": null,
      "hit": null,
@@ -16151,8 +16157,8 @@
        "tags": []
       }
      ],
-     "ana_odds": 64.8,
-     "ana_odds_at": "2026-12-17 09:02",
+     "ana_odds": 58.3,
+     "ana_odds_at": "2026-12-17 09:47",
      "oana_cands": [
       {
        "t": "6-1-4",
@@ -16267,8 +16273,8 @@
        "tags": []
       }
      ],
-     "oana_odds": 186.4,
-     "oana_odds_at": "2026-12-17 09:02",
+     "oana_odds": 149.4,
+     "oana_odds_at": "2026-12-17 09:47",
      "result": null,
      "payout": null,
      "hit": null,
@@ -16359,8 +16365,8 @@
        ]
       }
      ],
-     "ana_odds": 25.6,
-     "ana_odds_at": "2026-12-17 09:02",
+     "ana_odds": 30.6,
+     "ana_odds_at": "2026-12-17 09:47",
      "oana_cands": [
       {
        "t": "6-2-3",
@@ -16477,8 +16483,8 @@
        ]
       }
      ],
-     "oana_odds": 153.9,
-     "oana_odds_at": "2026-12-17 09:02",
+     "oana_odds": 239.9,
+     "oana_odds_at": "2026-12-17 09:47",
      "result": null,
      "payout": null,
      "hit": null,
@@ -16501,7 +16507,7 @@
       "2-1-5"
      ],
      "ana": "2-1-3",
-     "oana": "5-1-4",
+     "oana": "5-1-2",
      "ana_tags": [],
      "oana_tags": [],
      "in_lose": 0.494,
@@ -16546,8 +16552,8 @@
        "tags": []
       }
      ],
-     "ana_odds": 29.4,
-     "ana_odds_at": "2026-12-17 09:02",
+     "ana_odds": 20.2,
+     "ana_odds_at": "2026-12-17 09:47",
      "oana_cands": [
       {
        "t": "5-1-2",
@@ -16638,8 +16644,8 @@
        "tags": []
       }
      ],
-     "oana_odds": 186.5,
-     "oana_odds_at": "2026-12-17 09:02",
+     "oana_odds": 116.1,
+     "oana_odds_at": "2026-12-17 09:47",
      "result": null,
      "payout": null,
      "hit": null,
@@ -17614,8 +17620,8 @@
       "1-6-5",
       "1-3-2"
      ],
-     "ana": null,
-     "oana": null,
+     "ana": "6-1-3",
+     "oana": "6-1-4",
      "ana_tags": [],
      "oana_tags": [],
      "in_lose": 0.488,
@@ -17660,8 +17666,8 @@
        "tags": []
       }
      ],
-     "ana_odds": null,
-     "ana_odds_at": null,
+     "ana_odds": 37.4,
+     "ana_odds_at": "2026-12-17 09:47",
      "oana_cands": [
       {
        "t": "6-1-4",
@@ -17790,8 +17796,8 @@
        ]
       }
      ],
-     "oana_odds": null,
-     "oana_odds_at": null,
+     "oana_odds": 562.1,
+     "oana_odds_at": "2026-12-17 09:47",
      "result": null,
      "payout": null,
      "hit": null,
@@ -21663,9 +21669,9 @@
    ],
    "water": {
     "14": {
-     "weather": "雨",
-     "wind_speed": 2.0,
-     "wave_cm": 2.0,
+     "weather": "曇り",
+     "wind_speed": 3.0,
+     "wave_cm": 3.0,
      "temp": 13.0,
      "water_temp": 16.0,
      "wind_dir": "北西"
@@ -21696,11 +21702,11 @@
     },
     "17": {
      "weather": "曇り",
-     "wind_speed": 0.0,
+     "wind_speed": 1.0,
      "wave_cm": 1.0,
      "temp": 10.0,
-     "water_temp": 14.0,
-     "wind_dir": null
+     "water_temp": 15.0,
+     "wind_dir": "西"
     },
     "5": {
      "weather": "雨",
@@ -21717,9 +21723,17 @@
      "temp": 11.8,
      "water_temp": 11.2,
      "wind_dir": null
+    },
+    "8": {
+     "weather": "雨",
+     "wind_speed": 1.0,
+     "wave_cm": 0.0,
+     "temp": 10.0,
+     "water_temp": 13.0,
+     "wind_dir": "東"
     }
    },
-   "updated_at": "2026-12-17 09:32",
+   "updated_at": "2026-12-17 09:47",
    "model_version": "A-20261217",
    "provisional": false,
    "finalize_tries": 0
@@ -25859,7 +25873,7 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-17 09:32",
+ "generated_at": "2026-12-17 09:47",
  "result_cursor": 0,
  "next_try_at": "2026-12-16 22:07",
  "mbrace_backoff_min": 60,
@@ -25867,6 +25881,6 @@
  "entries_complete": true,
  "ana_backfill_try_at": "2026-12-16 18:24",
  "model_version": "A-20261217",
- "water_updated_at": "2026-12-17 09:32",
- "water_next_try_at": "2026-12-17 09:42"
+ "water_updated_at": "2026-12-17 09:47",
+ "water_next_try_at": "2026-12-17 09:57"
 }

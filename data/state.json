@@ -7469,8 +7469,7 @@
  "perf_counted_date": "2026-12-16",
  "updated_at": "2026-12-17 14:27",
  "log": [
-  "403/429遮断(水面) 30分間boatrace.jp取得を停止し前回値保持",
-  "水面診断 試行2回 所要0.0秒 失敗[HTTP403x1]",
+  "水面診断 試行0回 所要0.0秒 失敗[なし]",
   "水面取得 0/13場",
   "払戻取得 0レース",
   "払戻診断 試行0回 所要0.0秒 失敗[なし]"
@@ -26482,8 +26481,8 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-17 14:42",
- "result_cursor": 1,
+ "generated_at": "2026-12-17 14:46",
+ "result_cursor": 0,
  "next_try_at": "2026-12-16 22:07",
  "mbrace_backoff_min": 60,
  "provisional": false,

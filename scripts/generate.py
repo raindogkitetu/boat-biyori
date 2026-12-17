@@ -3,7 +3,7 @@
 v7修正: 403同一実行内停止(水面二重取得/払戻継続/並列残弾/429/mbrace当日)・
 部分Bファイルの当日トップアップ・穴大穴の表示6点との重複排除・実績レース単位台帳
 (部分確定/中止/前日確定/訂正差分)・原子書き込み+render防御+390px・stateロック/
-破損フォールバック/型正規化/鮮度キャッシュで更新時刻を進めない。Mac依存なし
+破損フォールバック/型正規化/鮮度キャッシュ使用回も更新時刻は進める（遮断・失敗時のみ凍結）。Mac依存なし
 (GitHub Actions ubuntu + 標準ライブラリ、7zはzip/平文なら不要)。
 前夜プリ生成: 翌日Bファイルを夜のうちに取得・採点し state.next_day に保持。
 朝はネットワーク無しで昇格して当日ページを即公開し、水面・払戻は後付けで enrich する。
@@ -1150,7 +1150,7 @@ def main():
         _targets=_missing if (_have and _missing) else state["venues"]  # 欠けがある間は全場再取得しない
         if fresh_water:
             water_ok=len(state["venues"])
-            log.append("水面は180分以内の取得値を使用（更新時刻は進めない）")
+            log.append("水面は180分以内の取得値を使用（公式取得は不要）")
         elif water_attempted:
             log.append("水面は同一実行内で取得済みのため再取得しない")
         elif (_missing and state.get("water_next_try_at")
@@ -1434,8 +1434,11 @@ def main():
         except Exception as e:
             log.append(f"履歴{hdate} 確定失敗: {type(e).__name__}")
         break  # 1実行で過去日は1日分まで（負荷と実行時間を抑える）
-    # 何も取得できなかった回は更新時刻を進めない（古い内容を新しく見せない）。
-    # 更新時刻は実取得/昇格の時だけ進める。鮮度キャッシュ使用では進めない。
+    # updated_atは「公式取得が遮断/失敗していないことを確認できた時刻」。
+    # 実取得・昇格・未公開確認（PR #25）に加え、取得不要な生成
+    # （水面キャッシュ有効・払戻対象なし）でも生成時刻まで進める。
+    # 進めないとfetch_ok=trueでも見張り18分判定が誤発火する（2026-12-17）。
+    # 遮断中・取得失敗時は従来どおり進めず、警告バナーを維持する。
     fetched=bool(promoted or actual_fetch)
     if attempted or promoted:
         state["fetch_ok"]=fetched
@@ -1443,7 +1446,7 @@ def main():
         # 取得不要な回（水面キャッシュ有効・払戻対象なし）は正常。
         # 補助表示（オッズ）起因のfetch_ok=falseを張り付かせない。
         state["fetch_ok"]=True
-    if fetched:
+    if state.get("fetch_ok") and not circuit_open() and (fetched or state.get("date")==str(day)):
         state["updated_at"]=now.strftime("%Y-%m-%d %H:%M")
     # entries_cacheは不完全な間トップアップ/後付けに要るので残す
     if not state.get("provisional") and state.get("entries_complete",True):
@@ -1636,9 +1639,8 @@ def render(state,now,archive_date=None):
         "if(daytime&&age>30){var d=document.createElement('p');d.className='warn';"
         "d.textContent='⚠️ 自動更新が止まっている可能性があります（最終更新 '+Math.floor(age)+'分前）。表示は古い場合があります。';"
         "document.querySelector('.wrap').prepend(d);}})();</script>")
-    # 時刻表示の分離: 水面40分再利用の回はupdated_at（実取得時刻）が凍結し、
-    # 生成自体は15分ごとに進んでいても古く見える。生成時刻と水面取得時刻を
-    # 分けて出し、どちらが古いか閲覧者に分かるようにする。
+    # 時刻表示の分離: 生成時刻と水面取得時刻を分けて出し、
+    # どちらが古いか閲覧者に分かるようにする。
     if archive_date:
         _time_pills=f"<span class=\"pill\">更新: {state['updated_at']} JST</span>"
     else:

@@ -654,9 +654,11 @@
     "1-4-2",
     "1-3-2"
    ],
-   "ana": null,
-   "oana": null,
-   "ana_tags": [],
+   "ana": "2-1-5",
+   "oana": "5-2-1",
+   "ana_tags": [
+    "まくり型"
+   ],
    "oana_tags": [],
    "in_lose": 0.374,
    "labels": [],
@@ -708,8 +710,8 @@
      "tags": []
     }
    ],
-   "ana_odds": null,
-   "ana_odds_at": null,
+   "ana_odds": 73.2,
+   "ana_odds_at": "2026-12-18 08:50",
    "oana_cands": [
     {
      "t": "5-2-1",
@@ -788,8 +790,8 @@
      "tags": []
     }
    ],
-   "oana_odds": null,
-   "oana_odds_at": null,
+   "oana_odds": 104.2,
+   "oana_odds_at": "2026-12-18 08:50",
    "result": null,
    "payout": null,
    "hit": null,
@@ -7170,16 +7172,15 @@
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-17",
- "updated_at": "2026-12-18 08:35",
+ "updated_at": "2026-12-18 08:50",
  "log": [
-  "水面一部未公開（2場）次回確認10分後",
-  "水面診断 試行3回 所要26.8秒 失敗[なし]",
-  "水面取得 1/13場",
-  "水面込みで再採点完了（3/13場）",
+  "水面プローブ未公開（3場分）次回確認10分後",
+  "水面診断 試行3回 所要30.0秒 失敗[なし]",
+  "水面取得 0/13場",
   "払戻取得 0レース",
   "払戻診断 試行0回 所要0.0秒 失敗[なし]",
-  "穴・大穴オッズ確認 3レース 穴表示3 大穴表示3 大穴該当なし0 取得失敗0",
-  "穴・大穴オッズ診断 試行3回 所要28.8秒 失敗[なし]"
+  "穴・大穴オッズ確認 1レース 穴表示1 大穴表示1 大穴該当なし0 取得失敗0",
+  "穴・大穴オッズ診断 試行1回 所要10.3秒 失敗[なし]"
  ],
  "fetch_ok": true,
  "history": {
@@ -22202,9 +22203,11 @@
       "1-4-2",
       "1-3-2"
      ],
-     "ana": null,
-     "oana": null,
-     "ana_tags": [],
+     "ana": "2-1-5",
+     "oana": "5-2-1",
+     "ana_tags": [
+      "まくり型"
+     ],
      "oana_tags": [],
      "in_lose": 0.374,
      "labels": [],
@@ -22256,8 +22259,8 @@
        "tags": []
       }
      ],
-     "ana_odds": null,
-     "ana_odds_at": null,
+     "ana_odds": 73.2,
+     "ana_odds_at": "2026-12-18 08:50",
      "oana_cands": [
       {
        "t": "5-2-1",
@@ -22336,8 +22339,8 @@
        "tags": []
       }
      ],
-     "oana_odds": null,
-     "oana_odds_at": null,
+     "oana_odds": 104.2,
+     "oana_odds_at": "2026-12-18 08:50",
      "result": null,
      "payout": null,
      "hit": null,
@@ -28739,7 +28742,7 @@
      "wind_dir": "南"
     }
    },
-   "updated_at": "2026-12-18 08:35",
+   "updated_at": "2026-12-18 08:50",
    "model_version": "A-20261217",
    "provisional": true,
    "finalize_tries": 0
@@ -33602,7 +33605,7 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-18 08:35",
+ "generated_at": "2026-12-18 08:50",
  "result_cursor": 0,
  "next_try_at": "2026-12-17 22:07",
  "mbrace_backoff_min": 60,
@@ -42505,7 +42508,7 @@
   }
  ],
  "water_probe_fix": "2026-12-18a",
- "water_probe_cursor": 11,
- "water_next_try_at": "2026-12-18 08:45",
+ "water_probe_cursor": 4,
+ "water_next_try_at": "2026-12-18 09:00",
  "water_updated_at": "2026-12-18 08:35"
 }

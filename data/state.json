@@ -7475,12 +7475,12 @@
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-16",
- "updated_at": "2026-12-17 16:46",
+ "updated_at": "2026-12-17 16:48",
  "log": [
-  "水面診断 試行13回 所要124.9秒 失敗[なし]",
+  "水面診断 試行13回 所要123.9秒 失敗[なし]",
   "水面取得 13/13場",
   "払戻取得 2レース",
-  "払戻診断 試行3回 所要27.0秒 失敗[なし]",
+  "払戻診断 試行3回 所要28.0秒 失敗[なし]",
   "実績台帳更新 2レース"
  ],
  "fetch_ok": true,
@@ -21883,7 +21883,7 @@
      "wind_dir": "南西"
     }
    },
-   "updated_at": "2026-12-17 16:46",
+   "updated_at": "2026-12-17 16:48",
    "model_version": "A-20261217",
    "provisional": false,
    "finalize_tries": 0
@@ -26707,7 +26707,7 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-17 16:46",
+ "generated_at": "2026-12-17 16:48",
  "result_cursor": 0,
  "next_try_at": "2026-12-16 22:07",
  "mbrace_backoff_min": 60,
@@ -26715,5 +26715,5 @@
  "entries_complete": true,
  "ana_backfill_try_at": "2026-12-16 18:24",
  "model_version": "A-20261217",
- "water_updated_at": "2026-12-17 16:46"
+ "water_updated_at": "2026-12-17 16:48"
 }

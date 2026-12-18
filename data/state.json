@@ -33863,7 +33863,7 @@
   }
  },
  "generated_at": "2026-12-18 10:33",
- "result_cursor": 2,
+ "result_cursor": 0,
  "next_try_at": "2026-12-17 22:07",
  "mbrace_backoff_min": 60,
  "provisional": false,

@@ -37431,7 +37431,7 @@
   }
  },
  "generated_at": "2026-12-18 21:07",
- "result_cursor": 5,
+ "result_cursor": 0,
  "next_try_at": "2026-12-18 18:12",
  "mbrace_backoff_min": 60,
  "provisional": false,

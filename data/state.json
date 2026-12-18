@@ -8773,12 +8773,12 @@
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-17",
- "updated_at": "2026-12-18 20:27",
+ "updated_at": "2026-12-18 20:40",
  "log": [
   "水面欠け1場は次回確認(2026-12-18 21:12)まで待機",
-  "払戻取得 1レース",
-  "払戻診断 試行2回 所要18.2秒 失敗[なし]",
-  "実績台帳更新 1レース"
+  "払戻は15分間隔のため次回生成で確認",
+  "払戻取得 0レース",
+  "払戻診断 試行0回 所要0.0秒 失敗[なし]"
  ],
  "fetch_ok": true,
  "history": {
@@ -31941,7 +31941,7 @@
      "wind_dir": "東"
     }
    },
-   "updated_at": "2026-12-18 20:27",
+   "updated_at": "2026-12-18 20:40",
    "model_version": "A-20261217",
    "provisional": false,
    "finalize_tries": 0
@@ -37431,8 +37431,8 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-18 20:27",
- "result_cursor": 6,
+ "generated_at": "2026-12-18 20:40",
+ "result_cursor": 1,
  "next_try_at": "2026-12-18 18:12",
  "mbrace_backoff_min": 60,
  "provisional": false,

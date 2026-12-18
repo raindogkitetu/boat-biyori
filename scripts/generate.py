@@ -60,12 +60,12 @@ def _mark_blocked(url):
 def _is_blocked(url):
     with _BLOCKED_LOCK: return _host_of(url) in _BLOCKED_HOSTS
 
-# 全リクエスト共通レート制限: 開始間隔5秒+ジッタ（2026-12-17遮断再発で2.5→5）。
+# 全リクエスト共通レート制限: 開始間隔8秒+ジッタ（2026-12-18遮断再発で5→8）。
 _RATE_LOCK=threading.Lock(); _RATE_LAST=[0.0]
 def _rate_wait():
     # 予約時刻だけロック内で決め、sleepはロック外（並列スレッドを直列化し過ぎない）
     with _RATE_LOCK:
-        slot=max(time.time(),_RATE_LAST[0]+5.0+random.uniform(0,2.0))
+        slot=max(time.time(),_RATE_LAST[0]+8.0+random.uniform(0,3.0))
         _RATE_LAST[0]=slot
     wait=slot-time.time()
     if wait>0: time.sleep(wait)
@@ -100,12 +100,13 @@ def _retryable(e):
     return _err_kind(e)=="timeout"
 
 MAX_BYTES=8*1024*1024
-# 1生成あたり払戻/オッズ/履歴の総リクエスト上限（2026-12-17遮断再発対策）。
-# 水面は朝の初回13場が必須のため予算外（欠け場のみ・180分キャッシュで別途抑制）。
-# 払戻一覧→オッズの順に使うため、予算切れは補助表示（オッズ）から落ちる。
-BOATRACE_BUDGET=5; _BUDGET_USED=[0]; _BUDGET_LOCK=threading.Lock()
+# 1生成あたりboatrace.jp総リクエスト上限（2026-12-18遮断再発対策）。
+# 生成は約5分間隔のため、水面を予算外にすると水面最大6+払戻/オッズ5=11件/生成
+# （最大130件/時）になり403を繰り返した。水面含め総量4件/生成に固定する。
+# 水面→払戻一覧→オッズの順に使うため、予算切れは補助表示（オッズ）から落ちる。
+BOATRACE_BUDGET=4; _BUDGET_USED=[0]; _BUDGET_LOCK=threading.Lock()
 def _budget_take(url):
-    if "boatrace.jp" not in _host_of(url) or "/beforeinfo" in url: return
+    if "boatrace.jp" not in _host_of(url): return
     with _BUDGET_LOCK:
         if _BUDGET_USED[0]>=BOATRACE_BUDGET:
             raise RuntimeError(f"boatrace request budget {BOATRACE_BUDGET}/run exhausted")
@@ -531,9 +532,9 @@ def fetch_water(day, jcds):
         routes=[("www.boatrace.jp",1),("www.boatrace.jp",2)]  # 朝対策: 最大2経路
         for idx,(host,rno) in enumerate(routes):
             if idx>0 and best is None:
-                # 初回がネットワーク失敗: 同一経路を1回だけ再試行して終了（最大2試行）
-                if net_fail>=2: break
-                host,rno="www.boatrace.jp",1
+                # 初回がネットワーク失敗: 再試行しない（2026-12-18負荷削減）。
+                # 次回確認枠で巡回し直す方が遮断ペナルティを延ばさない。
+                break
             try:
                 raw=fetch(f"https://{host}/owpc/pc/race/beforeinfo?rno={rno}&jcd={jcd:02d}&hd={day:%Y%m%d}",
                           timeout=12,max_attempts=1)
@@ -957,14 +958,14 @@ def main():
         if water:
             actual_fetch=True; note_success()
             if WATER_STATS["notpub"]>0:
-                _wm=10 if now.hour*60+now.minute<=570 else 30
+                _wm=20 if now.hour*60+now.minute<=570 else 60
                 state["water_next_try_at"]=(now+timedelta(minutes=_wm)).strftime("%Y-%m-%d %H:%M")
                 log.append(f"水面一部未公開（{WATER_STATS['notpub']}場）次回確認{_wm}分後")
             else:
                 state.pop("water_next_try_at",None)
         elif WATER_STATS["notpub"]>0 and WATER_STATS["failed"]==0:
             actual_fetch=True; note_success()
-            mins=15 if now.hour*60+now.minute<510 else 10
+            mins=20
             state["water_next_try_at"]=(now+timedelta(minutes=mins)).strftime("%Y-%m-%d %H:%M")
             log.append(f"水面プローブ未公開（{WATER_STATS['notpub']}場分）次回確認{mins}分後")
     def any_deadline_passed(races):
@@ -1163,7 +1164,7 @@ def main():
         _pool=_missing if _missing else list(state["venues"])
         _cur=int(state.get("water_probe_cursor") or 0)%len(_pool) if _pool else 0
         _rot=_pool[_cur:]+_pool[:_cur]
-        _targets=_rot[:3]
+        _targets=_rot[:3] if now.hour*60+now.minute<=570 else _rot[:1]  # 09:30以降の欠け場確認は1場/回
         if fresh_water:
             water_ok=len(state["venues"])
             log.append("水面は180分以内の取得値を使用（公式取得は不要）")
@@ -1182,11 +1183,13 @@ def main():
             except BlockedError as _be:
                 water={}; note_blocked("水面",_be)
             if len(state.get("water") or {})+len(water)<len(state["venues"]):
-                # 欠け場の巡回プローブは10分空ける（3場/回なので負荷は小さい。
+                # 欠け場の巡回プローブは朝20分・09:30以降60分空ける
+                # （夜場の水面は午後に公開されるため午前中の頻回確認は無駄打ち。
                 # water_confirmedが未公開確認時に設定した時刻を上書きしない）
                 _nt=_until("water_next_try_at")
                 if _nt is None or _nt<now:
-                    state["water_next_try_at"]=(now+timedelta(minutes=10)).strftime("%Y-%m-%d %H:%M")
+                    _wm2=20 if now.hour*60+now.minute<=570 else 60
+                    state["water_next_try_at"]=(now+timedelta(minutes=_wm2)).strftime("%Y-%m-%d %H:%M")
             log.append(diag_line("水面",_d0))
             water_ok=len(water)
             merged=dict(state.get("water") or {})
@@ -1278,9 +1281,16 @@ def main():
         wanted=wanted[off:]+wanted[:off]
         state["result_cursor"]=(off+1)%len(wanted)
     _d0=diag_snapshot()
-    if wanted and state.get("date")==str(day) and not circuit_open(): attempted=True
+    # 払戻一覧は15分に1回まで（生成は約5分間隔のため毎回叩くと12件/時になる。
+    # 結果反映が最大15分遅れる代わりに公式負荷を1/3にする。2026-12-18）
+    _pt=_until("pay_try_at")
+    _pay_due=bool(wanted) and (_pt is None or now-_pt>=timedelta(minutes=15))
+    if _pay_due and state.get("date")==str(day) and not circuit_open():
+        attempted=True; state["pay_try_at"]=now.strftime("%Y-%m-%d %H:%M")
+    elif wanted and not circuit_open():
+        log.append("払戻は15分間隔のため次回生成で確認")
     try:
-        results={} if circuit_open() or state.get("date")!=str(day) else fetch_results(day,wanted)
+        results={} if circuit_open() or state.get("date")!=str(day) or not _pay_due else fetch_results(day,wanted)
         if results: actual_fetch=True; note_success()
     except BlockedError as _be:
         results={}; note_blocked("払戻",_be)
@@ -1356,10 +1366,10 @@ def main():
                 ta=datetime.strptime(str(r.get("odds_try_at")),"%Y-%m-%d %H:%M").replace(tzinfo=JST)
             except Exception:
                 ta=None
-            if ta and now-ta<timedelta(minutes=60): continue
+            if ta and now-ta<timedelta(minutes=90): continue
             odds_targets.append(r)
         odds_targets.sort(key=lambda r:r.get("deadline") or "99:99")
-        odds_targets=odds_targets[:3]  # 403対策: 1回3レースまで
+        odds_targets=odds_targets[:2]  # 403対策: 1回2レースまで（2026-12-18）
         if odds_targets and not circuit_open() and not (_until('odds_blocked_until') and now<_until('odds_blocked_until')):
             # オッズは補助表示。attempted/actual_fetch/note_successに触らず、
             # 失敗してもfetch_ok・updated_at・水面/払戻の遮断に波及させない。
@@ -1367,9 +1377,12 @@ def main():
             odds_map,odds_failed,odds_blocked_this_run=fetch_odds(
                 day,[(r["jcd"],r["race_no"]) for r in odds_targets])
             if odds_blocked_this_run:
-                # オッズ専用遮断: 水面・払戻の取得まで止めない。成功分は使う。
+                # オッズ403でも同一ホスト遮断。補助表示だからと水面・払戻を
+                # 叩き続けるとペナルティが延びるため全取得を止める（2026-12-18）。
+                # 成功済みオッズは使う。穴・大穴は未取得扱い。
                 state["odds_blocked_until"]=(now+timedelta(minutes=120)).strftime("%Y-%m-%d %H:%M")
-                log.append("403/429遮断(穴・大穴オッズ) 120分間オッズ取得を停止し穴・大穴は未取得扱い")
+                note_blocked("穴・大穴オッズ")
+                state["fetch_ok"]=False
             shown=none_qual=failed_n=ana_shown=0
             def _pick(r,odds,key):
                 lo,hi=(20,100) if key=="ana" else (100,float("inf"))
@@ -1451,7 +1464,8 @@ def main():
         unresolved=[(r["jcd"],r["race_no"]) for r in hraces if not r.get("result")]
         # オッズで403を受けた直後に同ホストを履歴払戻で再び叩かない
         # （遮断悪化防止。履歴回収は次回実行へ回す）。
-        if not unresolved or circuit_open() or odds_blocked_this_run or now.minute>=15: continue  # 履歴回収は毎時1回まで
+        _ht=_until("history_try_at")
+        if not unresolved or circuit_open() or odds_blocked_this_run or (_ht is not None and now-_ht<timedelta(minutes=60)): continue  # 履歴回収は60分に1回まで
         if int(hd.get("finalize_tries") or 0)>=8:
             # 8回試して取れない分は対象外として確定し、無限取得を止める
             for r in hraces:
@@ -1460,7 +1474,7 @@ def main():
             count_perf(state,hdate,hraces)
             log.append(f"履歴{hdate} 未確定{len(unresolved)}件を対象外で確定")
             continue
-        hd["finalize_tries"]=int(hd.get("finalize_tries") or 0)+1; attempted=True
+        hd["finalize_tries"]=int(hd.get("finalize_tries") or 0)+1; attempted=True; state["history_try_at"]=now.strftime("%Y-%m-%d %H:%M")
         try:
             hday=datetime.strptime(hdate,"%Y-%m-%d").date()
             hres=fetch_results(hday,unresolved)

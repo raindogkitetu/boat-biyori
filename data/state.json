@@ -8776,11 +8776,11 @@
  "updated_at": "2026-12-18 20:40",
  "log": [
   "水面欠け1場は次回確認(2026-12-18 21:12)まで待機",
-  "払戻は15分間隔のため次回生成で確認",
+  "403/429遮断(払戻) 240分間boatrace.jp取得を停止し前回値保持",
   "払戻取得 0レース",
-  "払戻診断 試行0回 所要0.0秒 失敗[なし]"
+  "払戻診断 試行1回 所要0.3秒 失敗[HTTP403x1]"
  ],
- "fetch_ok": true,
+ "fetch_ok": false,
  "history": {
   "2026-12-12": {
    "races": [
@@ -37431,8 +37431,8 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-18 20:40",
- "result_cursor": 1,
+ "generated_at": "2026-12-18 20:55",
+ "result_cursor": 2,
  "next_try_at": "2026-12-18 18:12",
  "mbrace_backoff_min": 60,
  "provisional": false,
@@ -37442,7 +37442,7 @@
  "water_probe_fix": "2026-12-18a",
  "water_probe_cursor": 2,
  "water_updated_at": "2026-12-18 20:12",
- "pay_try_at": "2026-12-18 20:27",
+ "pay_try_at": "2026-12-18 20:55",
  "next_day": {
   "date": "2026-12-19",
   "races": [
@@ -48503,5 +48503,6 @@
   "complete": true,
   "prepared_at": "2026-12-18 18:12"
  },
- "water_next_try_at": "2026-12-18 21:12"
+ "water_next_try_at": "2026-12-18 21:12",
+ "blocked_until": "2026-12-19 00:55"
 }

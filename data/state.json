@@ -7172,15 +7172,13 @@
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-17",
- "updated_at": "2026-12-18 08:50",
+ "updated_at": "2026-12-18 09:00",
  "log": [
   "水面プローブ未公開（3場分）次回確認10分後",
-  "水面診断 試行3回 所要30.0秒 失敗[なし]",
+  "水面診断 試行4回 所要41.0秒 失敗[timeoutx2]",
   "水面取得 0/13場",
   "払戻取得 0レース",
-  "払戻診断 試行0回 所要0.0秒 失敗[なし]",
-  "穴・大穴オッズ確認 1レース 穴表示1 大穴表示1 大穴該当なし0 取得失敗0",
-  "穴・大穴オッズ診断 試行1回 所要10.3秒 失敗[なし]"
+  "払戻診断 試行0回 所要0.0秒 失敗[なし]"
  ],
  "fetch_ok": true,
  "history": {
@@ -28742,7 +28740,7 @@
      "wind_dir": "南"
     }
    },
-   "updated_at": "2026-12-18 08:50",
+   "updated_at": "2026-12-18 09:00",
    "model_version": "A-20261217",
    "provisional": true,
    "finalize_tries": 0
@@ -33605,7 +33603,7 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-18 08:50",
+ "generated_at": "2026-12-18 09:00",
  "result_cursor": 0,
  "next_try_at": "2026-12-17 22:07",
  "mbrace_backoff_min": 60,
@@ -42508,7 +42506,7 @@
   }
  ],
  "water_probe_fix": "2026-12-18a",
- "water_probe_cursor": 4,
- "water_next_try_at": "2026-12-18 09:00",
+ "water_probe_cursor": 7,
+ "water_next_try_at": "2026-12-18 09:10",
  "water_updated_at": "2026-12-18 08:35"
 }

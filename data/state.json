@@ -5915,9 +5915,9 @@
    ],
    "oana_odds": null,
    "oana_odds_at": null,
-   "result": null,
-   "payout": null,
-   "hit": null,
+   "result": "1-4-2",
+   "payout": 2750,
+   "hit": false,
    "ana_hit": null,
    "oana_hit": null
   },
@@ -8746,11 +8746,11 @@
   }
  ],
  "performance": {
-  "races": 482,
-  "stake": 354500,
+  "races": 483,
+  "stake": 355100,
   "payout": 282550,
   "hits": 199,
-  "virtual": 400,
+  "virtual": 401,
   "ana_races": 165,
   "ana_hits": 1,
   "ana_payout": 2160,
@@ -8765,11 +8765,11 @@
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-17",
- "updated_at": "2026-12-18 19:42",
+ "updated_at": "2026-12-18 19:57",
  "log": [
   "水面欠け2場は次回確認(2026-12-18 20:12)まで待機",
   "払戻取得 1レース",
-  "払戻診断 試行2回 所要18.9秒 失敗[なし]",
+  "払戻診断 試行2回 所要19.7秒 失敗[なし]",
   "実績台帳更新 1レース"
  ],
  "fetch_ok": true,
@@ -28990,9 +28990,9 @@
      ],
      "oana_odds": null,
      "oana_odds_at": null,
-     "result": null,
-     "payout": null,
-     "hit": null,
+     "result": "1-4-2",
+     "payout": 2750,
+     "hit": false,
      "ana_hit": null,
      "oana_hit": null
     },
@@ -31925,7 +31925,7 @@
      "wind_dir": "北西"
     }
    },
-   "updated_at": "2026-12-18 19:42",
+   "updated_at": "2026-12-18 19:57",
    "model_version": "A-20261217",
    "provisional": false,
    "finalize_tries": 0
@@ -37356,10 +37356,29 @@
    "oana2_races": 1,
    "oana2_hits": 0,
    "oana2_payout": 0
+  },
+  "2026-12-18:22:9": {
+   "races": 1,
+   "stake": 600,
+   "payout": 0,
+   "hits": 0,
+   "virtual": 1,
+   "ana_races": 0,
+   "ana_hits": 0,
+   "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
+   "oana_races": 0,
+   "oana_hits": 0,
+   "oana_payout": 0,
+   "oana2_races": 0,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-18 19:42",
- "result_cursor": 3,
+ "generated_at": "2026-12-18 19:57",
+ "result_cursor": 4,
  "next_try_at": "2026-12-18 18:12",
  "mbrace_backoff_min": 60,
  "provisional": false,
@@ -37369,7 +37388,7 @@
  "water_probe_fix": "2026-12-18a",
  "water_probe_cursor": 1,
  "water_updated_at": "2026-12-18 19:12",
- "pay_try_at": "2026-12-18 19:42",
+ "pay_try_at": "2026-12-18 19:57",
  "next_day": {
   "date": "2026-12-19",
   "races": [

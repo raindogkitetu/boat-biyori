@@ -37430,8 +37430,8 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-18 21:42",
- "result_cursor": 5,
+ "generated_at": "2026-12-18 21:47",
+ "result_cursor": 0,
  "next_try_at": "2026-12-18 18:12",
  "mbrace_backoff_min": 60,
  "provisional": false,

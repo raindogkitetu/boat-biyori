@@ -19,39 +19,39 @@
    "weather": "晴",
    "wind_speed": 2.0,
    "wave_cm": 2.0,
-   "temp": 8.0,
+   "temp": 10.0,
    "water_temp": 10.0,
-   "wind_dir": "南東"
+   "wind_dir": null
   },
   "14": {
-   "weather": "曇り",
-   "wind_speed": 2.0,
-   "wave_cm": 2.0,
-   "temp": 12.0,
+   "weather": "晴",
+   "wind_speed": 3.0,
+   "wave_cm": 3.0,
+   "temp": 13.0,
    "water_temp": 15.0,
-   "wind_dir": "北西"
+   "wind_dir": null
   },
   "21": {
    "weather": "曇り",
    "wind_speed": 1.0,
    "wave_cm": 1.0,
-   "temp": 9.4,
-   "water_temp": 12.3,
-   "wind_dir": "東"
+   "temp": 13.0,
+   "water_temp": 12.8,
+   "wind_dir": null
   },
   "17": {
-   "weather": "曇り",
-   "wind_speed": 0.0,
+   "weather": "晴",
+   "wind_speed": null,
    "wave_cm": 1.0,
-   "temp": 9.0,
+   "temp": 13.0,
    "water_temp": 15.0,
    "wind_dir": null
   },
   "2": {
    "weather": "晴",
-   "wind_speed": 0.0,
-   "wave_cm": 0.0,
-   "temp": 10.0,
+   "wind_speed": 1.0,
+   "wave_cm": 1.0,
+   "temp": 12.0,
    "water_temp": 10.0,
    "wind_dir": null
   },
@@ -59,49 +59,49 @@
    "weather": "曇り",
    "wind_speed": 2.0,
    "wave_cm": 1.0,
-   "temp": 12.0,
+   "temp": 14.0,
    "water_temp": 11.0,
-   "wind_dir": "北西"
+   "wind_dir": null
   },
   "16": {
-   "weather": "曇り",
-   "wind_speed": 2.0,
-   "wave_cm": 3.0,
-   "temp": 12.0,
+   "weather": "晴",
+   "wind_speed": 1.0,
+   "wave_cm": 1.0,
+   "temp": 13.0,
    "water_temp": 14.0,
-   "wind_dir": "南東"
+   "wind_dir": null
   },
   "24": {
    "weather": "曇り",
-   "wind_speed": 2.0,
-   "wave_cm": 1.0,
-   "temp": 13.0,
+   "wind_speed": 3.0,
+   "wave_cm": 2.0,
+   "temp": 12.0,
    "water_temp": 16.0,
-   "wind_dir": "北西"
+   "wind_dir": null
   },
   "7": {
    "weather": "晴",
-   "wind_speed": 2.0,
-   "wave_cm": 1.0,
-   "temp": 13.0,
+   "wind_speed": 1.0,
+   "wave_cm": null,
+   "temp": 11.0,
    "water_temp": 13.0,
-   "wind_dir": "北西"
+   "wind_dir": null
   },
   "19": {
-   "weather": "晴",
-   "wind_speed": 3.0,
-   "wave_cm": 3.0,
-   "temp": 12.0,
+   "weather": "曇り",
+   "wind_speed": 1.0,
+   "wave_cm": 1.0,
+   "temp": 9.0,
    "water_temp": 13.0,
-   "wind_dir": "北"
+   "wind_dir": null
   },
   "13": {
    "weather": "曇り",
    "wind_speed": 4.0,
-   "wave_cm": 0.0,
+   "wave_cm": null,
    "temp": 13.5,
    "water_temp": 11.2,
-   "wind_dir": "西"
+   "wind_dir": null
   },
   "5": {
    "weather": "晴",
@@ -109,7 +109,7 @@
    "wave_cm": 2.0,
    "temp": 13.0,
    "water_temp": 13.0,
-   "wind_dir": "東"
+   "wind_dir": null
   }
  },
  "races": [
@@ -8052,12 +8052,12 @@
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-18",
- "updated_at": "2026-12-19 22:07",
+ "updated_at": "2026-12-19 22:25",
  "log": [
-  "翌日プリ生成完了 2026-12-20 168レース complete=True",
-  "水面は180分以内の取得値を使用（公式取得は不要）",
+  "水面診断 試行12回 所要113.8秒 失敗[なし]",
+  "水面取得 12/12場",
   "払戻取得 0レース",
-  "払戻診断 試行0回 所要0.0秒 失敗[なし]"
+  "払戻診断 試行2回 所要18.7秒 失敗[なし]"
  ],
  "fetch_ok": true,
  "history": {
@@ -39165,39 +39165,39 @@
      "weather": "晴",
      "wind_speed": 2.0,
      "wave_cm": 2.0,
-     "temp": 8.0,
+     "temp": 10.0,
      "water_temp": 10.0,
-     "wind_dir": "南東"
+     "wind_dir": null
     },
     "14": {
-     "weather": "曇り",
-     "wind_speed": 2.0,
-     "wave_cm": 2.0,
-     "temp": 12.0,
+     "weather": "晴",
+     "wind_speed": 3.0,
+     "wave_cm": 3.0,
+     "temp": 13.0,
      "water_temp": 15.0,
-     "wind_dir": "北西"
+     "wind_dir": null
     },
     "21": {
      "weather": "曇り",
      "wind_speed": 1.0,
      "wave_cm": 1.0,
-     "temp": 9.4,
-     "water_temp": 12.3,
-     "wind_dir": "東"
+     "temp": 13.0,
+     "water_temp": 12.8,
+     "wind_dir": null
     },
     "17": {
-     "weather": "曇り",
-     "wind_speed": 0.0,
+     "weather": "晴",
+     "wind_speed": null,
      "wave_cm": 1.0,
-     "temp": 9.0,
+     "temp": 13.0,
      "water_temp": 15.0,
      "wind_dir": null
     },
     "2": {
      "weather": "晴",
-     "wind_speed": 0.0,
-     "wave_cm": 0.0,
-     "temp": 10.0,
+     "wind_speed": 1.0,
+     "wave_cm": 1.0,
+     "temp": 12.0,
      "water_temp": 10.0,
      "wind_dir": null
     },
@@ -39205,49 +39205,49 @@
      "weather": "曇り",
      "wind_speed": 2.0,
      "wave_cm": 1.0,
-     "temp": 12.0,
+     "temp": 14.0,
      "water_temp": 11.0,
-     "wind_dir": "北西"
+     "wind_dir": null
     },
     "16": {
-     "weather": "曇り",
-     "wind_speed": 2.0,
-     "wave_cm": 3.0,
-     "temp": 12.0,
+     "weather": "晴",
+     "wind_speed": 1.0,
+     "wave_cm": 1.0,
+     "temp": 13.0,
      "water_temp": 14.0,
-     "wind_dir": "南東"
+     "wind_dir": null
     },
     "24": {
      "weather": "曇り",
-     "wind_speed": 2.0,
-     "wave_cm": 1.0,
-     "temp": 13.0,
+     "wind_speed": 3.0,
+     "wave_cm": 2.0,
+     "temp": 12.0,
      "water_temp": 16.0,
-     "wind_dir": "北西"
+     "wind_dir": null
     },
     "7": {
      "weather": "晴",
-     "wind_speed": 2.0,
-     "wave_cm": 1.0,
-     "temp": 13.0,
+     "wind_speed": 1.0,
+     "wave_cm": null,
+     "temp": 11.0,
      "water_temp": 13.0,
-     "wind_dir": "北西"
+     "wind_dir": null
     },
     "19": {
-     "weather": "晴",
-     "wind_speed": 3.0,
-     "wave_cm": 3.0,
-     "temp": 12.0,
+     "weather": "曇り",
+     "wind_speed": 1.0,
+     "wave_cm": 1.0,
+     "temp": 9.0,
      "water_temp": 13.0,
-     "wind_dir": "北"
+     "wind_dir": null
     },
     "13": {
      "weather": "曇り",
      "wind_speed": 4.0,
-     "wave_cm": 0.0,
+     "wave_cm": null,
      "temp": 13.5,
      "water_temp": 11.2,
-     "wind_dir": "西"
+     "wind_dir": null
     },
     "5": {
      "weather": "晴",
@@ -39255,13 +39255,10 @@
      "wave_cm": 2.0,
      "temp": 13.0,
      "water_temp": 13.0,
-     "wind_dir": "東"
+     "wind_dir": null
     }
    },
-   "updated_at": "2026-12-19 22:07",
-   "model_version": "A-20261217",
-   "provisional": false,
-   "finalize_tries": 0
+   "updated_at": "2026-12-19 22:25"
   }
  },
  "ana_backfill_date": "2026-12-13",
@@ -45560,7 +45557,7 @@
  "water_probe_cursor": 1,
  "pay_try_at": "2026-12-19 20:22",
  "history_try_at": "2026-12-19 12:34",
- "water_updated_at": "2026-12-19 18:14",
+ "water_updated_at": "2026-12-19 22:25",
  "next_day": {
   "date": "2026-12-20",
   "races": [

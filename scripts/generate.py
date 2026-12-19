@@ -593,7 +593,7 @@ def archive_section(state,archive_date):
         ana_txt=(f" 🎯穴的中{st['ana_hits']}" if st.get("ana_hits") else "")+(
                  f" 💥大穴的中{st['oana_hits']}" if st.get("oana_hits") else "")
         rows+=(f"<div class='venue'><a href='archive/{d}.html'><b>{d}</b></a> "
-               f"{st['done']}レース確定 的中{st['hits']} 回収率{st['rec']:.1f}%"
+               f"{st['done']}レース確定 本体的中{st['hits']} 回収率{st['rec']:.1f}%"
                f"（投資¥{st['stake']:,} 払戻¥{st['payout']:,}）{ana_txt}</div>")
     return f"<h2>日別アーカイブ</h2><p class='sub'>過去の自信度レースと実績を日付ごとに見返せます（6点×100円換算）。</p>{rows}"
 

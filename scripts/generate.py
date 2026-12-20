@@ -1567,7 +1567,7 @@ def archive_section(state,archive_date):
         ana_txt=(f" 🎯穴的中{st['ana_hits']}" if st.get("ana_hits") else "")+(
                  f" 💥大穴的中{st['oana_hits']}" if st.get("oana_hits") else "")
         rows+=(f"<div class='venue'><a href='archive/{html.escape(str(d))}.html'><b>{html.escape(str(d))}</b></a> "
-               f"{st['done']}レース確定 本体的中{st['hits']} 回収率{st['rec']:.1f}%"
+               f"{st['done']}レース確定 予想6点的中{st['hits']} 回収率{st['rec']:.1f}%"
                f"（投資¥{st['stake']:,} 払戻¥{st['payout']:,}）{ana_txt}</div>")
     return f"<h2>日別アーカイブ</h2><p class='sub'>過去の自信度レースと実績を日付ごとに見返せます（6点×100円換算）。</p>{rows}"
 
@@ -1649,7 +1649,7 @@ def render(state,now,archive_date=None):
         if r.get("result")=="VOID":
             res="中止・返還（実績対象外）"
         elif r.get("result"):
-            res=f"結果 {html.escape(str(r['result']))} {'本体的中 払戻¥'+format(payout,',') if r.get('hit') else '本体外れ'}"
+            res=f"結果 {html.escape(str(r['result']))} {'予想6点的中 払戻¥'+format(payout,',') if r.get('hit') else '予想6点は外れ'}"
         else:
             res="結果待ち"
         img=(f"<div class='stampwrap'><img class='stamp' src='data:image/png;base64,{stamp}' alt='的中'>"
@@ -1842,7 +1842,7 @@ body{{font-size:14px}} .hero h1{{font-size:23px}} .stat b{{font-size:19px}}
 表示します（2026-12-16から。締切3時間前〜締切前に確認し、該当なし・
 オッズ未取得のレースでは表示しません。旧基準の過去検証は穴 的中率約2.5%・
 平均払戻約2,610円、大穴21〜60位 的中率約0.5%・平均払戻約21,981円）。
-どちらも回収率は100%未満のおまけ提示で、実績は本体6点と混ぜず別枠の仮想記録にし、
+どちらも回収率は100%未満のおまけ提示で、実績は予想6点と混ぜず別枠の仮想記録にし、
 新基準分は変更日を境に旧基準と分けて集計します。
 取得できない項目は「未取得」と表示し推測しません。</p></details>
 <p><small>免責: 無料・個人利用のお試し公開です。ノンクレームでお願いします。的中・利益は保証しません。

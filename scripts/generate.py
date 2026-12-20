@@ -676,6 +676,54 @@ def fetch_odds(day, targets):
     # オッズ専用に処理する（例外で全滅させない）。
     return out,failed,bool(blocked)
 
+def parse_pay_list(raw_html):
+    """払戻金一覧ページを {(jcd,race):(combo,payout)} へ。
+
+    実ページ形式（2026-12-20実測）: 表ごとに最大5場が横並びで、場名は
+    img alt、組番は「2 1 5」の空白区切り（ハイフン無し）、払戻は &yen;3,420。
+    旧パーサはタグ除去後のテキストを場名で分割しハイフン組番を探していたため
+    常に0件で、個別探針1件/15分だけが反映される飛び飛び表示になっていた。
+    表・行・セル単位で読む。
+    """
+    out={}
+    name2jcd={n:j for j,n in VENUES.items()}
+    def cell_text(c):
+        c=html.unescape(c)
+        c=re.sub(r"<[^>]+>"," ",c)
+        return re.sub(r"\s+"," ",c.translate(FW)).strip()
+    for table in re.findall(r"<table[^>]*>(.*?)</table>",raw_html,re.S|re.I):
+        rows=re.findall(r"<tr[^>]*>(.*?)</tr>",table,re.S|re.I)
+        if len(rows)<3: continue
+        # 先頭行の img alt が場名（列順）。alt無し表は払戻表ではない。
+        venues=[]
+        for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>",rows[0],re.S|re.I):
+            m=re.search(r'alt="([^"]*)"',c)
+            if m and m.group(1).strip() in name2jcd:
+                venues.append(name2jcd[m.group(1).strip()])
+        if not venues: continue
+        for row in rows[1:]:
+            cells=[cell_text(c) for c in
+                   re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>",row,re.S|re.I)]
+            if not cells: continue
+            m=re.fullmatch(r"(\d{1,2})R",cells[0])
+            if not m: continue
+            race=int(m.group(1))
+            if not 1<=race<=12: continue
+            for vi,jcd in enumerate(venues):
+                base=1+vi*3
+                if base+1>=len(cells): break
+                combo_txt,pay_txt=cells[base],cells[base+1]
+                if re.search(r"中止|不成立|返還",combo_txt):
+                    out.setdefault((jcd,race),("VOID",0)); continue
+                cm=re.fullmatch(r"([1-6])\s+([1-6])\s+([1-6])",combo_txt)
+                pm=re.search(r"[¥￥]\s*([\d,]+)",pay_txt)
+                if not cm or not pm: continue  # 未確定セルは締切時刻表示
+                boats=(cm.group(1),cm.group(2),cm.group(3))
+                payout=int(pm.group(1).replace(",",""))
+                if len(set(boats))!=3 or payout<70: continue
+                out.setdefault((jcd,race),("-".join(boats),payout))
+    return out
+
 def fetch_results(day, wanted=()):
     """払戻 {(jcd,race):(combo,payout)}。一覧→個別結果ページの順で堅牢に。"""
     out={}
@@ -683,27 +731,15 @@ def fetch_results(day, wanted=()):
         return out  # 朝対策: 締切+10分過ぎレースが無ければ払戻取得しない
     for url in (f"https://www.boatrace.jp/owpc/pc/race/pay?hd={day:%Y%m%d}",):
         try:
-            text=_text(fetch(url,timeout=15,max_attempts=1).decode("utf-8",errors="replace"))
+            raw=fetch(url,timeout=15,max_attempts=1).decode("utf-8",errors="replace")
         except BlockedError:
             raise
         except Exception as e:
             print(f"pay fetch failed {url}: {e}",file=sys.stderr); continue
-        names=sorted(VENUES.items(),key=lambda kv:-len(kv[1]))
-        pat="("+"|".join(re.escape(n) for _,n in names)+")"
-        parts=re.split(pat,text); name2jcd={n:j for j,n in VENUES.items()}
-        for i in range(1,len(parts)-1,2):
-            jcd=name2jcd[parts[i]]; block=parts[i+1]
-            for m in re.finditer(r"(\d{1,2})R\b(.{0,40}?)" + COMBO + r"\s*[¥￥]?\s*([\d,]{3,})",block):
-                race=int(m.group(1)); seg=m.group(2)
-                boats=(m.group(3),m.group(4),m.group(5)); payout=int(m.group(6).replace(",",""))
-                # 2連単/3連複等の組番を3連単と誤認しない。組番は相異なる3艇・払戻70円以上。
-                if re.search(r"2\s*連|3\s*連\s*複|拡\s*連|単\s*勝|複\s*勝",seg) and not re.search(r"3\s*連\s*単",seg): continue
-                if len(set(boats))!=3 or payout<70: continue
-                if 1<=race<=12 and (jcd,race) not in out:
-                    out[(jcd,race)]=("-".join(boats),payout)
+        out=parse_pay_list(raw)
         print(f"pay list {url} -> {len(out)}",file=sys.stderr)
         if out: break
-        print(f"pay parse 0 sample: {text[:1000]}",file=sys.stderr)
+        print(f"pay parse 0 sample: {_text(raw)[:1000]}",file=sys.stderr)
     # 個別結果ページ（raceresult）で未取得分を補完: 「3連単 3 - 1 - 4 ¥14,150」形式。
     # 直列だと未確定レースが多い朝に数分〜十数分かかるため並列化する。
     # 一覧で取れた回は個別を叩かない（未掲載分は次回一覧で拾う）。一覧parse0の時だけ1件探針。

@@ -255,8 +255,8 @@
     "1-2-3",
     "4-1-2"
    ],
-   "ana": null,
-   "oana": null,
+   "ana": "2-1-4",
+   "oana": "6-1-2",
    "ana_tags": [],
    "oana_tags": [],
    "in_lose": 0.323,
@@ -301,8 +301,8 @@
      "tags": []
     }
    ],
-   "ana_odds": null,
-   "ana_odds_at": null,
+   "ana_odds": 55.3,
+   "ana_odds_at": "2026-12-21 08:07",
    "oana_cands": [
     {
      "t": "6-1-4",
@@ -365,13 +365,66 @@
      "tags": []
     }
    ],
-   "oana_odds": null,
-   "oana_odds_at": null,
+   "oana_odds": 276.7,
+   "oana_odds_at": "2026-12-21 08:07",
    "result": null,
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "ev": {
+    "at": "2026-12-21 08:07",
+    "rows": [
+     [
+      "main",
+      "1-4-2",
+      6.7,
+      0.10204
+     ],
+     [
+      "main",
+      "1-2-4",
+      12.5,
+      0.07937
+     ],
+     [
+      "main",
+      "1-4-3",
+      21.2,
+      0.07634
+     ],
+     [
+      "main",
+      "1-4-6",
+      8.1,
+      0.02625
+     ],
+     [
+      "main",
+      "1-2-3",
+      92.2,
+      0.0365
+     ],
+     [
+      "main",
+      "4-1-2",
+      10.2,
+      0.07634
+     ],
+     [
+      "ana",
+      "2-1-4",
+      55.3,
+      0.04237
+     ],
+     [
+      "oana",
+      "6-1-2",
+      276.7,
+      0.00465
+     ]
+    ]
+   }
   },
   {
    "jcd": 21,
@@ -6082,11 +6135,15 @@
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-20",
- "updated_at": "2026-12-21 07:52",
+ "updated_at": "2026-12-21 08:07",
  "log": [
-  "水面欠け12場は次回確認(2026-12-21 08:02)まで待機",
+  "水面プローブ未公開（3場分）次回確認20分後",
+  "水面診断 試行3回 所要32.9秒 失敗[なし]",
+  "水面取得 0/12場",
   "払戻取得 0レース",
-  "払戻診断 試行0回 所要0.0秒 失敗[なし]"
+  "払戻診断 試行0回 所要0.0秒 失敗[なし]",
+  "穴・大穴オッズ確認 1レース 穴表示1 大穴表示1 大穴該当なし0 取得失敗0",
+  "穴・大穴オッズ診断 試行1回 所要8.4秒 失敗[なし]"
  ],
  "fetch_ok": true,
  "history": {
@@ -46979,8 +47036,8 @@
       "1-2-3",
       "4-1-2"
      ],
-     "ana": null,
-     "oana": null,
+     "ana": "2-1-4",
+     "oana": "6-1-2",
      "ana_tags": [],
      "oana_tags": [],
      "in_lose": 0.323,
@@ -47025,8 +47082,8 @@
        "tags": []
       }
      ],
-     "ana_odds": null,
-     "ana_odds_at": null,
+     "ana_odds": 55.3,
+     "ana_odds_at": "2026-12-21 08:07",
      "oana_cands": [
       {
        "t": "6-1-4",
@@ -47089,13 +47146,66 @@
        "tags": []
       }
      ],
-     "oana_odds": null,
-     "oana_odds_at": null,
+     "oana_odds": 276.7,
+     "oana_odds_at": "2026-12-21 08:07",
      "result": null,
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "ev": {
+      "at": "2026-12-21 08:07",
+      "rows": [
+       [
+        "main",
+        "1-4-2",
+        6.7,
+        0.10204
+       ],
+       [
+        "main",
+        "1-2-4",
+        12.5,
+        0.07937
+       ],
+       [
+        "main",
+        "1-4-3",
+        21.2,
+        0.07634
+       ],
+       [
+        "main",
+        "1-4-6",
+        8.1,
+        0.02625
+       ],
+       [
+        "main",
+        "1-2-3",
+        92.2,
+        0.0365
+       ],
+       [
+        "main",
+        "4-1-2",
+        10.2,
+        0.07634
+       ],
+       [
+        "ana",
+        "2-1-4",
+        55.3,
+        0.04237
+       ],
+       [
+        "oana",
+        "6-1-2",
+        276.7,
+        0.00465
+       ]
+      ]
+     }
     },
     {
      "jcd": 21,
@@ -52801,7 +52911,7 @@
     23
    ],
    "water": {},
-   "updated_at": "2026-12-21 07:52",
+   "updated_at": "2026-12-21 08:07",
    "model_version": "A-20261217",
    "provisional": true,
    "finalize_tries": 0
@@ -59890,7 +60000,7 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-21 07:52",
+ "generated_at": "2026-12-21 08:07",
  "result_cursor": 0,
  "next_try_at": "2026-12-20 22:07",
  "mbrace_backoff_min": 60,
@@ -59899,10 +60009,10 @@
  "ana_backfill_try_at": "2026-12-16 18:24",
  "model_version": "A-20261217",
  "water_probe_fix": "2026-12-18a",
- "water_probe_cursor": 5,
+ "water_probe_cursor": 8,
  "pay_try_at": "2026-12-20 20:19",
  "history_try_at": "2026-12-19 12:34",
- "water_next_try_at": "2026-12-21 08:02",
+ "water_next_try_at": "2026-12-21 08:27",
  "entries_cache": [
   {
    "jcd": 23,

@@ -5831,7 +5831,8 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "odds_try_at": "2026-12-21 15:45"
   },
   {
    "jcd": 19,
@@ -7350,12 +7351,14 @@
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-20",
- "updated_at": "2026-12-21 15:30",
+ "updated_at": "2026-12-21 15:45",
  "log": [
   "水面欠け5場は次回確認(2026-12-21 15:47)まで待機",
-  "払戻取得 89レース",
-  "払戻診断 試行1回 所要10.3秒 失敗[なし]",
-  "実績台帳更新 1レース"
+  "払戻取得 0レース",
+  "払戻診断 試行0回 所要0.0秒 失敗[なし]",
+  "穴・大穴オッズ確認 1レース 穴表示0 大穴表示0 大穴該当なし0 取得失敗1",
+  "穴・大穴オッズ診断 試行1回 所要10.5秒 失敗[なし]",
+  "オッズ取得失敗詳細 odds parse0 jcd=7 r=5 diag={'len': 45474, 'rows18': 21, 'parsed': 0, 'tr': 23, 'sample': ['1', '乙藤 智史', '2', '西野 雄貴', '3', '寺島 吉彦']}"
  ],
  "fetch_ok": true,
  "history": {
@@ -53767,7 +53770,8 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "odds_try_at": "2026-12-21 15:45"
     },
     {
      "jcd": 19,
@@ -55338,7 +55342,7 @@
      "wind_dir": "北東"
     }
    },
-   "updated_at": "2026-12-21 15:30",
+   "updated_at": "2026-12-21 15:45",
    "model_version": "A-20261217",
    "provisional": false,
    "finalize_tries": 0
@@ -62864,7 +62868,7 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-21 15:30",
+ "generated_at": "2026-12-21 15:45",
  "result_cursor": 0,
  "next_try_at": "2026-12-20 22:07",
  "mbrace_backoff_min": 60,

@@ -7078,11 +7078,10 @@
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-22",
- "updated_at": "2026-12-23 04:49",
+ "updated_at": "2026-12-23 06:04",
  "log": [
-  "前夜プリ生成分を昇格 39レース（水面は後付け）",
   "水面プローブ未公開（3場分）次回確認20分後",
-  "水面診断 試行3回 所要27.1秒 失敗[なし]",
+  "水面診断 試行3回 所要28.3秒 失敗[なし]",
   "水面取得 0/13場",
   "払戻取得 0レース",
   "払戻診断 試行0回 所要0.0秒 失敗[なし]"
@@ -70506,7 +70505,7 @@
     23
    ],
    "water": {},
-   "updated_at": "2026-12-23 04:49",
+   "updated_at": "2026-12-23 06:04",
    "model_version": "A-20261217",
    "provisional": true,
    "finalize_tries": 0
@@ -78908,7 +78907,7 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-23 04:49",
+ "generated_at": "2026-12-23 06:04",
  "result_cursor": 1,
  "next_try_at": "2026-12-22 22:07",
  "mbrace_backoff_min": 60,
@@ -78917,7 +78916,7 @@
  "ana_backfill_try_at": "2026-12-16 18:24",
  "model_version": "A-20261217",
  "water_probe_fix": "2026-12-18a",
- "water_probe_cursor": 4,
+ "water_probe_cursor": 7,
  "pay_try_at": "2026-12-22 20:50",
  "history_try_at": "2026-12-22 04:52",
  "entries_cache": [
@@ -87814,5 +87813,5 @@
    ]
   }
  ],
- "water_next_try_at": "2026-12-23 05:09"
+ "water_next_try_at": "2026-12-23 06:24"
 }

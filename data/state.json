@@ -172,7 +172,8 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "odds_try_at": "2026-12-23 07:45"
   },
   {
    "jcd": 21,
@@ -7078,13 +7079,14 @@
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-22",
- "updated_at": "2026-12-23 07:30",
+ "updated_at": "2026-12-23 07:45",
  "log": [
-  "水面プローブ未公開（3場分）次回確認20分後",
-  "水面診断 試行3回 所要29.5秒 失敗[なし]",
-  "水面取得 0/13場",
+  "水面欠け13場は次回確認(2026-12-23 07:50)まで待機",
   "払戻取得 0レース",
-  "払戻診断 試行0回 所要0.0秒 失敗[なし]"
+  "払戻診断 試行0回 所要0.0秒 失敗[なし]",
+  "穴・大穴オッズ確認 1レース 穴表示0 大穴表示0 大穴該当なし0 取得失敗1",
+  "穴・大穴オッズ診断 試行1回 所要8.4秒 失敗[なし]",
+  "オッズ取得失敗詳細 odds parse0 jcd=23 r=2 diag={'len': 44332, 'rows18': 21, 'parsed': 23, 'tr': 23, 'sample': ['1', '吉田 凌太朗', '2', '下河 誉史', '3', '山田 哲也']}"
  ],
  "fetch_ok": true,
  "history": {
@@ -63603,7 +63605,8 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "odds_try_at": "2026-12-23 07:45"
     },
     {
      "jcd": 21,
@@ -70505,7 +70508,7 @@
     23
    ],
    "water": {},
-   "updated_at": "2026-12-23 07:30",
+   "updated_at": "2026-12-23 07:45",
    "model_version": "A-20261217",
    "provisional": true,
    "finalize_tries": 0
@@ -78907,7 +78910,7 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-23 07:30",
+ "generated_at": "2026-12-23 07:45",
  "result_cursor": 1,
  "next_try_at": "2026-12-22 22:07",
  "mbrace_backoff_min": 60,

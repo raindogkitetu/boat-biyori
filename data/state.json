@@ -8848,12 +8848,11 @@
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-23",
- "updated_at": "2026-12-24 20:14",
+ "updated_at": "2026-12-24 20:29",
  "log": [
   "水面は180分以内の取得値を使用（公式取得は不要）",
-  "払戻取得 156レース",
-  "払戻診断 試行1回 所要10.4秒 失敗[なし]",
-  "実績台帳更新 2レース"
+  "払戻取得 0レース",
+  "払戻診断 試行0回 所要0.0秒 失敗[なし]"
  ],
  "fetch_ok": true,
  "history": {
@@ -83149,7 +83148,7 @@
      "wind_dir": "西"
     }
    },
-   "updated_at": "2026-12-24 20:14",
+   "updated_at": "2026-12-24 20:29",
    "model_version": "A-20261217",
    "provisional": false,
    "finalize_tries": 0
@@ -93035,7 +93034,7 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-24 20:14",
+ "generated_at": "2026-12-24 20:29",
  "result_cursor": 0,
  "next_try_at": "2026-12-24 18:14",
  "mbrace_backoff_min": 60,

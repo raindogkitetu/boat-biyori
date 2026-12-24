@@ -8848,7 +8848,7 @@
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-23",
- "updated_at": "2026-12-24 21:29",
+ "updated_at": "2026-12-24 21:44",
  "log": [
   "水面は180分以内の取得値を使用（公式取得は不要）",
   "払戻取得 0レース",
@@ -83148,7 +83148,7 @@
      "wind_dir": "西"
     }
    },
-   "updated_at": "2026-12-24 21:29",
+   "updated_at": "2026-12-24 21:44",
    "model_version": "A-20261217",
    "provisional": false,
    "finalize_tries": 0
@@ -93034,7 +93034,7 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-24 21:29",
+ "generated_at": "2026-12-24 21:44",
  "result_cursor": 0,
  "next_try_at": "2026-12-24 18:14",
  "mbrace_backoff_min": 60,

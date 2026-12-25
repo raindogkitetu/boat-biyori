@@ -121,6 +121,14 @@
    "temp": 9.0,
    "water_temp": 14.0,
    "wind_dir": "北西"
+  },
+  "13": {
+   "weather": "曇り",
+   "wind_speed": 3.0,
+   "wave_cm": 0.0,
+   "temp": 10.2,
+   "water_temp": 9.5,
+   "wind_dir": "西"
   }
  },
  "races": [
@@ -10101,9 +10109,10 @@
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-24",
- "updated_at": "2026-12-25 21:36",
+ "updated_at": "2026-12-25 21:51",
  "log": [
-  "水面欠け2場は次回確認(2026-12-25 21:51)まで待機",
+  "水面診断 試行1回 所要8.3秒 失敗[なし]",
+  "水面取得 1/15場",
   "払戻取得 0レース",
   "払戻診断 試行0回 所要0.0秒 失敗[なし]"
  ],
@@ -94486,9 +94495,17 @@
      "temp": 9.0,
      "water_temp": 14.0,
      "wind_dir": "北西"
+    },
+    "13": {
+     "weather": "曇り",
+     "wind_speed": 3.0,
+     "wave_cm": 0.0,
+     "temp": 10.2,
+     "water_temp": 9.5,
+     "wind_dir": "西"
     }
    },
-   "updated_at": "2026-12-25 21:36",
+   "updated_at": "2026-12-25 21:51",
    "model_version": "A-20261217",
    "provisional": false,
    "finalize_tries": 0
@@ -105230,7 +105247,7 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-25 21:36",
+ "generated_at": "2026-12-25 21:51",
  "result_cursor": 1,
  "next_try_at": "2026-12-25 18:06",
  "mbrace_backoff_min": 60,
@@ -105239,10 +105256,10 @@
  "ana_backfill_try_at": "2026-12-16 18:24",
  "model_version": "A-20261217",
  "water_probe_fix": "2026-12-18a",
- "water_probe_cursor": 2,
+ "water_probe_cursor": 1,
  "pay_try_at": "2026-12-25 19:51",
  "history_try_at": "2026-12-24 04:52",
- "water_updated_at": "2026-12-25 20:51",
+ "water_updated_at": "2026-12-25 21:51",
  "next_day": {
   "date": "2026-12-26",
   "races": [
@@ -117569,5 +117586,5 @@
   "complete": true,
   "prepared_at": "2026-12-25 18:06"
  },
- "water_next_try_at": "2026-12-25 21:51"
+ "water_next_try_at": "2026-12-25 22:51"
 }

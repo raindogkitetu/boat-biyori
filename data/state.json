@@ -10101,7 +10101,7 @@
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-24",
- "updated_at": "2026-12-25 21:06",
+ "updated_at": "2026-12-25 21:21",
  "log": [
   "水面欠け2場は次回確認(2026-12-25 21:51)まで待機",
   "払戻取得 0レース",
@@ -94488,7 +94488,7 @@
      "wind_dir": "北西"
     }
    },
-   "updated_at": "2026-12-25 21:06",
+   "updated_at": "2026-12-25 21:21",
    "model_version": "A-20261217",
    "provisional": false,
    "finalize_tries": 0
@@ -105230,7 +105230,7 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-25 21:06",
+ "generated_at": "2026-12-25 21:21",
  "result_cursor": 1,
  "next_try_at": "2026-12-25 18:06",
  "mbrace_backoff_min": 60,

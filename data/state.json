@@ -10109,10 +10109,10 @@
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-24",
- "updated_at": "2026-12-25 21:51",
+ "updated_at": "2026-12-25 22:07",
  "log": [
-  "水面診断 試行1回 所要8.3秒 失敗[なし]",
-  "水面取得 1/15場",
+  "翌日プリ生成完了 2026-12-26 156レース complete=True",
+  "水面欠け1場は次回確認(2026-12-25 22:51)まで待機",
   "払戻取得 0レース",
   "払戻診断 試行0回 所要0.0秒 失敗[なし]"
  ],
@@ -94505,7 +94505,7 @@
      "wind_dir": "西"
     }
    },
-   "updated_at": "2026-12-25 21:51",
+   "updated_at": "2026-12-25 22:07",
    "model_version": "A-20261217",
    "provisional": false,
    "finalize_tries": 0
@@ -105247,9 +105247,9 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-25 21:51",
+ "generated_at": "2026-12-25 22:07",
  "result_cursor": 1,
- "next_try_at": "2026-12-25 18:06",
+ "next_try_at": "2026-12-25 22:07",
  "mbrace_backoff_min": 60,
  "provisional": false,
  "entries_complete": true,
@@ -110594,6 +110594,334 @@
     "oana_hit": null
    },
    {
+    "jcd": 7,
+    "venue": "蒲郡",
+    "race_no": 3,
+    "title": "予選",
+    "deadline": "16:09",
+    "confidence": 0.384,
+    "tickets": [
+     "1-6-3",
+     "1-3-6",
+     "1-6-2",
+     "6-1-3",
+     "1-6-5",
+     "1-2-6"
+    ],
+    "ana": null,
+    "oana": null,
+    "ana_tags": [],
+    "oana_tags": [],
+    "in_lose": 0.468,
+    "labels": [],
+    "win_prob": [
+     0.594,
+     0.067,
+     0.175,
+     0.023,
+     0.048,
+     0.094
+    ],
+    "are_band": "🌦イン不安",
+    "danger": false,
+    "breakeven": [
+     15.2,
+     12.6,
+     31.1,
+     25.5,
+     39.8,
+     33.2
+    ],
+    "ana_cands": [
+     {
+      "t": "6-1-2",
+      "tags": []
+     },
+     {
+      "t": "6-3-1",
+      "tags": []
+     },
+     {
+      "t": "3-1-6",
+      "tags": []
+     },
+     {
+      "t": "6-1-5",
+      "tags": []
+     },
+     {
+      "t": "3-6-1",
+      "tags": []
+     },
+     {
+      "t": "6-2-1",
+      "tags": []
+     }
+    ],
+    "ana_odds": null,
+    "ana_odds_at": null,
+    "oana_cands": [
+     {
+      "t": "6-1-4",
+      "tags": []
+     },
+     {
+      "t": "6-5-1",
+      "tags": []
+     },
+     {
+      "t": "6-3-2",
+      "tags": []
+     },
+     {
+      "t": "6-3-5",
+      "tags": []
+     },
+     {
+      "t": "6-2-3",
+      "tags": []
+     },
+     {
+      "t": "6-5-3",
+      "tags": []
+     },
+     {
+      "t": "5-1-6",
+      "tags": []
+     },
+     {
+      "t": "6-2-5",
+      "tags": []
+     },
+     {
+      "t": "6-4-1",
+      "tags": []
+     },
+     {
+      "t": "5-1-3",
+      "tags": []
+     },
+     {
+      "t": "5-6-1",
+      "tags": []
+     },
+     {
+      "t": "6-3-4",
+      "tags": []
+     },
+     {
+      "t": "6-5-2",
+      "tags": []
+     },
+     {
+      "t": "5-1-2",
+      "tags": []
+     },
+     {
+      "t": "5-3-1",
+      "tags": []
+     },
+     {
+      "t": "6-2-4",
+      "tags": []
+     },
+     {
+      "t": "6-4-3",
+      "tags": []
+     },
+     {
+      "t": "5-6-3",
+      "tags": []
+     },
+     {
+      "t": "5-3-6",
+      "tags": []
+     },
+     {
+      "t": "6-5-4",
+      "tags": []
+     },
+     {
+      "t": "5-2-1",
+      "tags": []
+     },
+     {
+      "t": "6-4-2",
+      "tags": []
+     },
+     {
+      "t": "5-6-2",
+      "tags": []
+     },
+     {
+      "t": "5-1-4",
+      "tags": []
+     },
+     {
+      "t": "6-4-5",
+      "tags": []
+     },
+     {
+      "t": "5-2-6",
+      "tags": []
+     },
+     {
+      "t": "5-3-2",
+      "tags": []
+     },
+     {
+      "t": "5-2-3",
+      "tags": []
+     }
+    ],
+    "oana_odds": null,
+    "oana_odds_at": null,
+    "result": null,
+    "payout": null,
+    "hit": null,
+    "ana_hit": null,
+    "oana_hit": null
+   },
+   {
+    "jcd": 15,
+    "venue": "丸亀",
+    "race_no": 3,
+    "title": "一般",
+    "deadline": "16:16",
+    "confidence": 0.392,
+    "tickets": [
+     "2-1-5",
+     "2-5-1",
+     "1-2-5",
+     "2-1-4",
+     "2-1-3",
+     "1-5-2"
+    ],
+    "ana": null,
+    "oana": null,
+    "ana_tags": [],
+    "oana_tags": [],
+    "in_lose": 0.688,
+    "labels": [
+     "荒れる候補"
+    ],
+    "win_prob": [
+     0.315,
+     0.44,
+     0.045,
+     0.079,
+     0.118,
+     0.004
+    ],
+    "are_band": "⛈イン総崩れ級",
+    "danger": false,
+    "breakeven": [
+     10.4,
+     15.1,
+     11.8,
+     14.0,
+     21.2,
+     20.1
+    ],
+    "ana_cands": [
+     {
+      "t": "5-2-1",
+      "tags": []
+     },
+     {
+      "t": "5-1-2",
+      "tags": []
+     }
+    ],
+    "ana_odds": null,
+    "ana_odds_at": null,
+    "oana_cands": [
+     {
+      "t": "5-2-4",
+      "tags": []
+     },
+     {
+      "t": "5-2-3",
+      "tags": []
+     },
+     {
+      "t": "5-1-4",
+      "tags": []
+     },
+     {
+      "t": "5-4-2",
+      "tags": []
+     },
+     {
+      "t": "5-1-3",
+      "tags": []
+     },
+     {
+      "t": "5-4-1",
+      "tags": []
+     },
+     {
+      "t": "5-2-6",
+      "tags": []
+     },
+     {
+      "t": "5-3-2",
+      "tags": []
+     },
+     {
+      "t": "5-3-1",
+      "tags": []
+     },
+     {
+      "t": "5-1-6",
+      "tags": []
+     },
+     {
+      "t": "5-4-3",
+      "tags": []
+     },
+     {
+      "t": "5-3-4",
+      "tags": []
+     },
+     {
+      "t": "5-6-2",
+      "tags": []
+     },
+     {
+      "t": "5-6-1",
+      "tags": []
+     },
+     {
+      "t": "5-4-6",
+      "tags": []
+     },
+     {
+      "t": "5-3-6",
+      "tags": []
+     },
+     {
+      "t": "6-2-1",
+      "tags": []
+     },
+     {
+      "t": "5-6-4",
+      "tags": []
+     },
+     {
+      "t": "6-1-2",
+      "tags": []
+     }
+    ],
+    "oana_odds": null,
+    "oana_odds_at": null,
+    "result": null,
+    "payout": null,
+    "hit": null,
+    "ana_hit": null,
+    "oana_hit": null
+   },
+   {
     "jcd": 22,
     "venue": "福岡",
     "race_no": 12,
@@ -110726,6 +111054,1123 @@
     "hit": null,
     "ana_hit": null,
     "oana_hit": null
+   },
+   {
+    "jcd": 24,
+    "venue": "大村",
+    "race_no": 3,
+    "title": "予選",
+    "deadline": "16:26",
+    "confidence": 0.415,
+    "tickets": [
+     "2-1-6",
+     "1-2-6",
+     "2-6-1",
+     "1-6-2",
+     "2-1-3",
+     "2-1-4"
+    ],
+    "ana": null,
+    "oana": null,
+    "ana_tags": [],
+    "oana_tags": [],
+    "in_lose": 0.688,
+    "labels": [
+     "荒れる候補"
+    ],
+    "win_prob": [
+     0.393,
+     0.424,
+     0.047,
+     0.054,
+     0.013,
+     0.07
+    ],
+    "are_band": "⛈イン総崩れ級",
+    "danger": false,
+    "breakeven": [
+     11.1,
+     11.4,
+     21.1,
+     22.6,
+     14.8,
+     13.4
+    ],
+    "ana_cands": [
+     {
+      "t": "6-2-1",
+      "tags": []
+     },
+     {
+      "t": "6-1-2",
+      "tags": []
+     }
+    ],
+    "ana_odds": null,
+    "ana_odds_at": null,
+    "oana_cands": [
+     {
+      "t": "6-2-3",
+      "tags": []
+     },
+     {
+      "t": "6-2-4",
+      "tags": []
+     },
+     {
+      "t": "6-1-3",
+      "tags": []
+     },
+     {
+      "t": "6-1-4",
+      "tags": []
+     },
+     {
+      "t": "6-2-5",
+      "tags": []
+     },
+     {
+      "t": "6-3-2",
+      "tags": []
+     },
+     {
+      "t": "6-4-2",
+      "tags": []
+     },
+     {
+      "t": "6-1-5",
+      "tags": []
+     },
+     {
+      "t": "6-3-1",
+      "tags": []
+     },
+     {
+      "t": "6-4-1",
+      "tags": []
+     },
+     {
+      "t": "6-5-2",
+      "tags": []
+     },
+     {
+      "t": "6-5-1",
+      "tags": []
+     },
+     {
+      "t": "6-3-4",
+      "tags": []
+     },
+     {
+      "t": "6-4-3",
+      "tags": []
+     },
+     {
+      "t": "6-3-5",
+      "tags": []
+     },
+     {
+      "t": "6-4-5",
+      "tags": []
+     },
+     {
+      "t": "5-2-1",
+      "tags": []
+     },
+     {
+      "t": "5-1-2",
+      "tags": []
+     },
+     {
+      "t": "6-5-3",
+      "tags": []
+     },
+     {
+      "t": "6-5-4",
+      "tags": []
+     },
+     {
+      "t": "5-2-6",
+      "tags": []
+     },
+     {
+      "t": "5-1-6",
+      "tags": []
+     }
+    ],
+    "oana_odds": null,
+    "oana_odds_at": null,
+    "result": null,
+    "payout": null,
+    "hit": null,
+    "ana_hit": null,
+    "oana_hit": null
+   },
+   {
+    "jcd": 24,
+    "venue": "大村",
+    "race_no": 5,
+    "title": "予選",
+    "deadline": "17:19",
+    "confidence": 0.33,
+    "tickets": [
+     "1-2-4",
+     "1-4-2",
+     "2-1-4",
+     "1-2-5",
+     "1-2-3",
+     "2-4-1"
+    ],
+    "ana": null,
+    "oana": null,
+    "ana_tags": [],
+    "oana_tags": [],
+    "in_lose": 0.431,
+    "labels": [],
+    "win_prob": [
+     0.433,
+     0.213,
+     0.068,
+     0.221,
+     0.053,
+     0.013
+    ],
+    "are_band": "🌦イン不安",
+    "danger": false,
+    "breakeven": [
+     12.2,
+     12.0,
+     15.0,
+     35.1,
+     29.1,
+     20.1
+    ],
+    "ana_cands": [
+     {
+      "t": "4-1-2",
+      "tags": []
+     },
+     {
+      "t": "4-2-1",
+      "tags": []
+     },
+     {
+      "t": "4-1-5",
+      "tags": []
+     }
+    ],
+    "ana_odds": null,
+    "ana_odds_at": null,
+    "oana_cands": [
+     {
+      "t": "5-1-2",
+      "tags": []
+     },
+     {
+      "t": "5-2-1",
+      "tags": []
+     },
+     {
+      "t": "5-1-4",
+      "tags": []
+     },
+     {
+      "t": "5-4-1",
+      "tags": []
+     },
+     {
+      "t": "5-2-4",
+      "tags": []
+     },
+     {
+      "t": "5-1-3",
+      "tags": []
+     },
+     {
+      "t": "5-4-2",
+      "tags": []
+     },
+     {
+      "t": "6-1-2",
+      "tags": []
+     },
+     {
+      "t": "5-1-6",
+      "tags": []
+     },
+     {
+      "t": "6-2-1",
+      "tags": []
+     },
+     {
+      "t": "6-1-4",
+      "tags": []
+     },
+     {
+      "t": "5-2-3",
+      "tags": []
+     },
+     {
+      "t": "5-3-1",
+      "tags": []
+     },
+     {
+      "t": "6-4-1",
+      "tags": []
+     },
+     {
+      "t": "5-2-6",
+      "tags": []
+     },
+     {
+      "t": "5-4-3",
+      "tags": []
+     },
+     {
+      "t": "6-2-4",
+      "tags": []
+     },
+     {
+      "t": "5-3-2",
+      "tags": []
+     }
+    ],
+    "oana_odds": null,
+    "oana_odds_at": null,
+    "result": null,
+    "payout": null,
+    "hit": null,
+    "ana_hit": null,
+    "oana_hit": null
+   },
+   {
+    "jcd": 24,
+    "venue": "大村",
+    "race_no": 7,
+    "title": "予選     進入固定",
+    "deadline": "18:13",
+    "confidence": 0.45,
+    "tickets": [
+     "1-4-2",
+     "1-2-4",
+     "1-4-3",
+     "1-4-5",
+     "1-3-4",
+     "1-2-3"
+    ],
+    "ana": null,
+    "oana": null,
+    "ana_tags": [],
+    "oana_tags": [],
+    "in_lose": 0.378,
+    "labels": [],
+    "win_prob": [
+     0.646,
+     0.078,
+     0.047,
+     0.201,
+     0.026,
+     0.002
+    ],
+    "are_band": "🌤イン有利",
+    "danger": false,
+    "breakeven": [
+     6.9,
+     10.1,
+     10.0,
+     15.7,
+     16.1,
+     29.6
+    ],
+    "ana_cands": [
+     {
+      "t": "4-1-2",
+      "tags": []
+     },
+     {
+      "t": "4-1-3",
+      "tags": []
+     },
+     {
+      "t": "2-1-4",
+      "tags": []
+     },
+     {
+      "t": "4-1-5",
+      "tags": []
+     },
+     {
+      "t": "4-2-1",
+      "tags": []
+     },
+     {
+      "t": "2-4-1",
+      "tags": []
+     }
+    ],
+    "ana_odds": null,
+    "ana_odds_at": null,
+    "oana_cands": [
+     {
+      "t": "5-1-4",
+      "tags": []
+     },
+     {
+      "t": "5-1-2",
+      "tags": []
+     },
+     {
+      "t": "5-4-1",
+      "tags": []
+     },
+     {
+      "t": "5-1-3",
+      "tags": []
+     },
+     {
+      "t": "5-2-1",
+      "tags": []
+     },
+     {
+      "t": "5-4-2",
+      "tags": []
+     },
+     {
+      "t": "5-3-1",
+      "tags": []
+     },
+     {
+      "t": "5-2-4",
+      "tags": []
+     },
+     {
+      "t": "5-1-6",
+      "tags": []
+     },
+     {
+      "t": "5-4-3",
+      "tags": []
+     },
+     {
+      "t": "5-3-4",
+      "tags": []
+     },
+     {
+      "t": "5-2-3",
+      "tags": []
+     },
+     {
+      "t": "5-3-2",
+      "tags": []
+     },
+     {
+      "t": "6-1-4",
+      "tags": []
+     },
+     {
+      "t": "6-1-2",
+      "tags": []
+     },
+     {
+      "t": "5-4-6",
+      "tags": []
+     }
+    ],
+    "oana_odds": null,
+    "oana_odds_at": null,
+    "result": null,
+    "payout": null,
+    "hit": null,
+    "ana_hit": null,
+    "oana_hit": null
+   },
+   {
+    "jcd": 7,
+    "venue": "蒲郡",
+    "race_no": 8,
+    "title": "予選",
+    "deadline": "18:23",
+    "confidence": 0.35,
+    "tickets": [
+     "1-4-5",
+     "1-5-4",
+     "1-4-3",
+     "1-4-6",
+     "4-1-5",
+     "1-4-2"
+    ],
+    "ana": null,
+    "oana": null,
+    "ana_tags": [],
+    "oana_tags": [],
+    "in_lose": 0.526,
+    "labels": [],
+    "win_prob": [
+     0.571,
+     0.019,
+     0.042,
+     0.292,
+     0.063,
+     0.013
+    ],
+    "are_band": "🌦イン不安",
+    "danger": false,
+    "breakeven": [
+     7.4,
+     13.7,
+     10.0,
+     23.2,
+     10.0,
+     18.1
+    ],
+    "ana_cands": [
+     {
+      "t": "4-1-3",
+      "tags": []
+     },
+     {
+      "t": "4-1-6",
+      "tags": []
+     },
+     {
+      "t": "4-5-1",
+      "tags": []
+     },
+     {
+      "t": "4-1-2",
+      "tags": []
+     },
+     {
+      "t": "5-1-4",
+      "tags": []
+     },
+     {
+      "t": "4-3-1",
+      "tags": []
+     }
+    ],
+    "ana_odds": null,
+    "ana_odds_at": null,
+    "oana_cands": [
+     {
+      "t": "5-4-1",
+      "tags": []
+     },
+     {
+      "t": "5-1-3",
+      "tags": []
+     },
+     {
+      "t": "5-1-6",
+      "tags": []
+     },
+     {
+      "t": "6-1-4",
+      "tags": []
+     },
+     {
+      "t": "5-1-2",
+      "tags": []
+     },
+     {
+      "t": "6-4-1",
+      "tags": []
+     },
+     {
+      "t": "5-4-3",
+      "tags": []
+     },
+     {
+      "t": "5-4-6",
+      "tags": []
+     },
+     {
+      "t": "6-1-5",
+      "tags": []
+     },
+     {
+      "t": "5-3-1",
+      "tags": []
+     },
+     {
+      "t": "5-6-1",
+      "tags": []
+     },
+     {
+      "t": "5-4-2",
+      "tags": []
+     },
+     {
+      "t": "6-1-3",
+      "tags": []
+     },
+     {
+      "t": "5-2-1",
+      "tags": []
+     },
+     {
+      "t": "5-3-4",
+      "tags": []
+     },
+     {
+      "t": "5-6-4",
+      "tags": []
+     },
+     {
+      "t": "6-5-1",
+      "tags": []
+     },
+     {
+      "t": "6-1-2",
+      "tags": []
+     },
+     {
+      "t": "6-4-5",
+      "tags": []
+     },
+     {
+      "t": "5-2-4",
+      "tags": []
+     },
+     {
+      "t": "6-5-4",
+      "tags": []
+     },
+     {
+      "t": "6-4-3",
+      "tags": []
+     },
+     {
+      "t": "6-3-1",
+      "tags": []
+     },
+     {
+      "t": "6-4-2",
+      "tags": []
+     },
+     {
+      "t": "5-3-6",
+      "tags": []
+     },
+     {
+      "t": "5-6-3",
+      "tags": []
+     },
+     {
+      "t": "6-2-1",
+      "tags": []
+     },
+     {
+      "t": "6-3-4",
+      "tags": []
+     },
+     {
+      "t": "5-3-2",
+      "tags": []
+     }
+    ],
+    "oana_odds": null,
+    "oana_odds_at": null,
+    "result": null,
+    "payout": null,
+    "hit": null,
+    "ana_hit": null,
+    "oana_hit": null
+   },
+   {
+    "jcd": 15,
+    "venue": "丸亀",
+    "race_no": 8,
+    "title": "釜揚げ8   進入固定",
+    "deadline": "18:33",
+    "confidence": 0.377,
+    "tickets": [
+     "1-2-3",
+     "1-2-4",
+     "1-3-2",
+     "1-4-2",
+     "1-2-5",
+     "1-3-4"
+    ],
+    "ana": null,
+    "oana": null,
+    "ana_tags": [],
+    "oana_tags": [],
+    "in_lose": 0.196,
+    "labels": [
+     "本命・鉄板候補"
+    ],
+    "win_prob": [
+     0.796,
+     0.084,
+     0.049,
+     0.051,
+     0.018,
+     0.002
+    ],
+    "are_band": "☀️イン鉄板",
+    "danger": false,
+    "breakeven": [
+     8.7,
+     8.4,
+     10.3,
+     9.8,
+     18.1,
+     14.7
+    ],
+    "ana_cands": [
+     {
+      "t": "2-1-3",
+      "tags": []
+     },
+     {
+      "t": "2-1-4",
+      "tags": []
+     },
+     {
+      "t": "2-1-5",
+      "tags": []
+     },
+     {
+      "t": "3-1-2",
+      "tags": []
+     }
+    ],
+    "ana_odds": null,
+    "ana_odds_at": null,
+    "oana_cands": [
+     {
+      "t": "5-1-2",
+      "tags": []
+     },
+     {
+      "t": "5-1-3",
+      "tags": []
+     },
+     {
+      "t": "5-1-4",
+      "tags": []
+     },
+     {
+      "t": "5-2-1",
+      "tags": []
+     },
+     {
+      "t": "5-3-1",
+      "tags": []
+     },
+     {
+      "t": "5-4-1",
+      "tags": []
+     },
+     {
+      "t": "5-1-6",
+      "tags": []
+     },
+     {
+      "t": "5-2-3",
+      "tags": []
+     },
+     {
+      "t": "5-2-4",
+      "tags": []
+     },
+     {
+      "t": "5-3-2",
+      "tags": []
+     },
+     {
+      "t": "6-1-2",
+      "tags": []
+     },
+     {
+      "t": "5-4-2",
+      "tags": []
+     },
+     {
+      "t": "5-3-4",
+      "tags": []
+     },
+     {
+      "t": "6-1-3",
+      "tags": []
+     },
+     {
+      "t": "5-4-3",
+      "tags": []
+     },
+     {
+      "t": "6-1-4",
+      "tags": []
+     },
+     {
+      "t": "6-2-1",
+      "tags": []
+     },
+     {
+      "t": "5-6-1",
+      "tags": []
+     }
+    ],
+    "oana_odds": null,
+    "oana_odds_at": null,
+    "result": null,
+    "payout": null,
+    "hit": null,
+    "ana_hit": null,
+    "oana_hit": null
+   },
+   {
+    "jcd": 7,
+    "venue": "蒲郡",
+    "race_no": 10,
+    "title": "予選特賞",
+    "deadline": "19:25",
+    "confidence": 0.364,
+    "tickets": [
+     "1-2-6",
+     "1-2-3",
+     "1-6-2",
+     "1-2-5",
+     "1-2-4",
+     "1-3-2"
+    ],
+    "ana": null,
+    "oana": null,
+    "ana_tags": [],
+    "oana_tags": [],
+    "in_lose": 0.258,
+    "labels": [],
+    "win_prob": [
+     0.775,
+     0.127,
+     0.038,
+     0.02,
+     0.019,
+     0.021
+    ],
+    "are_band": "🌤イン有利",
+    "danger": false,
+    "breakeven": [
+     12.3,
+     7.8,
+     19.9,
+     13.0,
+     12.6,
+     11.7
+    ],
+    "ana_cands": [
+     {
+      "t": "2-1-6",
+      "tags": []
+     },
+     {
+      "t": "2-1-3",
+      "tags": []
+     },
+     {
+      "t": "2-1-5",
+      "tags": []
+     },
+     {
+      "t": "2-1-4",
+      "tags": []
+     }
+    ],
+    "ana_odds": null,
+    "ana_odds_at": null,
+    "oana_cands": [
+     {
+      "t": "6-1-2",
+      "tags": []
+     },
+     {
+      "t": "6-2-1",
+      "tags": []
+     },
+     {
+      "t": "6-1-3",
+      "tags": []
+     },
+     {
+      "t": "6-1-5",
+      "tags": []
+     },
+     {
+      "t": "6-1-4",
+      "tags": []
+     },
+     {
+      "t": "5-1-2",
+      "tags": []
+     },
+     {
+      "t": "6-3-1",
+      "tags": []
+     },
+     {
+      "t": "5-2-1",
+      "tags": []
+     },
+     {
+      "t": "5-1-6",
+      "tags": []
+     },
+     {
+      "t": "6-5-1",
+      "tags": []
+     },
+     {
+      "t": "5-1-3",
+      "tags": []
+     },
+     {
+      "t": "6-2-3",
+      "tags": []
+     },
+     {
+      "t": "6-2-5",
+      "tags": []
+     },
+     {
+      "t": "6-4-1",
+      "tags": []
+     },
+     {
+      "t": "5-1-4",
+      "tags": []
+     },
+     {
+      "t": "6-2-4",
+      "tags": []
+     },
+     {
+      "t": "6-3-2",
+      "tags": []
+     },
+     {
+      "t": "5-6-1",
+      "tags": []
+     },
+     {
+      "t": "6-5-2",
+      "tags": []
+     },
+     {
+      "t": "5-3-1",
+      "tags": []
+     },
+     {
+      "t": "5-2-6",
+      "tags": []
+     },
+     {
+      "t": "6-4-2",
+      "tags": []
+     },
+     {
+      "t": "5-2-3",
+      "tags": []
+     },
+     {
+      "t": "5-6-2",
+      "tags": []
+     },
+     {
+      "t": "6-3-5",
+      "tags": []
+     },
+     {
+      "t": "6-5-3",
+      "tags": []
+     },
+     {
+      "t": "5-4-1",
+      "tags": []
+     },
+     {
+      "t": "6-3-4",
+      "tags": []
+     },
+     {
+      "t": "5-2-4",
+      "tags": []
+     }
+    ],
+    "oana_odds": null,
+    "oana_odds_at": null,
+    "result": null,
+    "payout": null,
+    "hit": null,
+    "ana_hit": null,
+    "oana_hit": null
+   },
+   {
+    "jcd": 24,
+    "venue": "大村",
+    "race_no": 11,
+    "title": "予選特選",
+    "deadline": "20:16",
+    "confidence": 0.34,
+    "tickets": [
+     "1-3-5",
+     "1-5-3",
+     "1-3-2",
+     "1-3-4",
+     "1-5-2",
+     "1-2-3"
+    ],
+    "ana": null,
+    "oana": null,
+    "ana_tags": [],
+    "oana_tags": [],
+    "in_lose": 0.222,
+    "labels": [
+     "本命・鉄板候補"
+    ],
+    "win_prob": [
+     0.76,
+     0.031,
+     0.107,
+     0.037,
+     0.057,
+     0.008
+    ],
+    "are_band": "☀️イン鉄板",
+    "danger": false,
+    "breakeven": [
+     8.8,
+     10.8,
+     13.8,
+     12.1,
+     26.9,
+     18.9
+    ],
+    "ana_cands": [
+     {
+      "t": "3-1-5",
+      "tags": []
+     }
+    ],
+    "ana_odds": null,
+    "ana_odds_at": null,
+    "oana_cands": [
+     {
+      "t": "5-1-3",
+      "tags": []
+     },
+     {
+      "t": "5-1-2",
+      "tags": []
+     },
+     {
+      "t": "5-3-1",
+      "tags": []
+     },
+     {
+      "t": "5-1-4",
+      "tags": []
+     },
+     {
+      "t": "5-1-6",
+      "tags": []
+     },
+     {
+      "t": "5-2-1",
+      "tags": []
+     },
+     {
+      "t": "5-4-1",
+      "tags": []
+     },
+     {
+      "t": "6-1-3",
+      "tags": []
+     },
+     {
+      "t": "5-6-1",
+      "tags": []
+     },
+     {
+      "t": "6-1-5",
+      "tags": []
+     },
+     {
+      "t": "5-3-2",
+      "tags": []
+     },
+     {
+      "t": "5-3-4",
+      "tags": []
+     },
+     {
+      "t": "6-1-2",
+      "tags": []
+     },
+     {
+      "t": "6-3-1",
+      "tags": []
+     },
+     {
+      "t": "5-2-3",
+      "tags": []
+     },
+     {
+      "t": "5-3-6",
+      "tags": []
+     },
+     {
+      "t": "6-1-4",
+      "tags": []
+     },
+     {
+      "t": "5-4-3",
+      "tags": []
+     },
+     {
+      "t": "6-5-1",
+      "tags": []
+     },
+     {
+      "t": "5-6-3",
+      "tags": []
+     },
+     {
+      "t": "5-2-4",
+      "tags": []
+     },
+     {
+      "t": "5-4-2",
+      "tags": []
+     },
+     {
+      "t": "6-2-1",
+      "tags": []
+     },
+     {
+      "t": "5-2-6",
+      "tags": []
+     },
+     {
+      "t": "6-4-1",
+      "tags": []
+     },
+     {
+      "t": "5-6-2",
+      "tags": []
+     },
+     {
+      "t": "5-4-6",
+      "tags": []
+     }
+    ],
+    "oana_odds": null,
+    "oana_odds_at": null,
+    "result": null,
+    "payout": null,
+    "hit": null,
+    "ana_hit": null,
+    "oana_hit": null
    }
   ],
   "model_version": "A-20261217",
@@ -110733,15 +112178,702 @@
    3,
    4,
    5,
+   7,
    8,
    10,
    12,
    13,
+   15,
    17,
    18,
-   22
+   22,
+   24
   ],
   "entries": [
+   {
+    "jcd": 24,
+    "venue": "大村",
+    "race_no": 1,
+    "title": "予選",
+    "deadline": "15:17",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 5384,
+      "cls": "B2",
+      "win": 1.81,
+      "local_win": 1.59,
+      "motor2": 50.44
+     },
+     {
+      "boat": 2,
+      "racer_no": 4393,
+      "cls": "B1",
+      "win": 3.83,
+      "local_win": 4.25,
+      "motor2": 34.15
+     },
+     {
+      "boat": 3,
+      "racer_no": 4190,
+      "cls": "B2",
+      "win": 6.44,
+      "local_win": 6.06,
+      "motor2": 31.85
+     },
+     {
+      "boat": 4,
+      "racer_no": 5288,
+      "cls": "B1",
+      "win": 4.39,
+      "local_win": 0.0,
+      "motor2": 41.13
+     },
+     {
+      "boat": 5,
+      "racer_no": 5413,
+      "cls": "B2",
+      "win": 2.92,
+      "local_win": 2.33,
+      "motor2": 30.3
+     },
+     {
+      "boat": 6,
+      "racer_no": 5493,
+      "cls": "B2",
+      "win": 2.87,
+      "local_win": 3.22,
+      "motor2": 38.33
+     }
+    ]
+   },
+   {
+    "jcd": 24,
+    "venue": "大村",
+    "race_no": 2,
+    "title": "予選",
+    "deadline": "15:41",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 5369,
+      "cls": "B1",
+      "win": 3.54,
+      "local_win": 3.09,
+      "motor2": 21.88
+     },
+     {
+      "boat": 2,
+      "racer_no": 5207,
+      "cls": "B1",
+      "win": 5.0,
+      "local_win": 5.14,
+      "motor2": 42.4
+     },
+     {
+      "boat": 3,
+      "racer_no": 4532,
+      "cls": "A1",
+      "win": 6.78,
+      "local_win": 6.24,
+      "motor2": 29.84
+     },
+     {
+      "boat": 4,
+      "racer_no": 4120,
+      "cls": "A2",
+      "win": 5.88,
+      "local_win": 5.21,
+      "motor2": 23.33
+     },
+     {
+      "boat": 5,
+      "racer_no": 5495,
+      "cls": "B2",
+      "win": 1.76,
+      "local_win": 0.0,
+      "motor2": 24.41
+     },
+     {
+      "boat": 6,
+      "racer_no": 3161,
+      "cls": "B1",
+      "win": 4.67,
+      "local_win": 5.42,
+      "motor2": 32.5
+     }
+    ]
+   },
+   {
+    "jcd": 24,
+    "venue": "大村",
+    "race_no": 3,
+    "title": "予選",
+    "deadline": "16:26",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 3722,
+      "cls": "B1",
+      "win": 3.81,
+      "local_win": 3.84,
+      "motor2": 43.52
+     },
+     {
+      "boat": 2,
+      "racer_no": 4305,
+      "cls": "A1",
+      "win": 6.54,
+      "local_win": 7.47,
+      "motor2": 31.5
+     },
+     {
+      "boat": 3,
+      "racer_no": 5334,
+      "cls": "B1",
+      "win": 3.08,
+      "local_win": 2.17,
+      "motor2": 34.13
+     },
+     {
+      "boat": 4,
+      "racer_no": 4317,
+      "cls": "B1",
+      "win": 5.09,
+      "local_win": 4.07,
+      "motor2": 16.67
+     },
+     {
+      "boat": 5,
+      "racer_no": 5496,
+      "cls": "B2",
+      "win": 2.08,
+      "local_win": 2.1,
+      "motor2": 36.84
+     },
+     {
+      "boat": 6,
+      "racer_no": 3621,
+      "cls": "A2",
+      "win": 6.53,
+      "local_win": 5.42,
+      "motor2": 53.39
+     }
+    ]
+   },
+   {
+    "jcd": 24,
+    "venue": "大村",
+    "race_no": 4,
+    "title": "予選",
+    "deadline": "16:52",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 4727,
+      "cls": "B1",
+      "win": 4.73,
+      "local_win": 3.52,
+      "motor2": 41.07
+     },
+     {
+      "boat": 2,
+      "racer_no": 5380,
+      "cls": "B2",
+      "win": 1.48,
+      "local_win": 1.13,
+      "motor2": 42.61
+     },
+     {
+      "boat": 3,
+      "racer_no": 4081,
+      "cls": "B1",
+      "win": 5.85,
+      "local_win": 4.5,
+      "motor2": 40.48
+     },
+     {
+      "boat": 4,
+      "racer_no": 4744,
+      "cls": "B1",
+      "win": 4.65,
+      "local_win": 3.73,
+      "motor2": 31.2
+     },
+     {
+      "boat": 5,
+      "racer_no": 3557,
+      "cls": "A1",
+      "win": 6.44,
+      "local_win": 0.0,
+      "motor2": 33.07
+     },
+     {
+      "boat": 6,
+      "racer_no": 4301,
+      "cls": "B1",
+      "win": 4.51,
+      "local_win": 5.69,
+      "motor2": 24.78
+     }
+    ]
+   },
+   {
+    "jcd": 24,
+    "venue": "大村",
+    "race_no": 5,
+    "title": "予選",
+    "deadline": "17:19",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 4684,
+      "cls": "B1",
+      "win": 5.83,
+      "local_win": 4.76,
+      "motor2": 26.81
+     },
+     {
+      "boat": 2,
+      "racer_no": 5216,
+      "cls": "A1",
+      "win": 6.11,
+      "local_win": 5.95,
+      "motor2": 25.4
+     },
+     {
+      "boat": 3,
+      "racer_no": 4258,
+      "cls": "B1",
+      "win": 4.93,
+      "local_win": 5.0,
+      "motor2": 34.38
+     },
+     {
+      "boat": 4,
+      "racer_no": 4174,
+      "cls": "A1",
+      "win": 6.74,
+      "local_win": 6.49,
+      "motor2": 44.62
+     },
+     {
+      "boat": 5,
+      "racer_no": 4889,
+      "cls": "B1",
+      "win": 5.29,
+      "local_win": 6.11,
+      "motor2": 34.92
+     },
+     {
+      "boat": 6,
+      "racer_no": 4023,
+      "cls": "B1",
+      "win": 4.0,
+      "local_win": 4.1,
+      "motor2": 43.48
+     }
+    ]
+   },
+   {
+    "jcd": 24,
+    "venue": "大村",
+    "race_no": 6,
+    "title": "予選",
+    "deadline": "17:46",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 4303,
+      "cls": "B1",
+      "win": 5.38,
+      "local_win": 5.7,
+      "motor2": 21.67
+     },
+     {
+      "boat": 2,
+      "racer_no": 5369,
+      "cls": "B1",
+      "win": 3.54,
+      "local_win": 3.09,
+      "motor2": 21.88
+     },
+     {
+      "boat": 3,
+      "racer_no": 4898,
+      "cls": "B1",
+      "win": 4.79,
+      "local_win": 5.25,
+      "motor2": 36.92
+     },
+     {
+      "boat": 4,
+      "racer_no": 4714,
+      "cls": "B1",
+      "win": 4.69,
+      "local_win": 5.4,
+      "motor2": 31.3
+     },
+     {
+      "boat": 5,
+      "racer_no": 3257,
+      "cls": "A1",
+      "win": 6.8,
+      "local_win": 6.55,
+      "motor2": 32.03
+     },
+     {
+      "boat": 6,
+      "racer_no": 4424,
+      "cls": "A2",
+      "win": 5.78,
+      "local_win": 5.14,
+      "motor2": 38.52
+     }
+    ]
+   },
+   {
+    "jcd": 24,
+    "venue": "大村",
+    "race_no": 7,
+    "title": "予選     進入固定",
+    "deadline": "18:13",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 5055,
+      "cls": "A2",
+      "win": 5.8,
+      "local_win": 5.76,
+      "motor2": 38.71
+     },
+     {
+      "boat": 2,
+      "racer_no": 4190,
+      "cls": "B2",
+      "win": 6.44,
+      "local_win": 6.06,
+      "motor2": 31.85
+     },
+     {
+      "boat": 3,
+      "racer_no": 3722,
+      "cls": "B1",
+      "win": 3.81,
+      "local_win": 3.84,
+      "motor2": 43.52
+     },
+     {
+      "boat": 4,
+      "racer_no": 4095,
+      "cls": "A1",
+      "win": 7.02,
+      "local_win": 7.32,
+      "motor2": 33.59
+     },
+     {
+      "boat": 5,
+      "racer_no": 4299,
+      "cls": "B1",
+      "win": 4.77,
+      "local_win": 4.95,
+      "motor2": 25.62
+     },
+     {
+      "boat": 6,
+      "racer_no": 5495,
+      "cls": "B2",
+      "win": 1.76,
+      "local_win": 0.0,
+      "motor2": 24.41
+     }
+    ]
+   },
+   {
+    "jcd": 24,
+    "venue": "大村",
+    "race_no": 8,
+    "title": "予選",
+    "deadline": "18:43",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 4317,
+      "cls": "B1",
+      "win": 5.09,
+      "local_win": 4.07,
+      "motor2": 16.67
+     },
+     {
+      "boat": 2,
+      "racer_no": 4363,
+      "cls": "A2",
+      "win": 5.48,
+      "local_win": 5.61,
+      "motor2": 43.75
+     },
+     {
+      "boat": 3,
+      "racer_no": 5309,
+      "cls": "B1",
+      "win": 3.85,
+      "local_win": 2.47,
+      "motor2": 40.5
+     },
+     {
+      "boat": 4,
+      "racer_no": 4296,
+      "cls": "A2",
+      "win": 6.83,
+      "local_win": 7.91,
+      "motor2": 29.37
+     },
+     {
+      "boat": 5,
+      "racer_no": 5493,
+      "cls": "B2",
+      "win": 2.87,
+      "local_win": 3.22,
+      "motor2": 38.33
+     },
+     {
+      "boat": 6,
+      "racer_no": 4120,
+      "cls": "A2",
+      "win": 5.88,
+      "local_win": 5.21,
+      "motor2": 23.33
+     }
+    ]
+   },
+   {
+    "jcd": 24,
+    "venue": "大村",
+    "race_no": 9,
+    "title": "予選特賞",
+    "deadline": "19:14",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 3978,
+      "cls": "A2",
+      "win": 6.22,
+      "local_win": 7.64,
+      "motor2": 42.15
+     },
+     {
+      "boat": 2,
+      "racer_no": 4803,
+      "cls": "B1",
+      "win": 4.02,
+      "local_win": 3.43,
+      "motor2": 33.59
+     },
+     {
+      "boat": 3,
+      "racer_no": 3557,
+      "cls": "A1",
+      "win": 6.44,
+      "local_win": 0.0,
+      "motor2": 33.07
+     },
+     {
+      "boat": 4,
+      "racer_no": 4393,
+      "cls": "B1",
+      "win": 3.83,
+      "local_win": 4.25,
+      "motor2": 34.15
+     },
+     {
+      "boat": 5,
+      "racer_no": 4258,
+      "cls": "B1",
+      "win": 4.93,
+      "local_win": 5.0,
+      "motor2": 34.38
+     },
+     {
+      "boat": 6,
+      "racer_no": 5496,
+      "cls": "B2",
+      "win": 2.08,
+      "local_win": 2.1,
+      "motor2": 36.84
+     }
+    ]
+   },
+   {
+    "jcd": 24,
+    "venue": "大村",
+    "race_no": 10,
+    "title": "予選特賞",
+    "deadline": "19:47",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 4906,
+      "cls": "A2",
+      "win": 6.0,
+      "local_win": 5.57,
+      "motor2": 30.08
+     },
+     {
+      "boat": 2,
+      "racer_no": 4174,
+      "cls": "A1",
+      "win": 6.74,
+      "local_win": 6.49,
+      "motor2": 44.62
+     },
+     {
+      "boat": 3,
+      "racer_no": 4424,
+      "cls": "A2",
+      "win": 5.78,
+      "local_win": 5.14,
+      "motor2": 38.52
+     },
+     {
+      "boat": 4,
+      "racer_no": 5413,
+      "cls": "B2",
+      "win": 2.92,
+      "local_win": 2.33,
+      "motor2": 30.3
+     },
+     {
+      "boat": 5,
+      "racer_no": 4119,
+      "cls": "B1",
+      "win": 6.17,
+      "local_win": 4.69,
+      "motor2": 27.41
+     },
+     {
+      "boat": 6,
+      "racer_no": 4305,
+      "cls": "A1",
+      "win": 6.54,
+      "local_win": 7.47,
+      "motor2": 31.5
+     }
+    ]
+   },
+   {
+    "jcd": 24,
+    "venue": "大村",
+    "race_no": 11,
+    "title": "予選特選",
+    "deadline": "20:16",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 4095,
+      "cls": "A1",
+      "win": 7.02,
+      "local_win": 7.32,
+      "motor2": 33.59
+     },
+     {
+      "boat": 2,
+      "racer_no": 4023,
+      "cls": "B1",
+      "win": 4.0,
+      "local_win": 4.1,
+      "motor2": 43.48
+     },
+     {
+      "boat": 3,
+      "racer_no": 3621,
+      "cls": "A2",
+      "win": 6.53,
+      "local_win": 5.42,
+      "motor2": 53.39
+     },
+     {
+      "boat": 4,
+      "racer_no": 4081,
+      "cls": "B1",
+      "win": 5.85,
+      "local_win": 4.5,
+      "motor2": 40.48
+     },
+     {
+      "boat": 5,
+      "racer_no": 4532,
+      "cls": "A1",
+      "win": 6.78,
+      "local_win": 6.24,
+      "motor2": 29.84
+     },
+     {
+      "boat": 6,
+      "racer_no": 4714,
+      "cls": "B1",
+      "win": 4.69,
+      "local_win": 5.4,
+      "motor2": 31.3
+     }
+    ]
+   },
+   {
+    "jcd": 24,
+    "venue": "大村",
+    "race_no": 12,
+    "title": "予選特選",
+    "deadline": "20:45",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 3257,
+      "cls": "A1",
+      "win": 6.8,
+      "local_win": 6.55,
+      "motor2": 32.03
+     },
+     {
+      "boat": 2,
+      "racer_no": 5334,
+      "cls": "B1",
+      "win": 3.08,
+      "local_win": 2.17,
+      "motor2": 34.13
+     },
+     {
+      "boat": 3,
+      "racer_no": 5216,
+      "cls": "A1",
+      "win": 6.11,
+      "local_win": 5.95,
+      "motor2": 25.4
+     },
+     {
+      "boat": 4,
+      "racer_no": 5207,
+      "cls": "B1",
+      "win": 5.0,
+      "local_win": 5.14,
+      "motor2": 42.4
+     },
+     {
+      "boat": 5,
+      "racer_no": 4744,
+      "cls": "B1",
+      "win": 4.65,
+      "local_win": 3.73,
+      "motor2": 31.2
+     },
+     {
+      "boat": 6,
+      "racer_no": 5055,
+      "cls": "A2",
+      "win": 5.8,
+      "local_win": 5.76,
+      "motor2": 38.71
+     }
+    ]
+   },
    {
     "jcd": 22,
     "venue": "福岡",
@@ -112791,6 +114923,690 @@
       "win": 6.3,
       "local_win": 4.98,
       "motor2": 32.69
+     }
+    ]
+   },
+   {
+    "jcd": 15,
+    "venue": "丸亀",
+    "race_no": 1,
+    "title": "一般",
+    "deadline": "15:21",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 3974,
+      "cls": "B1",
+      "win": 4.63,
+      "local_win": 5.0,
+      "motor2": 37.5
+     },
+     {
+      "boat": 2,
+      "racer_no": 4097,
+      "cls": "B1",
+      "win": 4.1,
+      "local_win": 2.82,
+      "motor2": 34.55
+     },
+     {
+      "boat": 3,
+      "racer_no": 3224,
+      "cls": "B1",
+      "win": 3.77,
+      "local_win": 4.79,
+      "motor2": 29.31
+     },
+     {
+      "boat": 4,
+      "racer_no": 4988,
+      "cls": "B1",
+      "win": 4.23,
+      "local_win": 5.29,
+      "motor2": 25.45
+     },
+     {
+      "boat": 5,
+      "racer_no": 4651,
+      "cls": "B1",
+      "win": 4.33,
+      "local_win": 0.0,
+      "motor2": 33.33
+     },
+     {
+      "boat": 6,
+      "racer_no": 5442,
+      "cls": "B2",
+      "win": 1.88,
+      "local_win": 0.0,
+      "motor2": 29.09
+     }
+    ]
+   },
+   {
+    "jcd": 15,
+    "venue": "丸亀",
+    "race_no": 2,
+    "title": "一般",
+    "deadline": "15:47",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 5033,
+      "cls": "B1",
+      "win": 4.36,
+      "local_win": 5.38,
+      "motor2": 16.39
+     },
+     {
+      "boat": 2,
+      "racer_no": 3891,
+      "cls": "B1",
+      "win": 3.49,
+      "local_win": 3.18,
+      "motor2": 27.27
+     },
+     {
+      "boat": 3,
+      "racer_no": 4209,
+      "cls": "A2",
+      "win": 5.7,
+      "local_win": 5.3,
+      "motor2": 14.75
+     },
+     {
+      "boat": 4,
+      "racer_no": 5011,
+      "cls": "B1",
+      "win": 4.23,
+      "local_win": 3.23,
+      "motor2": 35.09
+     },
+     {
+      "boat": 5,
+      "racer_no": 5446,
+      "cls": "B2",
+      "win": 1.13,
+      "local_win": 0.0,
+      "motor2": 34.55
+     },
+     {
+      "boat": 6,
+      "racer_no": 3574,
+      "cls": "A1",
+      "win": 5.99,
+      "local_win": 5.24,
+      "motor2": 34.0
+     }
+    ]
+   },
+   {
+    "jcd": 15,
+    "venue": "丸亀",
+    "race_no": 3,
+    "title": "一般",
+    "deadline": "16:16",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 4844,
+      "cls": "B1",
+      "win": 4.56,
+      "local_win": 3.78,
+      "motor2": 16.67
+     },
+     {
+      "boat": 2,
+      "racer_no": 4025,
+      "cls": "A1",
+      "win": 6.72,
+      "local_win": 5.76,
+      "motor2": 39.34
+     },
+     {
+      "boat": 3,
+      "racer_no": 5405,
+      "cls": "B1",
+      "win": 2.85,
+      "local_win": 0.0,
+      "motor2": 35.19
+     },
+     {
+      "boat": 4,
+      "racer_no": 3680,
+      "cls": "B1",
+      "win": 4.46,
+      "local_win": 4.0,
+      "motor2": 22.22
+     },
+     {
+      "boat": 5,
+      "racer_no": 4379,
+      "cls": "A2",
+      "win": 5.81,
+      "local_win": 6.42,
+      "motor2": 35.71
+     },
+     {
+      "boat": 6,
+      "racer_no": 5472,
+      "cls": "B2",
+      "win": 1.11,
+      "local_win": 0.0,
+      "motor2": 33.33
+     }
+    ]
+   },
+   {
+    "jcd": 15,
+    "venue": "丸亀",
+    "race_no": 4,
+    "title": "一般",
+    "deadline": "16:43",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 3692,
+      "cls": "B1",
+      "win": 5.67,
+      "local_win": 0.0,
+      "motor2": 38.98
+     },
+     {
+      "boat": 2,
+      "racer_no": 4228,
+      "cls": "A2",
+      "win": 5.74,
+      "local_win": 5.79,
+      "motor2": 37.74
+     },
+     {
+      "boat": 3,
+      "racer_no": 4100,
+      "cls": "B1",
+      "win": 4.88,
+      "local_win": 3.71,
+      "motor2": 35.71
+     },
+     {
+      "boat": 4,
+      "racer_no": 3604,
+      "cls": "B1",
+      "win": 4.29,
+      "local_win": 3.17,
+      "motor2": 29.82
+     },
+     {
+      "boat": 5,
+      "racer_no": 5125,
+      "cls": "A2",
+      "win": 5.03,
+      "local_win": 5.1,
+      "motor2": 38.89
+     },
+     {
+      "boat": 6,
+      "racer_no": 4471,
+      "cls": "A1",
+      "win": 7.14,
+      "local_win": 6.55,
+      "motor2": 24.0
+     }
+    ]
+   },
+   {
+    "jcd": 15,
+    "venue": "丸亀",
+    "race_no": 5,
+    "title": "一般",
+    "deadline": "17:10",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 4735,
+      "cls": "B1",
+      "win": 5.53,
+      "local_win": 5.26,
+      "motor2": 24.07
+     },
+     {
+      "boat": 2,
+      "racer_no": 4708,
+      "cls": "B1",
+      "win": 4.87,
+      "local_win": 4.21,
+      "motor2": 29.82
+     },
+     {
+      "boat": 3,
+      "racer_no": 4163,
+      "cls": "A2",
+      "win": 6.27,
+      "local_win": 6.18,
+      "motor2": 33.96
+     },
+     {
+      "boat": 4,
+      "racer_no": 3975,
+      "cls": "A2",
+      "win": 5.74,
+      "local_win": 5.42,
+      "motor2": 35.71
+     },
+     {
+      "boat": 5,
+      "racer_no": 5139,
+      "cls": "A1",
+      "win": 7.05,
+      "local_win": 6.54,
+      "motor2": 36.84
+     },
+     {
+      "boat": 6,
+      "racer_no": 5370,
+      "cls": "B2",
+      "win": 1.52,
+      "local_win": 1.35,
+      "motor2": 26.67
+     }
+    ]
+   },
+   {
+    "jcd": 15,
+    "venue": "丸亀",
+    "race_no": 6,
+    "title": "かけうどん6",
+    "deadline": "17:35",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 4183,
+      "cls": "B1",
+      "win": 3.39,
+      "local_win": 3.71,
+      "motor2": 29.09
+     },
+     {
+      "boat": 2,
+      "racer_no": 4269,
+      "cls": "A2",
+      "win": 7.22,
+      "local_win": 6.0,
+      "motor2": 25.93
+     },
+     {
+      "boat": 3,
+      "racer_no": 3284,
+      "cls": "B1",
+      "win": 5.51,
+      "local_win": 5.41,
+      "motor2": 33.33
+     },
+     {
+      "boat": 4,
+      "racer_no": 4315,
+      "cls": "B1",
+      "win": 4.92,
+      "local_win": 5.43,
+      "motor2": 24.14
+     },
+     {
+      "boat": 5,
+      "racer_no": 3627,
+      "cls": "A2",
+      "win": 4.05,
+      "local_win": 4.41,
+      "motor2": 25.42
+     },
+     {
+      "boat": 6,
+      "racer_no": 5224,
+      "cls": "A1",
+      "win": 6.63,
+      "local_win": 6.98,
+      "motor2": 30.91
+     }
+    ]
+   },
+   {
+    "jcd": 15,
+    "venue": "丸亀",
+    "race_no": 7,
+    "title": "ざるうどん7",
+    "deadline": "18:04",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 4352,
+      "cls": "A1",
+      "win": 7.23,
+      "local_win": 6.57,
+      "motor2": 28.0
+     },
+     {
+      "boat": 2,
+      "racer_no": 4895,
+      "cls": "A2",
+      "win": 4.99,
+      "local_win": 5.29,
+      "motor2": 26.79
+     },
+     {
+      "boat": 3,
+      "racer_no": 4368,
+      "cls": "B1",
+      "win": 4.39,
+      "local_win": 5.16,
+      "motor2": 32.69
+     },
+     {
+      "boat": 4,
+      "racer_no": 4844,
+      "cls": "B1",
+      "win": 4.56,
+      "local_win": 3.78,
+      "motor2": 16.67
+     },
+     {
+      "boat": 5,
+      "racer_no": 4705,
+      "cls": "B1",
+      "win": 3.59,
+      "local_win": 4.67,
+      "motor2": 15.69
+     },
+     {
+      "boat": 6,
+      "racer_no": 5257,
+      "cls": "A1",
+      "win": 6.88,
+      "local_win": 6.13,
+      "motor2": 16.67
+     }
+    ]
+   },
+   {
+    "jcd": 15,
+    "venue": "丸亀",
+    "race_no": 8,
+    "title": "釜揚げ8   進入固定",
+    "deadline": "18:33",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 4798,
+      "cls": "A1",
+      "win": 7.15,
+      "local_win": 6.49,
+      "motor2": 28.3
+     },
+     {
+      "boat": 2,
+      "racer_no": 5125,
+      "cls": "A2",
+      "win": 5.03,
+      "local_win": 5.1,
+      "motor2": 38.89
+     },
+     {
+      "boat": 3,
+      "racer_no": 4572,
+      "cls": "B1",
+      "win": 4.93,
+      "local_win": 6.32,
+      "motor2": 22.41
+     },
+     {
+      "boat": 4,
+      "racer_no": 4553,
+      "cls": "A2",
+      "win": 5.72,
+      "local_win": 5.44,
+      "motor2": 23.73
+     },
+     {
+      "boat": 5,
+      "racer_no": 3224,
+      "cls": "B1",
+      "win": 3.77,
+      "local_win": 4.79,
+      "motor2": 29.31
+     },
+     {
+      "boat": 6,
+      "racer_no": 5446,
+      "cls": "B2",
+      "win": 1.13,
+      "local_win": 0.0,
+      "motor2": 34.55
+     }
+    ]
+   },
+   {
+    "jcd": 15,
+    "venue": "丸亀",
+    "race_no": 9,
+    "title": "準優勝戦",
+    "deadline": "19:04",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 5139,
+      "cls": "A1",
+      "win": 7.05,
+      "local_win": 6.54,
+      "motor2": 36.84
+     },
+     {
+      "boat": 2,
+      "racer_no": 4379,
+      "cls": "A2",
+      "win": 5.81,
+      "local_win": 6.42,
+      "motor2": 35.71
+     },
+     {
+      "boat": 3,
+      "racer_no": 3680,
+      "cls": "B1",
+      "win": 4.46,
+      "local_win": 4.0,
+      "motor2": 22.22
+     },
+     {
+      "boat": 4,
+      "racer_no": 4209,
+      "cls": "A2",
+      "win": 5.7,
+      "local_win": 5.3,
+      "motor2": 14.75
+     },
+     {
+      "boat": 5,
+      "racer_no": 4228,
+      "cls": "A2",
+      "win": 5.74,
+      "local_win": 5.79,
+      "motor2": 37.74
+     },
+     {
+      "boat": 6,
+      "racer_no": 3974,
+      "cls": "B1",
+      "win": 4.63,
+      "local_win": 5.0,
+      "motor2": 37.5
+     }
+    ]
+   },
+   {
+    "jcd": 15,
+    "venue": "丸亀",
+    "race_no": 10,
+    "title": "準優勝戦",
+    "deadline": "19:36",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 4471,
+      "cls": "A1",
+      "win": 7.14,
+      "local_win": 6.55,
+      "motor2": 24.0
+     },
+     {
+      "boat": 2,
+      "racer_no": 5224,
+      "cls": "A1",
+      "win": 6.63,
+      "local_win": 6.98,
+      "motor2": 30.91
+     },
+     {
+      "boat": 3,
+      "racer_no": 4352,
+      "cls": "A1",
+      "win": 7.23,
+      "local_win": 6.57,
+      "motor2": 28.0
+     },
+     {
+      "boat": 4,
+      "racer_no": 5033,
+      "cls": "B1",
+      "win": 4.36,
+      "local_win": 5.38,
+      "motor2": 16.39
+     },
+     {
+      "boat": 5,
+      "racer_no": 4025,
+      "cls": "A1",
+      "win": 6.72,
+      "local_win": 5.76,
+      "motor2": 39.34
+     },
+     {
+      "boat": 6,
+      "racer_no": 3692,
+      "cls": "B1",
+      "win": 5.67,
+      "local_win": 0.0,
+      "motor2": 38.98
+     }
+    ]
+   },
+   {
+    "jcd": 15,
+    "venue": "丸亀",
+    "race_no": 11,
+    "title": "準優勝戦",
+    "deadline": "20:07",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 5257,
+      "cls": "A1",
+      "win": 6.88,
+      "local_win": 6.13,
+      "motor2": 16.67
+     },
+     {
+      "boat": 2,
+      "racer_no": 4798,
+      "cls": "A1",
+      "win": 7.15,
+      "local_win": 6.49,
+      "motor2": 28.3
+     },
+     {
+      "boat": 3,
+      "racer_no": 3975,
+      "cls": "A2",
+      "win": 5.74,
+      "local_win": 5.42,
+      "motor2": 35.71
+     },
+     {
+      "boat": 4,
+      "racer_no": 4163,
+      "cls": "A2",
+      "win": 6.27,
+      "local_win": 6.18,
+      "motor2": 33.96
+     },
+     {
+      "boat": 5,
+      "racer_no": 4269,
+      "cls": "A2",
+      "win": 7.22,
+      "local_win": 6.0,
+      "motor2": 25.93
+     },
+     {
+      "boat": 6,
+      "racer_no": 4183,
+      "cls": "B1",
+      "win": 3.39,
+      "local_win": 3.71,
+      "motor2": 29.09
+     }
+    ]
+   },
+   {
+    "jcd": 15,
+    "venue": "丸亀",
+    "race_no": 12,
+    "title": "一般",
+    "deadline": "20:38",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 3574,
+      "cls": "A1",
+      "win": 5.99,
+      "local_win": 5.24,
+      "motor2": 34.0
+     },
+     {
+      "boat": 2,
+      "racer_no": 3627,
+      "cls": "A2",
+      "win": 4.05,
+      "local_win": 4.41,
+      "motor2": 25.42
+     },
+     {
+      "boat": 3,
+      "racer_no": 4553,
+      "cls": "A2",
+      "win": 5.72,
+      "local_win": 5.44,
+      "motor2": 23.73
+     },
+     {
+      "boat": 4,
+      "racer_no": 3891,
+      "cls": "B1",
+      "win": 3.49,
+      "local_win": 3.18,
+      "motor2": 27.27
+     },
+     {
+      "boat": 5,
+      "racer_no": 4895,
+      "cls": "A2",
+      "win": 4.99,
+      "local_win": 5.29,
+      "motor2": 26.79
+     },
+     {
+      "boat": 6,
+      "racer_no": 5405,
+      "cls": "B1",
+      "win": 2.85,
+      "local_win": 0.0,
+      "motor2": 35.19
      }
     ]
    },
@@ -115531,6 +118347,690 @@
     ]
    },
    {
+    "jcd": 7,
+    "venue": "蒲郡",
+    "race_no": 1,
+    "title": "予選",
+    "deadline": "15:19",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 3616,
+      "cls": "B1",
+      "win": 3.83,
+      "local_win": 6.05,
+      "motor2": 22.54
+     },
+     {
+      "boat": 2,
+      "racer_no": 4283,
+      "cls": "B1",
+      "win": 4.12,
+      "local_win": 2.86,
+      "motor2": 41.11
+     },
+     {
+      "boat": 3,
+      "racer_no": 4329,
+      "cls": "B1",
+      "win": 4.55,
+      "local_win": 4.88,
+      "motor2": 27.94
+     },
+     {
+      "boat": 4,
+      "racer_no": 4880,
+      "cls": "B1",
+      "win": 4.87,
+      "local_win": 4.7,
+      "motor2": 24.69
+     },
+     {
+      "boat": 5,
+      "racer_no": 4339,
+      "cls": "B1",
+      "win": 4.16,
+      "local_win": 4.0,
+      "motor2": 35.71
+     },
+     {
+      "boat": 6,
+      "racer_no": 4663,
+      "cls": "B2",
+      "win": 6.46,
+      "local_win": 5.45,
+      "motor2": 24.66
+     }
+    ]
+   },
+   {
+    "jcd": 7,
+    "venue": "蒲郡",
+    "race_no": 2,
+    "title": "予選",
+    "deadline": "15:43",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 3497,
+      "cls": "B1",
+      "win": 3.68,
+      "local_win": 5.33,
+      "motor2": 40.0
+     },
+     {
+      "boat": 2,
+      "racer_no": 5314,
+      "cls": "B1",
+      "win": 3.65,
+      "local_win": 1.88,
+      "motor2": 39.58
+     },
+     {
+      "boat": 3,
+      "racer_no": 3477,
+      "cls": "B1",
+      "win": 3.87,
+      "local_win": 3.5,
+      "motor2": 22.54
+     },
+     {
+      "boat": 4,
+      "racer_no": 4888,
+      "cls": "B1",
+      "win": 6.0,
+      "local_win": 5.2,
+      "motor2": 42.86
+     },
+     {
+      "boat": 5,
+      "racer_no": 4934,
+      "cls": "A2",
+      "win": 5.69,
+      "local_win": 5.54,
+      "motor2": 25.37
+     },
+     {
+      "boat": 6,
+      "racer_no": 3475,
+      "cls": "B1",
+      "win": 4.93,
+      "local_win": 5.76,
+      "motor2": 41.67
+     }
+    ]
+   },
+   {
+    "jcd": 7,
+    "venue": "蒲郡",
+    "race_no": 3,
+    "title": "予選",
+    "deadline": "16:09",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 4641,
+      "cls": "B1",
+      "win": 5.48,
+      "local_win": 4.56,
+      "motor2": 23.33
+     },
+     {
+      "boat": 2,
+      "racer_no": 5318,
+      "cls": "B1",
+      "win": 3.43,
+      "local_win": 2.8,
+      "motor2": 20.0
+     },
+     {
+      "boat": 3,
+      "racer_no": 4607,
+      "cls": "A2",
+      "win": 5.27,
+      "local_win": 5.38,
+      "motor2": 29.87
+     },
+     {
+      "boat": 4,
+      "racer_no": 5390,
+      "cls": "B2",
+      "win": 3.13,
+      "local_win": 0.0,
+      "motor2": 26.58
+     },
+     {
+      "boat": 5,
+      "racer_no": 4169,
+      "cls": "B1",
+      "win": 3.9,
+      "local_win": 3.78,
+      "motor2": 29.41
+     },
+     {
+      "boat": 6,
+      "racer_no": 4505,
+      "cls": "A1",
+      "win": 6.68,
+      "local_win": 6.54,
+      "motor2": 22.95
+     }
+    ]
+   },
+   {
+    "jcd": 7,
+    "venue": "蒲郡",
+    "race_no": 4,
+    "title": "予選",
+    "deadline": "16:35",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 4195,
+      "cls": "B1",
+      "win": 5.12,
+      "local_win": 5.12,
+      "motor2": 19.64
+     },
+     {
+      "boat": 2,
+      "racer_no": 4752,
+      "cls": "B1",
+      "win": 3.97,
+      "local_win": 4.48,
+      "motor2": 38.46
+     },
+     {
+      "boat": 3,
+      "racer_no": 4230,
+      "cls": "A2",
+      "win": 6.2,
+      "local_win": 5.95,
+      "motor2": 30.99
+     },
+     {
+      "boat": 4,
+      "racer_no": 5087,
+      "cls": "A1",
+      "win": 6.69,
+      "local_win": 5.38,
+      "motor2": 34.18
+     },
+     {
+      "boat": 5,
+      "racer_no": 5061,
+      "cls": "B1",
+      "win": 2.21,
+      "local_win": 3.84,
+      "motor2": 44.79
+     },
+     {
+      "boat": 6,
+      "racer_no": 4247,
+      "cls": "B1",
+      "win": 5.12,
+      "local_win": 3.63,
+      "motor2": 32.89
+     }
+    ]
+   },
+   {
+    "jcd": 7,
+    "venue": "蒲郡",
+    "race_no": 5,
+    "title": "予選",
+    "deadline": "17:01",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 3882,
+      "cls": "B1",
+      "win": 4.85,
+      "local_win": 4.44,
+      "motor2": 26.98
+     },
+     {
+      "boat": 2,
+      "racer_no": 5200,
+      "cls": "B2",
+      "win": 1.86,
+      "local_win": 0.0,
+      "motor2": 23.16
+     },
+     {
+      "boat": 3,
+      "racer_no": 4061,
+      "cls": "A1",
+      "win": 7.55,
+      "local_win": 7.21,
+      "motor2": 28.57
+     },
+     {
+      "boat": 4,
+      "racer_no": 4660,
+      "cls": "B1",
+      "win": 3.88,
+      "local_win": 3.67,
+      "motor2": 32.89
+     },
+     {
+      "boat": 5,
+      "racer_no": 4588,
+      "cls": "A2",
+      "win": 5.81,
+      "local_win": 6.73,
+      "motor2": 31.58
+     },
+     {
+      "boat": 6,
+      "racer_no": 4598,
+      "cls": "B1",
+      "win": 6.05,
+      "local_win": 5.55,
+      "motor2": 38.27
+     }
+    ]
+   },
+   {
+    "jcd": 7,
+    "venue": "蒲郡",
+    "race_no": 6,
+    "title": "予選",
+    "deadline": "17:28",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 4203,
+      "cls": "B1",
+      "win": 4.48,
+      "local_win": 3.18,
+      "motor2": 42.71
+     },
+     {
+      "boat": 2,
+      "racer_no": 4415,
+      "cls": "A1",
+      "win": 5.61,
+      "local_win": 5.73,
+      "motor2": 44.32
+     },
+     {
+      "boat": 3,
+      "racer_no": 4663,
+      "cls": "B2",
+      "win": 6.46,
+      "local_win": 5.45,
+      "motor2": 24.66
+     },
+     {
+      "boat": 4,
+      "racer_no": 5210,
+      "cls": "A2",
+      "win": 5.97,
+      "local_win": 5.39,
+      "motor2": 54.41
+     },
+     {
+      "boat": 5,
+      "racer_no": 4244,
+      "cls": "B2",
+      "win": 4.11,
+      "local_win": 3.89,
+      "motor2": 46.25
+     },
+     {
+      "boat": 6,
+      "racer_no": 3790,
+      "cls": "B1",
+      "win": 4.54,
+      "local_win": 5.24,
+      "motor2": 41.56
+     }
+    ]
+   },
+   {
+    "jcd": 7,
+    "venue": "蒲郡",
+    "race_no": 7,
+    "title": "予選     進入固定",
+    "deadline": "17:55",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 3905,
+      "cls": "A2",
+      "win": 5.91,
+      "local_win": 7.19,
+      "motor2": 29.85
+     },
+     {
+      "boat": 2,
+      "racer_no": 3497,
+      "cls": "B1",
+      "win": 3.68,
+      "local_win": 5.33,
+      "motor2": 40.0
+     },
+     {
+      "boat": 3,
+      "racer_no": 4653,
+      "cls": "A1",
+      "win": 6.69,
+      "local_win": 6.66,
+      "motor2": 30.95
+     },
+     {
+      "boat": 4,
+      "racer_no": 4169,
+      "cls": "B1",
+      "win": 3.9,
+      "local_win": 3.78,
+      "motor2": 29.41
+     },
+     {
+      "boat": 5,
+      "racer_no": 4689,
+      "cls": "B1",
+      "win": 4.74,
+      "local_win": 6.72,
+      "motor2": 36.26
+     },
+     {
+      "boat": 6,
+      "racer_no": 4880,
+      "cls": "B1",
+      "win": 4.87,
+      "local_win": 4.7,
+      "motor2": 24.69
+     }
+    ]
+   },
+   {
+    "jcd": 7,
+    "venue": "蒲郡",
+    "race_no": 8,
+    "title": "予選",
+    "deadline": "18:23",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 4934,
+      "cls": "A2",
+      "win": 5.69,
+      "local_win": 5.54,
+      "motor2": 25.37
+     },
+     {
+      "boat": 2,
+      "racer_no": 5390,
+      "cls": "B2",
+      "win": 3.13,
+      "local_win": 0.0,
+      "motor2": 26.58
+     },
+     {
+      "boat": 3,
+      "racer_no": 5061,
+      "cls": "B1",
+      "win": 2.21,
+      "local_win": 3.84,
+      "motor2": 44.79
+     },
+     {
+      "boat": 4,
+      "racer_no": 3898,
+      "cls": "A1",
+      "win": 8.22,
+      "local_win": 7.32,
+      "motor2": 22.5
+     },
+     {
+      "boat": 5,
+      "racer_no": 4383,
+      "cls": "A2",
+      "win": 4.9,
+      "local_win": 5.35,
+      "motor2": 34.44
+     },
+     {
+      "boat": 6,
+      "racer_no": 4329,
+      "cls": "B1",
+      "win": 4.55,
+      "local_win": 4.88,
+      "motor2": 27.94
+     }
+    ]
+   },
+   {
+    "jcd": 7,
+    "venue": "蒲郡",
+    "race_no": 9,
+    "title": "予選特賞",
+    "deadline": "18:54",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 4607,
+      "cls": "A2",
+      "win": 5.27,
+      "local_win": 5.38,
+      "motor2": 29.87
+     },
+     {
+      "boat": 2,
+      "racer_no": 4117,
+      "cls": "A2",
+      "win": 6.09,
+      "local_win": 5.42,
+      "motor2": 33.33
+     },
+     {
+      "boat": 3,
+      "racer_no": 4161,
+      "cls": "B1",
+      "win": 6.18,
+      "local_win": 6.41,
+      "motor2": 41.25
+     },
+     {
+      "boat": 4,
+      "racer_no": 3477,
+      "cls": "B1",
+      "win": 3.87,
+      "local_win": 3.5,
+      "motor2": 22.54
+     },
+     {
+      "boat": 5,
+      "racer_no": 3616,
+      "cls": "B1",
+      "win": 3.83,
+      "local_win": 6.05,
+      "motor2": 22.54
+     },
+     {
+      "boat": 6,
+      "racer_no": 4061,
+      "cls": "A1",
+      "win": 7.55,
+      "local_win": 7.21,
+      "motor2": 28.57
+     }
+    ]
+   },
+   {
+    "jcd": 7,
+    "venue": "蒲郡",
+    "race_no": 10,
+    "title": "予選特賞",
+    "deadline": "19:25",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 5087,
+      "cls": "A1",
+      "win": 6.69,
+      "local_win": 5.38,
+      "motor2": 34.18
+     },
+     {
+      "boat": 2,
+      "racer_no": 4588,
+      "cls": "A2",
+      "win": 5.81,
+      "local_win": 6.73,
+      "motor2": 31.58
+     },
+     {
+      "boat": 3,
+      "racer_no": 4339,
+      "cls": "B1",
+      "win": 4.16,
+      "local_win": 4.0,
+      "motor2": 35.71
+     },
+     {
+      "boat": 4,
+      "racer_no": 5318,
+      "cls": "B1",
+      "win": 3.43,
+      "local_win": 2.8,
+      "motor2": 20.0
+     },
+     {
+      "boat": 5,
+      "racer_no": 4047,
+      "cls": "B1",
+      "win": 3.61,
+      "local_win": 2.33,
+      "motor2": 61.86
+     },
+     {
+      "boat": 6,
+      "racer_no": 4419,
+      "cls": "A2",
+      "win": 6.02,
+      "local_win": 4.78,
+      "motor2": 30.26
+     }
+    ]
+   },
+   {
+    "jcd": 7,
+    "venue": "蒲郡",
+    "race_no": 11,
+    "title": "予選特選",
+    "deadline": "19:58",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 4653,
+      "cls": "A1",
+      "win": 6.69,
+      "local_win": 6.66,
+      "motor2": 30.95
+     },
+     {
+      "boat": 2,
+      "racer_no": 4598,
+      "cls": "B1",
+      "win": 6.05,
+      "local_win": 5.55,
+      "motor2": 38.27
+     },
+     {
+      "boat": 3,
+      "racer_no": 4283,
+      "cls": "B1",
+      "win": 4.12,
+      "local_win": 2.86,
+      "motor2": 41.11
+     },
+     {
+      "boat": 4,
+      "racer_no": 4505,
+      "cls": "A1",
+      "win": 6.68,
+      "local_win": 6.54,
+      "motor2": 22.95
+     },
+     {
+      "boat": 5,
+      "racer_no": 4247,
+      "cls": "B1",
+      "win": 5.12,
+      "local_win": 3.63,
+      "motor2": 32.89
+     },
+     {
+      "boat": 6,
+      "racer_no": 5210,
+      "cls": "A2",
+      "win": 5.97,
+      "local_win": 5.39,
+      "motor2": 54.41
+     }
+    ]
+   },
+   {
+    "jcd": 7,
+    "venue": "蒲郡",
+    "race_no": 12,
+    "title": "予選記者特選",
+    "deadline": "20:30",
+    "racers": [
+     {
+      "boat": 1,
+      "racer_no": 3898,
+      "cls": "A1",
+      "win": 8.22,
+      "local_win": 7.32,
+      "motor2": 22.5
+     },
+     {
+      "boat": 2,
+      "racer_no": 3905,
+      "cls": "A2",
+      "win": 5.91,
+      "local_win": 7.19,
+      "motor2": 29.85
+     },
+     {
+      "boat": 3,
+      "racer_no": 4641,
+      "cls": "B1",
+      "win": 5.48,
+      "local_win": 4.56,
+      "motor2": 23.33
+     },
+     {
+      "boat": 4,
+      "racer_no": 4415,
+      "cls": "A1",
+      "win": 5.61,
+      "local_win": 5.73,
+      "motor2": 44.32
+     },
+     {
+      "boat": 5,
+      "racer_no": 4888,
+      "cls": "B1",
+      "win": 6.0,
+      "local_win": 5.2,
+      "motor2": 42.86
+     },
+     {
+      "boat": 6,
+      "racer_no": 4230,
+      "cls": "A2",
+      "win": 6.2,
+      "local_win": 5.95,
+      "motor2": 30.99
+     }
+    ]
+   },
+   {
     "jcd": 5,
     "venue": "多摩川",
     "race_no": 1,
@@ -117584,7 +121084,7 @@
    }
   ],
   "complete": true,
-  "prepared_at": "2026-12-25 18:06"
+  "prepared_at": "2026-12-25 22:07"
  },
  "water_next_try_at": "2026-12-25 22:51"
 }

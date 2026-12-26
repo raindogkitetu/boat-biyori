@@ -71,6 +71,14 @@
    "temp": 5.4,
    "water_temp": 8.9,
    "wind_dir": "東"
+  },
+  "22": {
+   "weather": "雪",
+   "wind_speed": 7.0,
+   "wave_cm": 7.0,
+   "temp": 4.0,
+   "water_temp": 16.0,
+   "wind_dir": "北西"
   }
  },
  "races": [
@@ -8065,8 +8073,8 @@
     "1-2-5",
     "1-3-4"
    ],
-   "ana": null,
-   "oana": null,
+   "ana": "2-1-3",
+   "oana": "5-1-2",
    "ana_tags": [],
    "oana_tags": [],
    "in_lose": 0.196,
@@ -8109,8 +8117,8 @@
      "tags": []
     }
    ],
-   "ana_odds": null,
-   "ana_odds_at": null,
+   "ana_odds": 81.9,
+   "ana_odds_at": "2026-12-26 17:11",
    "oana_cands": [
     {
      "t": "5-1-2",
@@ -8185,13 +8193,66 @@
      "tags": []
     }
    ],
-   "oana_odds": null,
-   "oana_odds_at": null,
+   "oana_odds": 149.0,
+   "oana_odds_at": "2026-12-26 17:11",
    "result": null,
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "ev": {
+    "at": "2026-12-26 17:11",
+    "rows": [
+     [
+      "main",
+      "1-2-3",
+      9.8,
+      0.11494
+     ],
+     [
+      "main",
+      "1-2-4",
+      3.5,
+      0.11905
+     ],
+     [
+      "main",
+      "1-3-2",
+      21.4,
+      0.09709
+     ],
+     [
+      "main",
+      "1-4-2",
+      5.8,
+      0.10204
+     ],
+     [
+      "main",
+      "1-2-5",
+      29.1,
+      0.05525
+     ],
+     [
+      "main",
+      "1-3-4",
+      19.8,
+      0.06803
+     ],
+     [
+      "ana",
+      "2-1-3",
+      81.9,
+      0.03604
+     ],
+     [
+      "oana",
+      "5-1-2",
+      149.0,
+      0.01131
+     ]
+    ]
+   }
   },
   {
    "jcd": 7,
@@ -8719,13 +8780,14 @@
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-25",
- "updated_at": "2026-12-26 16:56",
+ "updated_at": "2026-12-26 17:11",
  "log": [
-  "水面欠け6場は次回確認(2026-12-26 16:57)まで待機",
-  "払戻取得 127レース",
-  "払戻診断 試行1回 所要10.5秒 失敗[なし]",
-  "穴・大穴オッズ確認 2レース 穴表示2 大穴表示2 大穴該当なし0 取得失敗0",
-  "穴・大穴オッズ診断 試行2回 所要18.8秒 失敗[なし]"
+  "水面診断 試行1回 所要9.3秒 失敗[なし]",
+  "水面取得 1/13場",
+  "払戻取得 130レース",
+  "払戻診断 試行1回 所要11.0秒 失敗[なし]",
+  "穴・大穴オッズ確認 1レース 穴表示1 大穴表示1 大穴該当なし0 取得失敗0",
+  "穴・大穴オッズ診断 試行1回 所要10.3秒 失敗[なし]"
  ],
  "fetch_ok": true,
  "history": {
@@ -100181,8 +100243,8 @@
       "1-2-5",
       "1-3-4"
      ],
-     "ana": null,
-     "oana": null,
+     "ana": "2-1-3",
+     "oana": "5-1-2",
      "ana_tags": [],
      "oana_tags": [],
      "in_lose": 0.196,
@@ -100225,8 +100287,8 @@
        "tags": []
       }
      ],
-     "ana_odds": null,
-     "ana_odds_at": null,
+     "ana_odds": 81.9,
+     "ana_odds_at": "2026-12-26 17:11",
      "oana_cands": [
       {
        "t": "5-1-2",
@@ -100301,13 +100363,66 @@
        "tags": []
       }
      ],
-     "oana_odds": null,
-     "oana_odds_at": null,
+     "oana_odds": 149.0,
+     "oana_odds_at": "2026-12-26 17:11",
      "result": null,
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "ev": {
+      "at": "2026-12-26 17:11",
+      "rows": [
+       [
+        "main",
+        "1-2-3",
+        9.8,
+        0.11494
+       ],
+       [
+        "main",
+        "1-2-4",
+        3.5,
+        0.11905
+       ],
+       [
+        "main",
+        "1-3-2",
+        21.4,
+        0.09709
+       ],
+       [
+        "main",
+        "1-4-2",
+        5.8,
+        0.10204
+       ],
+       [
+        "main",
+        "1-2-5",
+        29.1,
+        0.05525
+       ],
+       [
+        "main",
+        "1-3-4",
+        19.8,
+        0.06803
+       ],
+       [
+        "ana",
+        "2-1-3",
+        81.9,
+        0.03604
+       ],
+       [
+        "oana",
+        "5-1-2",
+        149.0,
+        0.01131
+       ]
+      ]
+     }
     },
     {
      "jcd": 7,
@@ -100886,9 +101001,17 @@
      "temp": 5.4,
      "water_temp": 8.9,
      "wind_dir": "東"
+    },
+    "22": {
+     "weather": "雪",
+     "wind_speed": 7.0,
+     "wave_cm": 7.0,
+     "temp": 4.0,
+     "water_temp": 16.0,
+     "wind_dir": "北西"
     }
    },
-   "updated_at": "2026-12-26 16:56",
+   "updated_at": "2026-12-26 17:11",
    "model_version": "A-20261217",
    "provisional": false,
    "finalize_tries": 0
@@ -112219,7 +112342,7 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-26 16:56",
+ "generated_at": "2026-12-26 17:11",
  "result_cursor": 0,
  "next_try_at": "2026-12-25 22:07",
  "mbrace_backoff_min": 60,
@@ -112228,9 +112351,9 @@
  "ana_backfill_try_at": "2026-12-16 18:24",
  "model_version": "A-20261217",
  "water_probe_fix": "2026-12-18a",
- "water_probe_cursor": 4,
- "pay_try_at": "2026-12-26 16:56",
+ "water_probe_cursor": 5,
+ "pay_try_at": "2026-12-26 17:11",
  "history_try_at": "2026-12-24 04:52",
- "water_updated_at": "2026-12-26 15:57",
- "water_next_try_at": "2026-12-26 16:57"
+ "water_updated_at": "2026-12-26 17:11",
+ "water_next_try_at": "2026-12-26 18:11"
 }

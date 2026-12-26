@@ -7500,13 +7500,13 @@
  "perf_counted_date": "2026-12-25",
  "updated_at": "2026-12-26 11:45",
  "log": [
-  "水面欠け9場は次回確認(2026-12-26 11:50)まで待機",
+  "403/429遮断(水面) 60分間boatrace.jp取得を停止し前回値保持",
+  "水面診断 試行1回 所要0.2秒 失敗[HTTP403x1]",
+  "水面取得 0/13場",
   "払戻取得 0レース",
-  "払戻診断 試行0回 所要0.0秒 失敗[なし]",
-  "穴・大穴オッズ確認 1レース 穴表示1 大穴表示1 大穴該当なし0 取得失敗0",
-  "穴・大穴オッズ診断 試行1回 所要9.3秒 失敗[なし]"
+  "払戻診断 試行0回 所要0.0秒 失敗[なし]"
  ],
- "fetch_ok": true,
+ "fetch_ok": false,
  "history": {
   "2026-12-13": {
    "races": [
@@ -98453,7 +98453,7 @@
   }
  },
  "ana_backfill_date": "2026-12-13",
- "block_backoff_min": 60,
+ "block_backoff_min": 120,
  "perf_counted_dates": [
   "2026-12-12",
   "2026-12-13",
@@ -109359,7 +109359,7 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-26 11:45",
+ "generated_at": "2026-12-26 12:00",
  "result_cursor": 0,
  "next_try_at": "2026-12-25 22:07",
  "mbrace_backoff_min": 60,
@@ -109368,9 +109368,10 @@
  "ana_backfill_try_at": "2026-12-16 18:24",
  "model_version": "A-20261217",
  "water_probe_fix": "2026-12-18a",
- "water_probe_cursor": 7,
+ "water_probe_cursor": 8,
  "pay_try_at": "2026-12-26 11:30",
  "history_try_at": "2026-12-24 04:52",
  "water_updated_at": "2026-12-26 10:30",
- "water_next_try_at": "2026-12-26 11:50"
+ "water_next_try_at": "2026-12-26 13:00",
+ "blocked_until": "2026-12-26 13:00"
 }

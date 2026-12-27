@@ -8429,7 +8429,7 @@
     }
    ],
    "ana_odds": 38.6,
-   "ana_odds_at": "2026-12-27 15:27",
+   "ana_odds_at": "2026-12-27 15:28",
    "oana_cands": [
     {
      "t": "5-1-4",
@@ -8497,14 +8497,14 @@
     }
    ],
    "oana_odds": 160.9,
-   "oana_odds_at": "2026-12-27 15:27",
+   "oana_odds_at": "2026-12-27 15:28",
    "result": null,
    "payout": null,
    "hit": null,
    "ana_hit": null,
    "oana_hit": null,
    "ev": {
-    "at": "2026-12-27 15:27",
+    "at": "2026-12-27 15:28",
     "rows": [
      [
       "main",
@@ -10476,13 +10476,13 @@
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-26",
- "updated_at": "2026-12-27 15:27",
+ "updated_at": "2026-12-27 15:28",
  "log": [
   "水面欠け9場は次回確認(2026-12-27 15:42)まで待機",
   "払戻取得 119レース",
-  "払戻診断 試行1回 所要8.5秒 失敗[なし]",
+  "払戻診断 試行1回 所要9.6秒 失敗[なし]",
   "穴・大穴オッズ確認 1レース 穴表示1 大穴表示1 大穴該当なし0 取得失敗0",
-  "穴・大穴オッズ診断 試行1回 所要8.2秒 失敗[なし]",
+  "穴・大穴オッズ診断 試行1回 所要10.6秒 失敗[なし]",
   "実績台帳更新 1レース"
  ],
  "fetch_ok": true,
@@ -109961,7 +109961,7 @@
       }
      ],
      "ana_odds": 38.6,
-     "ana_odds_at": "2026-12-27 15:27",
+     "ana_odds_at": "2026-12-27 15:28",
      "oana_cands": [
       {
        "t": "5-1-4",
@@ -110029,14 +110029,14 @@
       }
      ],
      "oana_odds": 160.9,
-     "oana_odds_at": "2026-12-27 15:27",
+     "oana_odds_at": "2026-12-27 15:28",
      "result": null,
      "payout": null,
      "hit": null,
      "ana_hit": null,
      "oana_hit": null,
      "ev": {
-      "at": "2026-12-27 15:27",
+      "at": "2026-12-27 15:28",
       "rows": [
        [
         "main",
@@ -112064,7 +112064,7 @@
      "wind_dir": "西"
     }
    },
-   "updated_at": "2026-12-27 15:27",
+   "updated_at": "2026-12-27 15:28",
    "model_version": "A-20261217",
    "provisional": false,
    "finalize_tries": 0
@@ -124061,7 +124061,7 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-27 15:27",
+ "generated_at": "2026-12-27 15:28",
  "result_cursor": 0,
  "next_try_at": "2026-12-26 22:07",
  "mbrace_backoff_min": 60,
@@ -124071,7 +124071,7 @@
  "model_version": "A-20261217",
  "water_probe_fix": "2026-12-18a",
  "water_probe_cursor": 6,
- "pay_try_at": "2026-12-27 15:27",
+ "pay_try_at": "2026-12-27 15:28",
  "history_try_at": "2026-12-24 04:52",
  "water_updated_at": "2026-12-27 14:42",
  "water_next_try_at": "2026-12-27 15:42"

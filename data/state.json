@@ -98,6 +98,14 @@
    "temp": 8.0,
    "water_temp": 17.0,
    "wind_dir": null
+  },
+  "7": {
+   "weather": "晴",
+   "wind_speed": 1.0,
+   "wave_cm": 0.0,
+   "temp": 3.0,
+   "water_temp": 10.0,
+   "wind_dir": "西"
   }
  },
  "races": [
@@ -10448,11 +10456,11 @@
    ],
    "oana_odds": 237.9,
    "oana_odds_at": "2026-12-27 17:23",
-   "result": null,
-   "payout": null,
-   "hit": null,
-   "ana_hit": null,
-   "oana_hit": null,
+   "result": "2-3-5",
+   "payout": 3660,
+   "hit": false,
+   "ana_hit": false,
+   "oana_hit": false,
    "ev": {
     "at": "2026-12-27 17:23",
     "rows": [
@@ -10664,11 +10672,11 @@
    ],
    "oana_odds": 161.2,
    "oana_odds_at": "2026-12-27 17:23",
-   "result": null,
-   "payout": null,
-   "hit": null,
-   "ana_hit": null,
-   "oana_hit": null,
+   "result": "1-3-2",
+   "payout": 550,
+   "hit": true,
+   "ana_hit": false,
+   "oana_hit": false,
    "ev": {
     "at": "2026-12-27 17:23",
     "rows": [
@@ -11129,32 +11137,31 @@
   }
  ],
  "performance": {
-  "races": 831,
-  "stake": 563900,
-  "payout": 432170,
-  "hits": 368,
-  "virtual": 749,
+  "races": 833,
+  "stake": 565100,
+  "payout": 432720,
+  "hits": 369,
+  "virtual": 751,
   "ana_races": 165,
   "ana_hits": 1,
   "ana_payout": 2160,
   "oana_races": 165,
   "oana_hits": 1,
   "oana_payout": 25630,
-  "ana2_races": 375,
+  "ana2_races": 377,
   "ana2_hits": 12,
   "ana2_payout": 37440,
-  "oana2_races": 388,
+  "oana2_races": 390,
   "oana2_hits": 0,
   "oana2_payout": 0
  },
  "perf_counted_date": "2026-12-26",
- "updated_at": "2026-12-27 18:38",
+ "updated_at": "2026-12-27 18:53",
  "log": [
-  "水面欠け6場は次回確認(2026-12-27 18:53)まで待機",
-  "払戻取得 169レース",
+  "水面診断 試行1回 所要8.4秒 失敗[なし]",
+  "水面取得 1/16場",
+  "払戻取得 172レース",
   "払戻診断 試行1回 所要9.5秒 失敗[なし]",
-  "穴・大穴オッズ確認 1レース 穴表示1 大穴表示1 大穴該当なし0 取得失敗0",
-  "穴・大穴オッズ診断 試行1回 所要10.7秒 失敗[なし]",
   "実績台帳更新 2レース"
  ],
  "fetch_ok": true,
@@ -112628,11 +112635,11 @@
      ],
      "oana_odds": 237.9,
      "oana_odds_at": "2026-12-27 17:23",
-     "result": null,
-     "payout": null,
-     "hit": null,
-     "ana_hit": null,
-     "oana_hit": null,
+     "result": "2-3-5",
+     "payout": 3660,
+     "hit": false,
+     "ana_hit": false,
+     "oana_hit": false,
      "ev": {
       "at": "2026-12-27 17:23",
       "rows": [
@@ -112844,11 +112851,11 @@
      ],
      "oana_odds": 161.2,
      "oana_odds_at": "2026-12-27 17:23",
-     "result": null,
-     "payout": null,
-     "hit": null,
-     "ana_hit": null,
-     "oana_hit": null,
+     "result": "1-3-2",
+     "payout": 550,
+     "hit": true,
+     "ana_hit": false,
+     "oana_hit": false,
      "ev": {
       "at": "2026-12-27 17:23",
       "rows": [
@@ -113406,9 +113413,17 @@
      "temp": 8.0,
      "water_temp": 17.0,
      "wind_dir": null
+    },
+    "7": {
+     "weather": "晴",
+     "wind_speed": 1.0,
+     "wave_cm": 0.0,
+     "temp": 3.0,
+     "water_temp": 10.0,
+     "wind_dir": "西"
     }
    },
-   "updated_at": "2026-12-27 18:38",
+   "updated_at": "2026-12-27 18:53",
    "model_version": "A-20261217",
    "provisional": false,
    "finalize_tries": 0
@@ -125726,10 +125741,48 @@
    "oana2_races": 1,
    "oana2_hits": 0,
    "oana2_payout": 0
+  },
+  "2026-12-27:24:8": {
+   "races": 1,
+   "stake": 600,
+   "payout": 0,
+   "hits": 0,
+   "virtual": 1,
+   "ana_races": 0,
+   "ana_hits": 0,
+   "ana_payout": 0,
+   "ana2_races": 1,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
+   "oana_races": 0,
+   "oana_hits": 0,
+   "oana_payout": 0,
+   "oana2_races": 1,
+   "oana2_hits": 0,
+   "oana2_payout": 0
+  },
+  "2026-12-27:20:8": {
+   "races": 1,
+   "stake": 600,
+   "payout": 550,
+   "hits": 1,
+   "virtual": 1,
+   "ana_races": 0,
+   "ana_hits": 0,
+   "ana_payout": 0,
+   "ana2_races": 1,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
+   "oana_races": 0,
+   "oana_hits": 0,
+   "oana_payout": 0,
+   "oana2_races": 1,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-27 18:38",
- "result_cursor": 1,
+ "generated_at": "2026-12-27 18:53",
+ "result_cursor": 0,
  "next_try_at": "2026-12-27 18:08",
  "mbrace_backoff_min": 60,
  "provisional": false,
@@ -125737,11 +125790,10 @@
  "ana_backfill_try_at": "2026-12-16 18:24",
  "model_version": "A-20261217",
  "water_probe_fix": "2026-12-18a",
- "water_probe_cursor": 2,
- "pay_try_at": "2026-12-27 18:38",
+ "water_probe_cursor": 3,
+ "pay_try_at": "2026-12-27 18:53",
  "history_try_at": "2026-12-24 04:52",
- "water_updated_at": "2026-12-27 17:53",
- "water_next_try_at": "2026-12-27 18:53",
+ "water_updated_at": "2026-12-27 18:53",
  "next_day": {
   "date": "2026-12-28",
   "races": [
@@ -139860,5 +139912,6 @@
   ],
   "complete": true,
   "prepared_at": "2026-12-27 18:08"
- }
+ },
+ "water_next_try_at": "2026-12-27 19:53"
 }

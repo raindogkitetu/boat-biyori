@@ -121095,7 +121095,7 @@
   }
  },
  "generated_at": "2026-12-27 12:33",
- "result_cursor": 3,
+ "result_cursor": 0,
  "next_try_at": "2026-12-26 22:07",
  "mbrace_backoff_min": 60,
  "provisional": false,

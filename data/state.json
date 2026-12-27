@@ -9187,9 +9187,8 @@
  "updated_at": "2026-12-27 11:27",
  "log": [
   "水面欠け11場は次回確認(2026-12-27 12:27)まで待機",
-  "403/429遮断(払戻) 60分間boatrace.jp取得を停止し前回値保持",
   "払戻取得 0レース",
-  "払戻診断 試行1回 所要0.2秒 失敗[HTTP403x1]"
+  "払戻診断 試行0回 所要0.0秒 失敗[なし]"
  ],
  "fetch_ok": false,
  "history": {
@@ -121095,8 +121094,8 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-27 11:42",
- "result_cursor": 1,
+ "generated_at": "2026-12-27 11:46",
+ "result_cursor": 0,
  "next_try_at": "2026-12-26 22:07",
  "mbrace_backoff_min": 60,
  "provisional": false,

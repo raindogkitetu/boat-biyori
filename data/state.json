@@ -1720,11 +1720,11 @@
    ],
    "oana_odds": 174.0,
    "oana_odds_at": "2026-12-31 10:29",
-   "result": null,
-   "payout": null,
-   "hit": null,
+   "result": "1-3-2",
+   "payout": 1350,
+   "hit": true,
    "ana_hit": null,
-   "oana_hit": null,
+   "oana_hit": false,
    "ev": {
     "at": "2026-12-31 10:29",
     "rows": [
@@ -1936,11 +1936,11 @@
    ],
    "oana_odds": 119.4,
    "oana_odds_at": "2026-12-31 10:57",
-   "result": null,
-   "payout": null,
-   "hit": null,
-   "ana_hit": null,
-   "oana_hit": null,
+   "result": "1-2-3",
+   "payout": 830,
+   "hit": true,
+   "ana_hit": false,
+   "oana_hit": false,
    "ev": {
     "at": "2026-12-31 10:57",
     "rows": [
@@ -2686,12 +2686,14 @@
     "2-3-1",
     "2-1-3"
    ],
-   "ana": null,
-   "oana": null,
+   "ana": "2-3-5",
+   "oana": "5-3-1",
    "ana_tags": [],
    "oana_tags": [],
    "in_lose": 0.601,
-   "labels": [],
+   "labels": [
+    "万舟枠"
+   ],
    "win_prob": [
     0.325,
     0.173,
@@ -2720,8 +2722,8 @@
      "tags": []
     }
    ],
-   "ana_odds": null,
-   "ana_odds_at": null,
+   "ana_odds": 60.6,
+   "ana_odds_at": "2026-12-31 12:27",
    "oana_cands": [
     {
      "t": "5-3-1",
@@ -2788,13 +2790,66 @@
      "tags": []
     }
    ],
-   "oana_odds": null,
-   "oana_odds_at": null,
+   "oana_odds": 117.2,
+   "oana_odds_at": "2026-12-31 12:27",
    "result": null,
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "ev": {
+    "at": "2026-12-31 12:27",
+    "rows": [
+     [
+      "main",
+      "3-1-2",
+      13.0,
+      0.11765
+     ],
+     [
+      "main",
+      "1-3-2",
+      6.9,
+      0.1087
+     ],
+     [
+      "main",
+      "3-2-1",
+      26.1,
+      0.0885
+     ],
+     [
+      "main",
+      "1-2-3",
+      14.5,
+      0.07246
+     ],
+     [
+      "main",
+      "2-3-1",
+      36.4,
+      0.07042
+     ],
+     [
+      "main",
+      "2-1-3",
+      36.7,
+      0.0625
+     ],
+     [
+      "ana",
+      "2-3-5",
+      60.6,
+      0.01275
+     ],
+     [
+      "oana",
+      "5-3-1",
+      117.2,
+      0.01396
+     ]
+    ]
+   }
   },
   {
    "jcd": 5,
@@ -2811,10 +2866,14 @@
     "1-4-5",
     "5-1-2"
    ],
-   "ana": null,
-   "oana": null,
-   "ana_tags": [],
-   "oana_tags": [],
+   "ana": "5-1-3",
+   "oana": "5-3-2",
+   "ana_tags": [
+    "イン弱い場"
+   ],
+   "oana_tags": [
+    "イン弱い場"
+   ],
    "in_lose": 0.544,
    "labels": [],
    "win_prob": [
@@ -2873,8 +2932,8 @@
      ]
     }
    ],
-   "ana_odds": null,
-   "ana_odds_at": null,
+   "ana_odds": 25.9,
+   "ana_odds_at": "2026-12-31 12:27",
    "oana_cands": [
     {
      "t": "5-1-6",
@@ -2967,13 +3026,66 @@
      ]
     }
    ],
-   "oana_odds": null,
-   "oana_odds_at": null,
+   "oana_odds": 131.8,
+   "oana_odds_at": "2026-12-31 12:27",
    "result": null,
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "ev": {
+    "at": "2026-12-31 12:27",
+    "rows": [
+     [
+      "main",
+      "1-5-2",
+      22.9,
+      0.06711
+     ],
+     [
+      "main",
+      "1-5-4",
+      22.7,
+      0.08264
+     ],
+     [
+      "main",
+      "1-2-5",
+      32.6,
+      0.05291
+     ],
+     [
+      "main",
+      "1-5-3",
+      28.3,
+      0.05464
+     ],
+     [
+      "main",
+      "1-4-5",
+      26.9,
+      0.06993
+     ],
+     [
+      "main",
+      "5-1-2",
+      23.5,
+      0.04545
+     ],
+     [
+      "ana",
+      "5-1-3",
+      25.9,
+      0.0296
+     ],
+     [
+      "oana",
+      "5-3-2",
+      131.8,
+      0.00342
+     ]
+    ]
+   }
   },
   {
    "jcd": 23,
@@ -9951,32 +10063,35 @@
   }
  ],
  "performance": {
-  "races": 988,
-  "stake": 658100,
-  "payout": 524590,
-  "hits": 444,
-  "virtual": 906,
+  "races": 990,
+  "stake": 659300,
+  "payout": 526770,
+  "hits": 446,
+  "virtual": 908,
   "ana_races": 165,
   "ana_hits": 1,
   "ana_payout": 2160,
   "oana_races": 165,
   "oana_hits": 1,
   "oana_payout": 25630,
-  "ana2_races": 505,
+  "ana2_races": 506,
   "ana2_hits": 13,
   "ana2_payout": 40330,
-  "oana2_races": 518,
+  "oana2_races": 520,
   "oana2_hits": 1,
   "oana2_payout": 12280
  },
  "perf_counted_date": "2026-12-30",
- "updated_at": "2026-12-31 11:12",
+ "updated_at": "2026-12-31 12:27",
  "log": [
   "水面欠け11場は次回確認(2026-12-31 13:14)まで待機",
-  "払戻取得 0レース",
-  "払戻診断 試行0回 所要0.0秒 失敗[なし]"
+  "払戻取得 68レース",
+  "払戻診断 試行1回 所要9.7秒 失敗[なし]",
+  "穴・大穴オッズ確認 2レース 穴表示2 大穴表示2 大穴該当なし0 取得失敗0",
+  "穴・大穴オッズ診断 試行2回 所要17.7秒 失敗[なし]",
+  "実績台帳更新 2レース"
  ],
- "fetch_ok": false,
+ "fetch_ok": true,
  "history": {
   "2026-12-18": {
    "races": [
@@ -134961,11 +135076,11 @@
      ],
      "oana_odds": 174.0,
      "oana_odds_at": "2026-12-31 10:29",
-     "result": null,
-     "payout": null,
-     "hit": null,
+     "result": "1-3-2",
+     "payout": 1350,
+     "hit": true,
      "ana_hit": null,
-     "oana_hit": null,
+     "oana_hit": false,
      "ev": {
       "at": "2026-12-31 10:29",
       "rows": [
@@ -135177,11 +135292,11 @@
      ],
      "oana_odds": 119.4,
      "oana_odds_at": "2026-12-31 10:57",
-     "result": null,
-     "payout": null,
-     "hit": null,
-     "ana_hit": null,
-     "oana_hit": null,
+     "result": "1-2-3",
+     "payout": 830,
+     "hit": true,
+     "ana_hit": false,
+     "oana_hit": false,
      "ev": {
       "at": "2026-12-31 10:57",
       "rows": [
@@ -135927,12 +136042,14 @@
       "2-3-1",
       "2-1-3"
      ],
-     "ana": null,
-     "oana": null,
+     "ana": "2-3-5",
+     "oana": "5-3-1",
      "ana_tags": [],
      "oana_tags": [],
      "in_lose": 0.601,
-     "labels": [],
+     "labels": [
+      "万舟枠"
+     ],
      "win_prob": [
       0.325,
       0.173,
@@ -135961,8 +136078,8 @@
        "tags": []
       }
      ],
-     "ana_odds": null,
-     "ana_odds_at": null,
+     "ana_odds": 60.6,
+     "ana_odds_at": "2026-12-31 12:27",
      "oana_cands": [
       {
        "t": "5-3-1",
@@ -136029,13 +136146,66 @@
        "tags": []
       }
      ],
-     "oana_odds": null,
-     "oana_odds_at": null,
+     "oana_odds": 117.2,
+     "oana_odds_at": "2026-12-31 12:27",
      "result": null,
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "ev": {
+      "at": "2026-12-31 12:27",
+      "rows": [
+       [
+        "main",
+        "3-1-2",
+        13.0,
+        0.11765
+       ],
+       [
+        "main",
+        "1-3-2",
+        6.9,
+        0.1087
+       ],
+       [
+        "main",
+        "3-2-1",
+        26.1,
+        0.0885
+       ],
+       [
+        "main",
+        "1-2-3",
+        14.5,
+        0.07246
+       ],
+       [
+        "main",
+        "2-3-1",
+        36.4,
+        0.07042
+       ],
+       [
+        "main",
+        "2-1-3",
+        36.7,
+        0.0625
+       ],
+       [
+        "ana",
+        "2-3-5",
+        60.6,
+        0.01275
+       ],
+       [
+        "oana",
+        "5-3-1",
+        117.2,
+        0.01396
+       ]
+      ]
+     }
     },
     {
      "jcd": 5,
@@ -136052,10 +136222,14 @@
       "1-4-5",
       "5-1-2"
      ],
-     "ana": null,
-     "oana": null,
-     "ana_tags": [],
-     "oana_tags": [],
+     "ana": "5-1-3",
+     "oana": "5-3-2",
+     "ana_tags": [
+      "イン弱い場"
+     ],
+     "oana_tags": [
+      "イン弱い場"
+     ],
      "in_lose": 0.544,
      "labels": [],
      "win_prob": [
@@ -136114,8 +136288,8 @@
        ]
       }
      ],
-     "ana_odds": null,
-     "ana_odds_at": null,
+     "ana_odds": 25.9,
+     "ana_odds_at": "2026-12-31 12:27",
      "oana_cands": [
       {
        "t": "5-1-6",
@@ -136208,13 +136382,66 @@
        ]
       }
      ],
-     "oana_odds": null,
-     "oana_odds_at": null,
+     "oana_odds": 131.8,
+     "oana_odds_at": "2026-12-31 12:27",
      "result": null,
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "ev": {
+      "at": "2026-12-31 12:27",
+      "rows": [
+       [
+        "main",
+        "1-5-2",
+        22.9,
+        0.06711
+       ],
+       [
+        "main",
+        "1-5-4",
+        22.7,
+        0.08264
+       ],
+       [
+        "main",
+        "1-2-5",
+        32.6,
+        0.05291
+       ],
+       [
+        "main",
+        "1-5-3",
+        28.3,
+        0.05464
+       ],
+       [
+        "main",
+        "1-4-5",
+        26.9,
+        0.06993
+       ],
+       [
+        "main",
+        "5-1-2",
+        23.5,
+        0.04545
+       ],
+       [
+        "ana",
+        "5-1-3",
+        25.9,
+        0.0296
+       ],
+       [
+        "oana",
+        "5-3-2",
+        131.8,
+        0.00342
+       ]
+      ]
+     }
     },
     {
      "jcd": 23,
@@ -143269,7 +143496,7 @@
      "wind_dir": "北"
     }
    },
-   "updated_at": "2026-12-31 11:12",
+   "updated_at": "2026-12-31 12:27",
    "model_version": "A-20261217",
    "provisional": false,
    "finalize_tries": 0
@@ -158574,10 +158801,48 @@
    "oana2_races": 1,
    "oana2_hits": 0,
    "oana2_payout": 0
+  },
+  "2026-12-31:17:4": {
+   "races": 1,
+   "stake": 600,
+   "payout": 1350,
+   "hits": 1,
+   "virtual": 1,
+   "ana_races": 0,
+   "ana_hits": 0,
+   "ana_payout": 0,
+   "ana2_races": 0,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
+   "oana_races": 0,
+   "oana_hits": 0,
+   "oana_payout": 0,
+   "oana2_races": 1,
+   "oana2_hits": 0,
+   "oana2_payout": 0
+  },
+  "2026-12-31:16:4": {
+   "races": 1,
+   "stake": 600,
+   "payout": 830,
+   "hits": 1,
+   "virtual": 1,
+   "ana_races": 0,
+   "ana_hits": 0,
+   "ana_payout": 0,
+   "ana2_races": 1,
+   "ana2_hits": 0,
+   "ana2_payout": 0,
+   "oana_races": 0,
+   "oana_hits": 0,
+   "oana_payout": 0,
+   "oana2_races": 1,
+   "oana2_hits": 0,
+   "oana2_payout": 0
   }
  },
- "generated_at": "2026-12-31 12:23",
- "result_cursor": 1,
+ "generated_at": "2026-12-31 12:27",
+ "result_cursor": 2,
  "next_try_at": "2026-12-30 22:07",
  "mbrace_backoff_min": 60,
  "provisional": false,
@@ -158586,10 +158851,9 @@
  "model_version": "A-20261217",
  "water_probe_fix": "2026-12-18a",
  "water_probe_cursor": 8,
- "pay_try_at": "2026-12-31 11:27",
+ "pay_try_at": "2026-12-31 12:27",
  "history_try_at": "2026-12-24 04:52",
  "odds_blocked_until": "2026-12-29 19:08",
  "water_updated_at": "2026-12-31 11:12",
- "water_next_try_at": "2026-12-31 13:14",
- "blocked_until": "2026-12-31 12:27"
+ "water_next_try_at": "2026-12-31 13:14"
 }

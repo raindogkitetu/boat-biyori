@@ -102,9 +102,10 @@ def _retryable(e):
 MAX_BYTES=8*1024*1024
 # 1生成あたりboatrace.jp総リクエスト上限（2026-12-18遮断再発対策）。
 # 生成は約5分間隔のため、水面を予算外にすると水面最大6+払戻/オッズ5=11件/生成
-# （最大130件/時）になり403を繰り返した。水面含め総量4件/生成に固定する。
+# （最大130件/時）になり403を繰り返した。水面含め総量2件/生成に固定する（案A 2027-01-01）。
 # 水面→払戻一覧→オッズの順に使うため、予算切れは補助表示（オッズ）から落ちる。
-BOATRACE_BUDGET=4; _BUDGET_USED=[0]; _BUDGET_LOCK=threading.Lock()
+BOATRACE_BUDGET=2;  # 案A 2027-01-01: 4→2
+_BUDGET_USED=[0]; _BUDGET_LOCK=threading.Lock()
 def _budget_take(url):
     if "boatrace.jp" not in _host_of(url): return
     with _BUDGET_LOCK:
@@ -994,14 +995,14 @@ def main():
         if water:
             actual_fetch=True; note_success()
             if WATER_STATS["notpub"]>0:
-                _wm=20 if now.hour*60+now.minute<=570 else 60
+                _wm=20 if now.hour*60+now.minute<=570 else 120
                 state["water_next_try_at"]=(now+timedelta(minutes=_wm)).strftime("%Y-%m-%d %H:%M")
                 log.append(f"水面一部未公開（{WATER_STATS['notpub']}場）次回確認{_wm}分後")
             else:
                 state.pop("water_next_try_at",None)
         elif WATER_STATS["notpub"]>0 and WATER_STATS["failed"]==0:
             actual_fetch=True; note_success()
-            mins=20
+            mins=20 if now.hour*60+now.minute<=570 else 120
             state["water_next_try_at"]=(now+timedelta(minutes=mins)).strftime("%Y-%m-%d %H:%M")
             log.append(f"水面プローブ未公開（{WATER_STATS['notpub']}場分）次回確認{mins}分後")
     def any_deadline_passed(races):
@@ -1224,7 +1225,7 @@ def main():
                 # water_confirmedが未公開確認時に設定した時刻を上書きしない）
                 _nt=_until("water_next_try_at")
                 if _nt is None or _nt<now:
-                    _wm2=20 if now.hour*60+now.minute<=570 else 60
+                    _wm2=20 if now.hour*60+now.minute<=570 else 120
                     state["water_next_try_at"]=(now+timedelta(minutes=_wm2)).strftime("%Y-%m-%d %H:%M")
             log.append(diag_line("水面",_d0))
             water_ok=len(water)
@@ -1317,14 +1318,13 @@ def main():
         wanted=wanted[off:]+wanted[:off]
         state["result_cursor"]=(off+1)%len(wanted)
     _d0=diag_snapshot()
-    # 払戻一覧は15分に1回まで（生成は約5分間隔のため毎回叩くと12件/時になる。
-    # 結果反映が最大15分遅れる代わりに公式負荷を1/3にする。2026-12-18）
+    # 払戻一覧は30分に1回まで（案A 2027-01-01。生成は約5分間隔）
     _pt=_until("pay_try_at")
-    _pay_due=bool(wanted) and (_pt is None or now-_pt>=timedelta(minutes=15))
+    _pay_due=bool(wanted) and (_pt is None or now-_pt>=timedelta(minutes=30))
     if _pay_due and state.get("date")==str(day) and not circuit_open():
         attempted=True; state["pay_try_at"]=now.strftime("%Y-%m-%d %H:%M")
     elif wanted and not circuit_open():
-        log.append("払戻は15分間隔のため次回生成で確認")
+        log.append("払戻は30分間隔のため次回生成で確認")
     try:
         results={} if circuit_open() or state.get("date")!=str(day) or not _pay_due else fetch_results(day,wanted)
         if results: actual_fetch=True; note_success()
@@ -1352,7 +1352,7 @@ def main():
     # オッズを見て、穴は7〜20位候補から20〜99.9倍、大穴は21〜90位・頭5/6
     # 候補から100倍以上の最上位を表示する。候補が無い/取得失敗は表示なし
     # （未取得）で正直に出す。確認済みは再取得失敗でも保持する。
-    # 1回最大3レース・90分間隔で再確認、窓は締切90分前から（2026-12-17遮断再発対策）。
+    # 1回最大1レース・90分間隔で再確認、窓は締切60分前から（案A 2027-01-01）。
     odds_blocked_this_run=False
     if state.get("date")==str(day):
         def _mins_to(r):
@@ -1387,7 +1387,7 @@ def main():
         for r in state.get("races",[]):
             if r.get("result") or not before_deadline(r): continue
             mt=_mins_to(r)
-            if mt is None or mt>90:
+            if mt is None or mt>60:
                 for _k in ("ana","oana"):
                     if not _verified(r,_k):  # 窓外の未確認（旧基準）は表示しない
                         r[_k]=None; r[_k+"_tags"]=[]
@@ -1405,7 +1405,7 @@ def main():
             if ta and now-ta<timedelta(minutes=90): continue
             odds_targets.append(r)
         odds_targets.sort(key=lambda r:r.get("deadline") or "99:99")
-        odds_targets=odds_targets[:2]  # 403対策: 1回2レースまで（2026-12-18）
+        odds_targets=odds_targets[:1]  # 案A: 1回1レースまで（2027-01-01）
         if odds_targets and not circuit_open() and not (_until('odds_blocked_until') and now<_until('odds_blocked_until')):
             # オッズは補助表示。attempted/actual_fetch/note_successに触らず、
             # 失敗してもfetch_ok・updated_at・水面/払戻の遮断に波及させない。

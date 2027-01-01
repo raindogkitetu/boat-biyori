@@ -3104,8 +3104,8 @@
     "1-4-5",
     "5-1-2"
    ],
-   "ana": null,
-   "oana": null,
+   "ana": "5-1-4",
+   "oana": "5-6-1",
    "ana_tags": [],
    "oana_tags": [],
    "in_lose": 0.41,
@@ -3150,8 +3150,8 @@
      "tags": []
     }
    ],
-   "ana_odds": null,
-   "ana_odds_at": null,
+   "ana_odds": 25.2,
+   "ana_odds_at": "2027-01-01 11:06",
    "oana_cands": [
     {
      "t": "5-1-6",
@@ -3234,13 +3234,66 @@
      "tags": []
     }
    ],
-   "oana_odds": null,
-   "oana_odds_at": null,
+   "oana_odds": 248.7,
+   "oana_odds_at": "2027-01-01 11:06",
    "result": null,
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "ev": {
+    "at": "2027-01-01 11:06",
+    "rows": [
+     [
+      "main",
+      "1-5-2",
+      11.7,
+      0.13333
+     ],
+     [
+      "main",
+      "1-2-5",
+      24.4,
+      0.10101
+     ],
+     [
+      "main",
+      "1-5-4",
+      15.7,
+      0.10526
+     ],
+     [
+      "main",
+      "1-5-3",
+      13.0,
+      0.06329
+     ],
+     [
+      "main",
+      "1-4-5",
+      39.8,
+      0.07463
+     ],
+     [
+      "main",
+      "5-1-2",
+      14.0,
+      0.06711
+     ],
+     [
+      "ana",
+      "5-1-4",
+      25.2,
+      0.0416
+     ],
+     [
+      "oana",
+      "5-6-1",
+      248.7,
+      0.00159
+     ]
+    ]
+   }
   },
   {
    "jcd": 21,
@@ -3461,7 +3514,8 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "odds_try_at": "2027-01-01 11:06"
   },
   {
    "jcd": 10,
@@ -8070,13 +8124,16 @@
   "oana2_payout": 12280
  },
  "perf_counted_date": "2026-12-30",
- "updated_at": "2027-01-01 10:51",
+ "updated_at": "2027-01-01 11:06",
  "log": [
-  "水面欠け8場は次回確認(2027-01-01 10:54)まで待機",
+  "水面プローブ未公開（1場分）次回確認20分後",
+  "水面診断 試行1回 所要9.2秒 失敗[なし]",
+  "水面取得 0/14場",
   "払戻取得 0レース",
   "払戻診断 試行0回 所要0.0秒 失敗[なし]",
-  "穴・大穴オッズ確認 1レース 穴表示1 大穴表示1 大穴該当なし0 取得失敗0",
-  "穴・大穴オッズ診断 試行1回 所要9.3秒 失敗[なし]"
+  "穴・大穴オッズ確認 2レース 穴表示1 大穴表示1 大穴該当なし0 取得失敗1",
+  "穴・大穴オッズ診断 試行2回 所要20.0秒 失敗[なし]",
+  "オッズ取得失敗詳細 odds parse0 jcd=21 r=9 diag={'len': 45428, 'rows18': 21, 'parsed': 0, 'tr': 23, 'sample': ['1', '宮脇 遼太', '2', '古賀 智之', '3', '江藤 敦宏']}"
  ],
  "fetch_ok": true,
  "history": {
@@ -137705,8 +137762,8 @@
       "1-4-5",
       "5-1-2"
      ],
-     "ana": null,
-     "oana": null,
+     "ana": "5-1-4",
+     "oana": "5-6-1",
      "ana_tags": [],
      "oana_tags": [],
      "in_lose": 0.41,
@@ -137751,8 +137808,8 @@
        "tags": []
       }
      ],
-     "ana_odds": null,
-     "ana_odds_at": null,
+     "ana_odds": 25.2,
+     "ana_odds_at": "2027-01-01 11:06",
      "oana_cands": [
       {
        "t": "5-1-6",
@@ -137835,13 +137892,66 @@
        "tags": []
       }
      ],
-     "oana_odds": null,
-     "oana_odds_at": null,
+     "oana_odds": 248.7,
+     "oana_odds_at": "2027-01-01 11:06",
      "result": null,
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "ev": {
+      "at": "2027-01-01 11:06",
+      "rows": [
+       [
+        "main",
+        "1-5-2",
+        11.7,
+        0.13333
+       ],
+       [
+        "main",
+        "1-2-5",
+        24.4,
+        0.10101
+       ],
+       [
+        "main",
+        "1-5-4",
+        15.7,
+        0.10526
+       ],
+       [
+        "main",
+        "1-5-3",
+        13.0,
+        0.06329
+       ],
+       [
+        "main",
+        "1-4-5",
+        39.8,
+        0.07463
+       ],
+       [
+        "main",
+        "5-1-2",
+        14.0,
+        0.06711
+       ],
+       [
+        "ana",
+        "5-1-4",
+        25.2,
+        0.0416
+       ],
+       [
+        "oana",
+        "5-6-1",
+        248.7,
+        0.00159
+       ]
+      ]
+     }
     },
     {
      "jcd": 21,
@@ -138062,7 +138172,8 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "odds_try_at": "2027-01-01 11:06"
     },
     {
      "jcd": 10,
@@ -142717,7 +142828,7 @@
      "wind_dir": "北西"
     }
    },
-   "updated_at": "2027-01-01 10:51",
+   "updated_at": "2027-01-01 11:06",
    "model_version": "A-20261217",
    "provisional": false,
    "finalize_tries": 0
@@ -159164,7 +159275,7 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2027-01-01 10:51",
+ "generated_at": "2027-01-01 11:06",
  "result_cursor": 0,
  "next_try_at": "2026-12-31 22:07",
  "mbrace_backoff_min": 60,
@@ -159173,10 +159284,10 @@
  "ana_backfill_try_at": "2026-12-16 18:24",
  "model_version": "A-20261217",
  "water_probe_fix": "2026-12-18a",
- "water_probe_cursor": 6,
+ "water_probe_cursor": 7,
  "pay_try_at": "2027-01-01 10:39",
  "history_try_at": "2027-01-01 10:09",
  "odds_blocked_until": "2026-12-29 19:08",
  "water_updated_at": "2027-01-01 09:54",
- "water_next_try_at": "2027-01-01 10:54"
+ "water_next_try_at": "2027-01-01 11:26"
 }

@@ -10069,7 +10069,7 @@
   "oana2_payout": 12280
  },
  "perf_counted_date": "2027-01-01",
- "updated_at": "2027-01-02 21:10",
+ "updated_at": "2027-01-02 21:25",
  "log": [
   "水面欠け11場は次回確認(2027-01-02 22:10)まで待機",
   "払戻取得 0レース",
@@ -147515,7 +147515,7 @@
      "wind_dir": "西"
     }
    },
-   "updated_at": "2027-01-02 21:10",
+   "updated_at": "2027-01-02 21:25",
    "model_version": "A-20261217",
    "provisional": false,
    "finalize_tries": 0
@@ -165447,7 +165447,7 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2027-01-02 21:10",
+ "generated_at": "2027-01-02 21:25",
  "result_cursor": 0,
  "next_try_at": "2027-01-02 18:10",
  "mbrace_backoff_min": 60,

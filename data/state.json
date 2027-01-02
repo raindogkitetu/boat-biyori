@@ -26,6 +26,14 @@
    "temp": 4.0,
    "water_temp": 4.0,
    "wind_dir": "西"
+  },
+  "18": {
+   "weather": "曇り",
+   "wind_speed": 2.0,
+   "wave_cm": 2.0,
+   "temp": 2.0,
+   "water_temp": 12.0,
+   "wind_dir": "東"
   }
  },
  "races": [
@@ -1149,7 +1157,8 @@
    "payout": null,
    "hit": null,
    "ana_hit": null,
-   "oana_hit": null
+   "oana_hit": null,
+   "odds_try_at": "2027-01-02 09:00"
   },
   {
    "jcd": 21,
@@ -8420,13 +8429,16 @@
   "oana2_payout": 12280
  },
  "perf_counted_date": "2027-01-01",
- "updated_at": "2027-01-02 08:45",
+ "updated_at": "2027-01-02 09:00",
  "log": [
-  "水面欠け15場は次回確認(2027-01-02 08:50)まで待機",
+  "水面一部未公開（2場）次回確認20分後",
+  "水面診断 試行2回 所要19.2秒 失敗[なし]",
+  "水面取得 1/16場",
   "払戻取得 0レース",
   "払戻診断 試行0回 所要0.0秒 失敗[なし]",
-  "穴・大穴オッズ確認 1レース 穴表示1 大穴表示1 大穴該当なし0 取得失敗0",
-  "穴・大穴オッズ診断 試行1回 所要9.6秒 失敗[なし]"
+  "穴・大穴オッズ確認 1レース 穴表示0 大穴表示0 大穴該当なし0 取得失敗1",
+  "穴・大穴オッズ診断 試行0回 所要0.0秒 失敗[なし]",
+  "オッズ取得失敗詳細 boatrace request budget 2/run exhausted"
  ],
  "fetch_ok": true,
  "history": {
@@ -136940,7 +136952,8 @@
      "payout": null,
      "hit": null,
      "ana_hit": null,
-     "oana_hit": null
+     "oana_hit": null,
+     "odds_try_at": "2027-01-02 09:00"
     },
     {
      "jcd": 21,
@@ -144217,9 +144230,17 @@
      "temp": 4.0,
      "water_temp": 4.0,
      "wind_dir": "西"
+    },
+    "18": {
+     "weather": "曇り",
+     "wind_speed": 2.0,
+     "wave_cm": 2.0,
+     "temp": 2.0,
+     "water_temp": 12.0,
+     "wind_dir": "東"
     }
    },
-   "updated_at": "2027-01-02 08:45",
+   "updated_at": "2027-01-02 09:00",
    "model_version": "A-20261217",
    "provisional": true,
    "finalize_tries": 0
@@ -161238,7 +161259,7 @@
    "oana2_payout": 0
   }
  },
- "generated_at": "2027-01-02 08:45",
+ "generated_at": "2027-01-02 09:00",
  "result_cursor": 0,
  "next_try_at": "2027-01-01 22:07",
  "mbrace_backoff_min": 60,
@@ -161247,11 +161268,11 @@
  "ana_backfill_try_at": "2026-12-16 18:24",
  "model_version": "A-20261217",
  "water_probe_fix": "2026-12-18a",
- "water_probe_cursor": 11,
- "pay_try_at": "2027-01-01 20:49",
+ "water_probe_cursor": 14,
+ "pay_try_at": "2027-01-02 09:00",
  "history_try_at": "2027-01-01 12:21",
  "odds_blocked_until": "2026-12-29 19:08",
- "water_next_try_at": "2027-01-02 08:50",
+ "water_next_try_at": "2027-01-02 09:20",
  "entries_cache": [
   {
    "jcd": 23,
@@ -172198,5 +172219,5 @@
    ]
   }
  ],
- "water_updated_at": "2027-01-02 08:00"
+ "water_updated_at": "2027-01-02 09:00"
 }
